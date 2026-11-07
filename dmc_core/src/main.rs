@@ -1,3 +1,4 @@
+pub mod audio;
 pub mod checksum;
 pub mod codec;
 pub mod container;
