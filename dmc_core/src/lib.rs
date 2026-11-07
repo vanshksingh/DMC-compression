@@ -13,5 +13,6 @@ pub mod images;
 pub mod mesh;
 pub mod predictors;
 pub mod structural;
+pub mod tabular;
 pub mod transforms;
 pub mod types;
