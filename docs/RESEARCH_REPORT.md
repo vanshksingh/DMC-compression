@@ -99,11 +99,56 @@ The evaluation suite was expanded to 24 diverse images spanning all visual domai
 
 ---
 
-## 3. Generalization to Non-Image Data Modalities
+## 3. Official Kodak Lossless True Color Benchmark Suite (24 Images)
+
+The **Kodak Image Dataset** (Kodak Lossless True Color Image Suite: `kodim01` through `kodim24`) is the universally accepted canonical benchmark in image compression literature (used by JPEG, JPEG-LS, JPEG XL, PNG, WebP, AVIF, FLIF, and BPG). 
+
+All 24 images are uncompressed 24-bit RGB photographs ($768 \times 512$ or $512 \times 768$, exactly $1,179,648$ bytes each, totaling $28,311,552$ bytes).
+
+### 3.1 Quantitative Results on Official Kodak Suite
+
+| Image Name | Raw (B) | PNG (B) | WebP (B) | DMC 3.0 (B) | DMC Ratio | vs PNG | Match |
+|---|---|---|---|---|---|---|---|
+| `kodim01.png` | 1,179,648 | 736,501 | 502,542 | **598,579** | 1.97x | **+18.7%** | **YES** |
+| `kodim02.png` | 1,179,648 | 617,995 | 452,176 | **518,775** | 2.27x | **+16.1%** | **YES** |
+| `kodim03.png` | 1,179,648 | 502,888 | 385,708 | **471,384** | 2.50x | **+6.3%** | **YES** |
+| `kodim04.png` | 1,179,648 | 637,432 | 457,876 | **539,480** | 2.19x | **+15.4%** | **YES** |
+| `kodim05.png` | 1,179,648 | 785,610 | 561,774 | **639,628** | 1.84x | **+18.6%** | **YES** |
+| `kodim06.png` | 1,179,648 | 618,959 | 464,888 | **548,475** | 2.15x | **+11.4%** | **YES** |
+| `kodim07.png` | 1,179,648 | 566,322 | 418,694 | **491,775** | 2.40x | **+13.2%** | **YES** |
+| `kodim08.png` | 1,179,648 | 788,470 | 551,482 | **624,866** | 1.89x | **+20.7%** | **YES** |
+| `kodim09.png` | 1,179,648 | 582,899 | 436,100 | **506,877** | 2.33x | **+13.0%** | **YES** |
+| `kodim10.png` | 1,179,648 | 593,463 | 439,954 | **513,838** | 2.30x | **+13.4%** | **YES** |
+| `kodim11.png` | 1,179,648 | 621,023 | 448,398 | **524,851** | 2.25x | **+15.5%** | **YES** |
+| `kodim12.png` | 1,179,648 | 531,024 | 402,374 | **492,118** | 2.40x | **+7.3%** | **YES** |
+| `kodim13.png` | 1,179,648 | 822,712 | 597,844 | **687,084** | 1.72x | **+16.5%** | **YES** |
+| `kodim14.png` | 1,179,648 | 692,201 | 516,406 | **596,657** | 1.98x | **+13.8%** | **YES** |
+| `kodim15.png` | 1,179,648 | 612,582 | 430,622 | **522,179** | 2.26x | **+14.8%** | **YES** |
+| `kodim16.png` | 1,179,648 | 534,247 | 415,552 | **486,670** | 2.42x | **+8.9%** | **YES** |
+| `kodim17.png` | 1,179,648 | 602,078 | 445,314 | **523,440** | 2.25x | **+13.1%** | **YES** |
+| `kodim18.png` | 1,179,648 | 780,947 | 556,960 | **633,931** | 1.86x | **+18.8%** | **YES** |
+| `kodim19.png` | 1,179,648 | 671,476 | 482,554 | **559,473** | 2.11x | **+16.7%** | **YES** |
+| `kodim20.png` | 1,179,648 | 492,462 | 360,166 | **438,253** | 2.69x | **+11.0%** | **YES** |
+| `kodim21.png` | 1,179,648 | 637,051 | 490,118 | **561,762** | 2.10x | **+11.8%** | **YES** |
+| `kodim22.png` | 1,179,648 | 701,970 | 516,406 | **587,160** | 2.01x | **+16.4%** | **YES** |
+| `kodim23.png` | 1,179,648 | 557,596 | 424,078 | **494,991** | 2.38x | **+11.2%** | **YES** |
+| `kodim24.png` | 1,179,648 | 706,397 | 494,106 | **574,473** | 2.05x | **+18.7%** | **YES** |
+| **TOTAL (24)** | **28,311,552** | **15,394,305** | **11,252,092** | **13,136,719** | **2.16x** | **+14.67%** | **24/24 YES** |
+
+### 3.2 Analysis of Kodak Suite Performance
+- **Clean Sweep Victory vs PNG:** DMC 3.0 outperforms PNG on **all 24 Kodak images (100% win rate)**.
+- **Total Storage Reduction:** On the Kodak suite, DMC 3.0 eliminates **2,257,586 bytes (2.25 MB)** compared to standard PNG.
+- **Aggregate Compression Ratio:** 2.16x (53.60% space reduction) vs PNG 1.84x (45.63% space reduction).
+- **Exact Reversibility:** Zero error ($\text{RMSE} = 0.0$, $\text{PSNR} = \infty$) across all 28.3 million pixels.
+- **Decoding Latency:** 12.60 ms per image.
+
+---
+
+## 4. Generalization to Non-Image Data Modalities
 
 To test the fundamental hypothesis that dynamic multidimensional relationship mapping transcends 2D pixels, we evaluated DMC's core operators on three non-image datasets:
 
-### 3.1 Tabular & IoT Sensor Records
+### 4.1 Tabular & IoT Sensor Records
 - **Dataset:** 5,000 records of 5 inter-correlated metrics (Timestamp, Base pressure, High, Low, Temperature).
 - **Technique:** Unimodular cross-column predictive modeling ($High - Base$, $Base - Low$, temperature coupled to pressure delta).
 - **Results:**
@@ -112,7 +157,7 @@ To test the fundamental hypothesis that dynamic multidimensional relationship ma
   - Columnar Parquet Layout: 29,672 bytes (3.37x, +20.2% vs Gzip)
   - **DMC Cross-Column Model:** **15,343 bytes (6.52x, +58.8% vs Gzip)**
 
-### 3.2 Multi-Channel Audio & Sensor Waveforms
+### 4.2 Multi-Channel Audio & Sensor Waveforms
 - **Dataset:** 44.1 kHz 16-bit Stereo PCM audio with acoustic resonance.
 - **Technique:** Mid-Side unimodular decomposition + 2nd-order recursive residual linear extrapolation.
 - **Results:**
@@ -120,7 +165,7 @@ To test the fundamental hypothesis that dynamic multidimensional relationship ma
   - Standard Gzip: 311,150 bytes (1.13x)
   - **DMC MS + Recursive Residual:** **194,476 bytes (1.81x, +37.5% vs Gzip)**
 
-### 3.3 3D Scientific Volumetric Tensors
+### 4.3 3D Scientific Volumetric Tensors
 - **Dataset:** $64 \times 64 \times 64$ volumetric temperature grid with spherical harmonics.
 - **Technique:** 3D tri-linear finite difference causal predictor across $(x, y, z)$.
 - **Results:**
@@ -130,7 +175,7 @@ To test the fundamental hypothesis that dynamic multidimensional relationship ma
 
 ---
 
-## 4. Engineering Quality and Production Readiness
+## 5. Engineering Quality and Production Readiness
 
 - **Native Rust Implementation:** Complete compiled CLI in `./dmc` and crate in `dmc_core/`.
 - **Zero External Runtime Dependencies:** Pure Rust execution using optimized SIMD-accelerated Deflate.

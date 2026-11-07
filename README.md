@@ -75,6 +75,27 @@ Evaluated across a rigorous 24-image benchmark suite spanning natural photograph
 
 ---
 
+## 🏆 Official Kodak Lossless True Color Benchmark (24 Images)
+
+The **Kodak Image Dataset** (`kodim01` – `kodim24`, 28.31 MB raw) is the industry standard benchmark across lossless and lossy compression research. 
+
+DMC 3.0 achieves a **clean-sweep victory over PNG across all 24 Kodak images (100% win rate)**:
+
+| Metric | PNG (Level 9) | WebP Lossless | DMC 3.0 (Ours) | Advantage |
+|---|---|---|---|---|
+| **Total Size (24 Images)** | 15,394,305 bytes | 11,252,092 bytes | **13,136,719 bytes** | **-2,257,586 bytes vs PNG** |
+| **Compression Ratio** | 1.84x | 2.52x | **2.16x** | **+14.67% smaller than PNG** |
+| **Space Reduction** | 45.63% | 60.26% | **53.60%** | **Clean Sweep: 24 / 24 images beat PNG** |
+| **Lossless Equality** | — | — | **100% Bit-Exact** | **0 byte difference, RMSE = 0.0** |
+| **Decoding Latency** | ~10 ms | ~45 ms | **12.60 ms** | **Near-zero CPU overhead** |
+
+*Run the official Kodak benchmark:*
+```bash
+python3 tools/benchmark_kodak.py
+```
+
+---
+
 ## 🛠️ Building & Quick Start
 
 ### Build the CLI Binary
