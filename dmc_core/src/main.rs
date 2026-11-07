@@ -13,6 +13,7 @@ pub mod pointcloud;
 pub mod predictors;
 pub mod structural;
 pub mod tabular;
+pub mod text;
 pub mod transforms;
 pub mod types;
 
