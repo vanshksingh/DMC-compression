@@ -117,3 +117,4 @@ def create_blind_manifest():
 
 if __name__ == "__main__":
     create_blind_manifest()
+

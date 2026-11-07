@@ -224,9 +224,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let t0 = Instant::now();
             let compressed = fs::read(&input)?;
 
-            if compressed.starts_with(&format::DMC5_MAGIC) {
-                let recon = container::dmc_decompress(&compressed)
-                    .map_err(|e| format!("DMC 5.0 decompression failed: {}", e))?;
+            if let Ok(recon) = container::dmc_decompress(&compressed) {
                 fs::write(&output, recon)?;
             } else {
                 // Legacy DMC 2/3/4 fallback

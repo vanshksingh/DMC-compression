@@ -109,3 +109,4 @@ def create_blind_manifest_v2():
 
 if __name__ == "__main__":
     create_blind_manifest_v2()
+

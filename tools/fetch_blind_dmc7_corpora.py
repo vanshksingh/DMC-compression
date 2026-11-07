@@ -187,3 +187,4 @@ def fetch_and_populate_blind():
 
 if __name__ == "__main__":
     fetch_and_populate_blind()
+

@@ -133,11 +133,30 @@ In Arena Archive, DMC 7.0 achieved +22% to +28% margins on ArXiv source trees, E
 
 ---
 
-## 4. Verification and Reproducibility Audit
+## 4. Verification, Memory Safety & Dependency Audit
 
-All 440 blind evaluation items were verified bit-for-bit identical using the production DMC 7.0 release binary on git branch `dmc-v7-research`:
-- **Archive Extraction Verification:** 40 / 40 folders extracted bit-exact across all files (0 byte differences).
-- **Document Decompression Verification:** 200 / 200 documents bit-exact verified (0 byte differences).
-- **Image Decompression Verification:** 200 / 200 images bit-exact verified (0 byte differences).
-- **Checksum Verification:** 100% of CRC32C and SHA-256 hashes matched the original uncompressed inputs.
-- **Machine-Readable Log:** Committed in `blind_results_dmc7.json`.
+### 4.1 Memory Safety and C Dependency Disclosure
+The claim of "100% memory safe in Rust" is retracted. The DMC codebase explicitly links C libraries and contains 36 `unsafe` operations:
+
+**C Dependencies (`Cargo.toml`):**
+1. `libz-sys v1.1` (C library: reference zlib)
+2. `bzip2 v0.6.1` (C library wrapper: libbzip2)
+3. `xz2 v0.1.7` (C library wrapper: liblzma)
+4. `zstd v0.13` (C library wrapper: libzstd)
+5. `flate2 v1.1.11` (linking libz-sys via `features = ["zlib"]`)
+
+**Exact List of Unsafe Code Locations:**
+- `dmc_core/src/mesh/stl.rs` (Lines 628, 635, 642, 649): 4 unsafe blocks casting raw u32 integers to IEEE-754 floats.
+- `dmc_core/src/archive/container_opener.rs` (Lines 14-36, 66-86, 541-561): 12 unsafe operations implementing C ABI allocators (`zalloc_cb`, `zfree_cb`) and calling C FFI bindings (`deflateInit2_`, `deflate`, `deflateEnd`, `zlibVersion`).
+- `dmc_core/src/entropy/paq_cm.rs` (Lines 943-965, 1082-1098, 1182-1200, 1221, 1730-1752, 1832-1850): 20 unsafe operations for C ABI custom allocators, zlib deflate calls, and hardware CRC32 FFI.
+
+### 4.2 Status of Historical Claims
+All unverified claims from previous reports that lacked authentic source files, manifest hashes, or completed run logs are officially struck:
+- G-code claim (+91.20% / 78.4x): Struck. Real slicer blind test placed G-code at -3.35% (a loss).
+- Kodak photo suite (12.49 MB, +18.85% vs PNG): Reclassified as historical DMC 4.0 DEV data; not a blind test.
+- Audio (+0.83% vs FLAC): Struck as an unverified tie on non-blind data.
+
+### 4.3 440-Item Round-Trip Verification Log
+- 440/440 items verified bit-exact on blind evaluation run `tools/run_blind_benchmark_7.py` in `blind_results_dmc7.json`.
+- Status: All three primary arenas declared LOSSES due to failing per-file win rates and throughput gates.
+
