@@ -7,7 +7,9 @@ use crate::format::{
     CODEC_AUDIO_SPEC, CODEC_FALLBACK_ZSTD, CODEC_GCODE_SPEC, CODEC_MESH_SPEC, CODEC_NUMERIC_SPEC,
     CODEC_POINTCLOUD_SPEC, CODEC_STORED, CODEC_TABULAR_SPEC, CODEC_TEXT_SPEC,
 };
-use crate::gcode::{gcode_compress, gcode_decompress, is_gcode};
+use crate::gcode::{gcode_compress, gcode_decompress, is_gcode, GcodeCodec};
+use crate::mesh::ply::PlyCodec;
+use crate::mesh::stl::StlCodec;
 use crate::mesh::{detect_mesh_format, mesh_compress, mesh_decompress};
 use crate::numeric::{is_numeric_float32, numeric_compress, numeric_decompress};
 use crate::pointcloud::{detect_pointcloud, pointcloud_compress, pointcloud_decompress};
@@ -103,6 +105,88 @@ pub fn specialist_decompress(codec_id: u8, payload: &[u8], orig_len: usize) -> R
         CODEC_NUMERIC_SPEC => numeric_decompress(payload, orig_len),
         CODEC_POINTCLOUD_SPEC => pointcloud_decompress(payload, orig_len),
         CODEC_TEXT_SPEC => text_decompress(payload, orig_len),
+        _ => Err(DmcError::InvalidCodec(codec_id)),
+    }
+}
+
+/// Transform raw data using format-specific pure structural transforms without backend compression.
+pub fn specialist_transform_stream(data: &[u8]) -> Option<(u8, Vec<u8>)> {
+    if data.is_empty() {
+        return None;
+    }
+
+    if is_wav(data) {
+        if let Ok(stream) = crate::audio::transform_audio_stream(data) {
+            return Some((CODEC_AUDIO_SPEC, stream));
+        }
+    }
+
+    if let Some(mesh_type) = detect_mesh_format(data) {
+        match mesh_type {
+            crate::mesh::MeshType::StlBinary => {
+                if let Ok(stream) = StlCodec::transform_binary_stl_stream(data) {
+                    let mut out = vec![0u8];
+                    out.extend_from_slice(&stream);
+                    return Some((CODEC_MESH_SPEC, out));
+                }
+            }
+            crate::mesh::MeshType::Ply => {
+                if let Ok(stream) = PlyCodec::transform_ply_stream(data) {
+                    let mut out = vec![1u8];
+                    out.extend_from_slice(&stream);
+                    return Some((CODEC_MESH_SPEC, out));
+                }
+            }
+            crate::mesh::MeshType::Obj => {
+                if let Ok(stream) = crate::mesh::obj::transform_obj_stream(data) {
+                    let mut out = vec![2u8];
+                    out.extend_from_slice(&stream);
+                    return Some((CODEC_MESH_SPEC, out));
+                }
+            }
+        }
+    }
+
+    if is_gcode(data) {
+        if let Ok(stream) = GcodeCodec::transform_gcode_stream(data) {
+            return Some((CODEC_GCODE_SPEC, stream));
+        }
+    }
+
+    if is_tabular(data) {
+        if let Ok(stream) = crate::tabular::transform_tabular_stream(data) {
+            return Some((CODEC_TABULAR_SPEC, stream));
+        }
+    }
+
+    if is_numeric_float32(data) {
+        if let Ok(stream) = crate::numeric::transform_numeric_stream(data) {
+            return Some((CODEC_NUMERIC_SPEC, stream));
+        }
+    }
+
+    None
+}
+
+/// Untransform pure structural stream back into exact original raw bytes.
+pub fn specialist_untransform_stream(codec_id: u8, stream: &[u8]) -> Result<Vec<u8>, DmcError> {
+    match codec_id {
+        CODEC_STORED => Ok(stream.to_vec()),
+        CODEC_AUDIO_SPEC => crate::audio::untransform_audio_stream(stream),
+        CODEC_MESH_SPEC => {
+            if stream.is_empty() {
+                return Err(DmcError::UnexpectedEof { expected: 1, available: 0 });
+            }
+            match stream[0] {
+                0 => StlCodec::untransform_binary_stl_stream(&stream[1..]).map_err(DmcError::CorruptPayload),
+                1 => PlyCodec::untransform_ply_stream(&stream[1..]).map_err(DmcError::CorruptPayload),
+                2 => crate::mesh::obj::untransform_obj_stream(&stream[1..]),
+                _ => Err(DmcError::CorruptPayload(format!("Unknown mesh sub-type {}", stream[0]))),
+            }
+        }
+        CODEC_GCODE_SPEC => GcodeCodec::untransform_gcode_stream(stream).map_err(DmcError::CorruptPayload),
+        CODEC_TABULAR_SPEC => crate::tabular::untransform_tabular_stream(stream),
+        CODEC_NUMERIC_SPEC => crate::numeric::untransform_numeric_stream(stream),
         _ => Err(DmcError::InvalidCodec(codec_id)),
     }
 }

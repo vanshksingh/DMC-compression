@@ -16,8 +16,8 @@ pub fn is_obj(data: &[u8]) -> bool {
     has_v && has_newline
 }
 
-/// Compress an OBJ file by separating lines into semantic streams.
-pub fn obj_compress(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
+/// Transform an OBJ file by separating lines into semantic streams.
+pub fn transform_obj_stream(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
     if !is_obj(raw) {
         return Err(DmcError::CorruptPayload("Not a valid OBJ file".to_string()));
     }
@@ -81,16 +81,19 @@ pub fn obj_compress(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
     buf.extend_from_slice(&f_stream);
     buf.extend_from_slice(&other_stream);
 
+    Ok(buf)
+}
+
+/// Compress an OBJ file by separating lines into semantic streams and compressing with zstd.
+pub fn obj_compress(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
+    let buf = transform_obj_stream(raw)?;
     let compressed = zstd::bulk::compress(&buf, 19)
         .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
     Ok(compressed)
 }
 
-/// Decompress an OBJ file back to exact original bytes.
-pub fn obj_decompress(data: &[u8], orig_len: usize) -> Result<Vec<u8>, DmcError> {
-    let buf = zstd::bulk::decompress(data, orig_len * 2)
-        .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
-
+/// Untransform raw stream buffer back into original OBJ bytes.
+pub fn untransform_obj_stream(buf: &[u8]) -> Result<Vec<u8>, DmcError> {
     if buf.len() < 4 {
         return Err(DmcError::UnexpectedEof { expected: 4, available: buf.len() });
     }
@@ -142,7 +145,7 @@ pub fn obj_decompress(data: &[u8], orig_len: usize) -> Result<Vec<u8>, DmcError>
     let mut f_off = 0;
     let mut other_off = 0;
 
-    let mut out = Vec::with_capacity(orig_len);
+    let mut out = Vec::with_capacity(buf.len() * 2);
 
     for &lt in line_types {
         match lt {
@@ -182,6 +185,13 @@ pub fn obj_decompress(data: &[u8], orig_len: usize) -> Result<Vec<u8>, DmcError>
     Ok(out)
 }
 
+/// Decompress an OBJ file back to exact original bytes.
+pub fn obj_decompress(data: &[u8], orig_len: usize) -> Result<Vec<u8>, DmcError> {
+    let buf = zstd::bulk::decompress(data, orig_len * 2)
+        .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    untransform_obj_stream(&buf)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -193,6 +203,10 @@ mod tests {
         let comp = obj_compress(sample).expect("OBJ compress failed");
         let decomp = obj_decompress(&comp, sample.len()).expect("OBJ decompress failed");
         assert_eq!(&decomp, sample);
+
+        let stream = transform_obj_stream(sample).expect("OBJ transform failed");
+        let recon = untransform_obj_stream(&stream).expect("OBJ untransform failed");
+        assert_eq!(&recon, sample);
     }
 }
 

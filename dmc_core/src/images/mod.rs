@@ -111,6 +111,201 @@ pub fn inverse_ycocg_r(y: i32, co: i32, cg: i32) -> (i32, i32, i32) {
     (r, g, b)
 }
 
+/// Pure stream transform: decorrelate and predict pixels into a continuous stream.
+pub fn transform_pixels_stream(
+    pixels: &[u8],
+    width: usize,
+    height: usize,
+    channels: usize,
+    bit_depth: usize,
+) -> Result<Vec<u8>, DmcError> {
+    let mut out = Vec::new();
+
+    // 1. Header (11 bytes)
+    out.extend_from_slice(&(width as u32).to_le_bytes());
+    out.extend_from_slice(&(height as u32).to_le_bytes());
+    out.push(channels as u8);
+    out.push(bit_depth as u8);
+
+    if bit_depth == 16 {
+        out.push(0u8); // color_mode 0
+        let num_pixels = width * height;
+        let mut planes: Vec<Vec<i32>> = Vec::with_capacity(channels);
+
+        for c in 0..channels {
+            let mut plane = Vec::with_capacity(num_pixels);
+            for p in 0..num_pixels {
+                let idx = (p * channels + c) * 2;
+                let val = u16::from_le_bytes([pixels[idx], pixels[idx + 1]]) as i32;
+                plane.push(val);
+            }
+            planes.push(plane);
+        }
+
+        let mut all_zz = Vec::with_capacity(num_pixels * channels);
+        for plane in &planes {
+            let res = med_predict_plane(plane, width, height);
+            for &r in &res {
+                let zz = ((r << 1) ^ (r >> 31)) as u32;
+                all_zz.push(zz);
+            }
+        }
+
+        let mut high_plane = Vec::with_capacity(all_zz.len());
+        let mut low_plane = Vec::with_capacity(all_zz.len());
+        for &zz in &all_zz {
+            low_plane.push((zz & 0xFF) as u8);
+            high_plane.push(((zz >> 8) & 0xFF) as u8);
+        }
+
+        out.extend_from_slice(&high_plane);
+        out.extend_from_slice(&low_plane);
+    } else {
+        let num_pixels = width * height;
+        let color_mode = if channels >= 3 { 2u8 } else { 0u8 };
+        out.push(color_mode);
+
+        if color_mode == 2 {
+            let mut y_plane = Vec::with_capacity(num_pixels);
+            let mut co_plane = Vec::with_capacity(num_pixels);
+            let mut cg_plane = Vec::with_capacity(num_pixels);
+            let mut a_plane = if channels == 4 { Vec::with_capacity(num_pixels) } else { Vec::new() };
+
+            for p in 0..num_pixels {
+                let idx = p * channels;
+                let r = pixels[idx] as i32;
+                let g = pixels[idx + 1] as i32;
+                let b = pixels[idx + 2] as i32;
+                let (y, co, cg) = forward_ycocg_r(r, g, b);
+                y_plane.push(y);
+                co_plane.push(co);
+                cg_plane.push(cg);
+                if channels == 4 {
+                    a_plane.push(pixels[idx + 3] as i32);
+                }
+            }
+
+            let res_y = med_predict_plane(&y_plane, width, height);
+            let res_co = med_predict_plane(&co_plane, width, height);
+            let res_cg = med_predict_plane(&cg_plane, width, height);
+
+            for &r in &res_y { out.push(((r << 1) ^ (r >> 31)) as u8); }
+            for &r in &res_co { out.push(((r << 1) ^ (r >> 31)) as u8); }
+            for &r in &res_cg { out.push(((r << 1) ^ (r >> 31)) as u8); }
+            if channels == 4 {
+                let res_a = med_predict_plane(&a_plane, width, height);
+                for &r in &res_a { out.push(((r << 1) ^ (r >> 31)) as u8); }
+            }
+        } else {
+            let plane: Vec<i32> = pixels.iter().map(|&b| b as i32).collect();
+            let res = med_predict_plane(&plane, width, height);
+            for &r in &res { out.push(((r << 1) ^ (r >> 31)) as u8); }
+        }
+    }
+
+    Ok(out)
+}
+
+/// Untransform pure pixel stream back into exact reconstructed raw pixel buffer.
+pub fn untransform_pixels_stream(stream: &[u8]) -> Result<(Vec<u8>, usize, usize, usize, usize), DmcError> {
+    if stream.len() < 11 {
+        return Err(DmcError::UnexpectedEof { expected: 11, available: stream.len() });
+    }
+
+    let width = u32::from_le_bytes([stream[0], stream[1], stream[2], stream[3]]) as usize;
+    let height = u32::from_le_bytes([stream[4], stream[5], stream[6], stream[7]]) as usize;
+    let channels = stream[8] as usize;
+    let bit_depth = stream[9] as usize;
+    let color_mode = stream[10];
+
+    let num_pixels = width * height;
+    let payload = &stream[11..];
+
+    if bit_depth == 16 {
+        let total_samples = num_pixels * channels;
+        if payload.len() < total_samples * 2 {
+            return Err(DmcError::UnexpectedEof { expected: total_samples * 2, available: payload.len() });
+        }
+        let high_plane = &payload[..total_samples];
+        let low_plane = &payload[total_samples..total_samples * 2];
+
+        let mut all_residuals = Vec::with_capacity(total_samples);
+        for i in 0..total_samples {
+            let zz = (low_plane[i] as u32) | ((high_plane[i] as u32) << 8);
+            let r = ((zz >> 1) as i32) ^ (-((zz & 1) as i32));
+            all_residuals.push(r);
+        }
+
+        let mut planes = Vec::with_capacity(channels);
+        for c in 0..channels {
+            let res_plane = &all_residuals[c * num_pixels..(c + 1) * num_pixels];
+            let plane = med_unpredict_plane(res_plane, width, height);
+            planes.push(plane);
+        }
+
+        let mut out_pixels = Vec::with_capacity(num_pixels * channels * 2);
+        for p in 0..num_pixels {
+            for c in 0..channels {
+                let val = planes[c][p] as u16;
+                out_pixels.extend_from_slice(&val.to_le_bytes());
+            }
+        }
+        Ok((out_pixels, width, height, channels, bit_depth))
+    } else {
+        if color_mode == 2 {
+            let total_samples = num_pixels * channels;
+            if payload.len() < total_samples {
+                return Err(DmcError::UnexpectedEof { expected: total_samples, available: payload.len() });
+            }
+
+            let un_zz = |slice: &[u8]| -> Vec<i32> {
+                slice.iter().map(|&b| {
+                    let zz = b as u32;
+                    ((zz >> 1) as i32) ^ (-((zz & 1) as i32))
+                }).collect()
+            };
+
+            let res_y = un_zz(&payload[..num_pixels]);
+            let res_co = un_zz(&payload[num_pixels..num_pixels * 2]);
+            let res_cg = un_zz(&payload[num_pixels * 2..num_pixels * 3]);
+
+            let y_plane = med_unpredict_plane(&res_y, width, height);
+            let co_plane = med_unpredict_plane(&res_co, width, height);
+            let cg_plane = med_unpredict_plane(&res_cg, width, height);
+
+            let a_plane = if channels == 4 {
+                let res_a = un_zz(&payload[num_pixels * 3..num_pixels * 4]);
+                med_unpredict_plane(&res_a, width, height)
+            } else {
+                Vec::new()
+            };
+
+            let mut out_pixels = Vec::with_capacity(num_pixels * channels);
+            for p in 0..num_pixels {
+                let (r, g, b) = inverse_ycocg_r(y_plane[p], co_plane[p], cg_plane[p]);
+                out_pixels.push(r as u8);
+                out_pixels.push(g as u8);
+                out_pixels.push(b as u8);
+                if channels == 4 {
+                    out_pixels.push(a_plane[p] as u8);
+                }
+            }
+            Ok((out_pixels, width, height, channels, bit_depth))
+        } else {
+            if payload.len() < num_pixels {
+                return Err(DmcError::UnexpectedEof { expected: num_pixels, available: payload.len() });
+            }
+            let un_zz: Vec<i32> = payload[..num_pixels].iter().map(|&b| {
+                let zz = b as u32;
+                ((zz >> 1) as i32) ^ (-((zz & 1) as i32))
+            }).collect();
+            let plane = med_unpredict_plane(&un_zz, width, height);
+            let out_pixels: Vec<u8> = plane.iter().map(|&v| v as u8).collect();
+            Ok((out_pixels, width, height, channels, bit_depth))
+        }
+    }
+}
+
 /// Compress raw pixel buffer with 16-bit or 8-bit specialist transforms
 pub fn compress_pixels(
     pixels: &[u8],
@@ -355,6 +550,14 @@ mod tests {
         assert_eq!(c, 1);
         assert_eq!(d, 16);
         assert_eq!(decomp, pixels);
+
+        let stream = transform_pixels_stream(&pixels, width, height, 1, 16).expect("Stream transform failed");
+        let (decomp_stream, sw, sh, sc, sd) = untransform_pixels_stream(&stream).expect("Stream untransform failed");
+        assert_eq!(sw, width);
+        assert_eq!(sh, height);
+        assert_eq!(sc, 1);
+        assert_eq!(sd, 16);
+        assert_eq!(decomp_stream, pixels);
     }
 }
 

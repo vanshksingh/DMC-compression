@@ -10,13 +10,13 @@ pub fn is_gcode(data: &[u8]) -> bool {
     if data.len() < 8 {
         return false;
     }
-    // G-code starts with comments or common motion commands
-    let prefix = &data[..data.len().min(512)];
+    let prefix = &data[..data.len().min(4096)];
     let has_newline = prefix.contains(&b'\n');
-    let has_gcode_marker = prefix.starts_with(b";")
-        || prefix.starts_with(b"%")
-        || prefix.windows(3).any(|w| w == b"\nG1" || w == b"\nG0" || w == b"\nM1" || w == b"\nG2");
-    has_newline && has_gcode_marker
+    let has_gcode_commands = prefix.windows(3).any(|w| {
+        w == b"G0 " || w == b"G1 " || w == b"G2 " || w == b"G3 " || w == b"M10" || w == b"M14"
+            || w == b"M82" || w == b"M83" || w == b"G28" || w == b"G90" || w == b"G91" || w == b"G92"
+    });
+    has_newline && has_gcode_commands
 }
 
 /// Compress G-code into a self-contained payload.
@@ -56,6 +56,289 @@ impl GcodeCodec {
     #[inline]
     fn is_axis_char(c: u8) -> bool {
         matches!(c.to_ascii_uppercase(), b'X' | b'Y' | b'Z' | b'E' | b'F' | b'A' | b'B' | b'C' | b'U' | b'V' | b'W' | b'I' | b'J' | b'K' | b'R' | b'P' | b'Q' | b'D' | b'H' | b'S')
+    }
+
+    /// Pure transform: separates G-code into template and delta streams without backend compression.
+    pub fn transform_gcode_stream(raw: &[u8]) -> Result<Vec<u8>, String> {
+        let text = match std::str::from_utf8(raw) {
+            Ok(s) => s,
+            Err(_) => return Err("Invalid UTF-8 in G-code file".to_string()),
+        };
+
+        let has_crlf = raw.windows(2).any(|w| w == b"\r\n");
+        let has_trailing_newline = raw.ends_with(b"\n");
+        let flags: u8 = (if has_crlf { 1 } else { 0 }) | (if has_trailing_newline { 2 } else { 0 });
+
+        let mut templates: Vec<(String, Vec<char>)> = Vec::new();
+        let mut tmpl_map: HashMap<(String, Vec<char>), u32> = HashMap::new();
+        let mut line_tmpl_ids: Vec<u32> = Vec::new();
+
+        let mut ch_x: Vec<i64> = Vec::new();
+        let mut ch_y: Vec<i64> = Vec::new();
+        let mut ch_z: Vec<i64> = Vec::new();
+        let mut ch_e: Vec<i64> = Vec::new();
+        let mut ch_f: Vec<i64> = Vec::new();
+        let mut ch_other: Vec<i64> = Vec::new();
+
+        let mut prec_x: Vec<u8> = Vec::new();
+        let mut prec_y: Vec<u8> = Vec::new();
+        let mut prec_z: Vec<u8> = Vec::new();
+        let mut prec_e: Vec<u8> = Vec::new();
+        let mut prec_f: Vec<u8> = Vec::new();
+        let mut prec_other: Vec<u8> = Vec::new();
+
+        for line in text.lines() {
+            let line_trim = line.trim();
+            if line_trim.is_empty() || line_trim.starts_with(';') || line_trim.starts_with('(') || line_trim.starts_with('%') {
+                let key = (line.to_string(), Vec::new());
+                let t_id = *tmpl_map.entry(key.clone()).or_insert_with(|| {
+                    let id = templates.len() as u32;
+                    templates.push(key);
+                    id
+                });
+                line_tmpl_ids.push(t_id);
+                continue;
+            }
+
+            let bytes = line.as_bytes();
+            let mut i = 0;
+            let mut template_str = String::with_capacity(line.len());
+            let mut slot_axes: Vec<char> = Vec::new();
+
+            while i < bytes.len() {
+                let c = bytes[i];
+                if Self::is_axis_char(c) && i + 1 < bytes.len() && Self::is_num_char(bytes[i + 1]) {
+                    let axis = (c as char).to_ascii_uppercase();
+                    template_str.push(c as char);
+                    template_str.push('{');
+                    template_str.push(axis);
+                    template_str.push('}');
+                    slot_axes.push(axis);
+
+                    i += 1;
+                    let num_start = i;
+                    while i < bytes.len() && Self::is_num_char(bytes[i]) {
+                        i += 1;
+                    }
+                    let num_str = &line[num_start..i];
+
+                    let p: u8 = if num_str.ends_with('.') {
+                        255
+                    } else if let Some(dot_pos) = num_str.find('.') {
+                        (num_str.len() - dot_pos - 1) as u8
+                    } else {
+                        0
+                    };
+
+                    let val_f: f64 = num_str.parse().unwrap_or(0.0);
+                    let scale = 10f64.powi(if p == 255 { 0 } else { p as i32 });
+                    let val_int = (val_f * scale).round() as i64;
+
+                    match axis {
+                        'X' => { ch_x.push(val_int); prec_x.push(p); }
+                        'Y' => { ch_y.push(val_int); prec_y.push(p); }
+                        'Z' => { ch_z.push(val_int); prec_z.push(p); }
+                        'E' => { ch_e.push(val_int); prec_e.push(p); }
+                        'F' => { ch_f.push(val_int); prec_f.push(p); }
+                        _ => { ch_other.push(val_int); prec_other.push(p); }
+                    }
+                } else {
+                    template_str.push(c as char);
+                    i += 1;
+                }
+            }
+
+            let key = (template_str, slot_axes);
+            let t_id = *tmpl_map.entry(key.clone()).or_insert_with(|| {
+                let id = templates.len() as u32;
+                templates.push(key);
+                id
+            });
+            line_tmpl_ids.push(t_id);
+        }
+
+        let d2_x = delta_of_delta(&ch_x);
+        let d2_y = delta_of_delta(&ch_y);
+        let d1_z = delta_1d(&ch_z);
+        let d1_e = delta_1d(&ch_e);
+        let d1_f = delta_1d(&ch_f);
+        let d1_oth = delta_1d(&ch_other);
+
+        let b_x = pack_zigzag_varints(&d2_x);
+        let b_y = pack_zigzag_varints(&d2_y);
+        let b_z = pack_zigzag_varints(&d1_z);
+        let b_e = pack_zigzag_varints(&d1_e);
+        let b_f = pack_zigzag_varints(&d1_f);
+        let b_oth = pack_zigzag_varints(&d1_oth);
+
+        let mut tmpl_bytes = Vec::new();
+        for (tmpl_str, slot_axes) in &templates {
+            let s_bytes = tmpl_str.as_bytes();
+            tmpl_bytes.extend_from_slice(&(s_bytes.len() as u32).to_le_bytes());
+            tmpl_bytes.extend_from_slice(s_bytes);
+            tmpl_bytes.push(slot_axes.len() as u8);
+            for &a in slot_axes {
+                tmpl_bytes.push(a as u8);
+            }
+        }
+
+        let b_line_ids = pack_varints_u32(&line_tmpl_ids);
+
+        let sections: [&[u8]; 14] = [
+            &tmpl_bytes, &b_line_ids, &b_x, &b_y, &b_z, &b_e, &b_f, &b_oth,
+            &prec_x, &prec_y, &prec_z, &prec_e, &prec_f, &prec_other,
+        ];
+
+        let mut stream = Vec::with_capacity(9 + 14 * 4 + sections.iter().map(|s| s.len()).sum::<usize>());
+        stream.extend_from_slice(&(templates.len() as u32).to_le_bytes());
+        stream.extend_from_slice(&(line_tmpl_ids.len() as u32).to_le_bytes());
+        stream.push(flags);
+
+        for sec in &sections {
+            stream.extend_from_slice(&(sec.len() as u32).to_le_bytes());
+        }
+        for sec in &sections {
+            stream.extend_from_slice(sec);
+        }
+
+        Ok(stream)
+    }
+
+    /// Pure inverse transform: rebuilds exact original G-code from uncompressed stream buffer.
+    pub fn untransform_gcode_stream(stream: &[u8]) -> Result<Vec<u8>, String> {
+        if stream.len() < 9 + 14 * 4 {
+            return Err("G-code stream truncated".to_string());
+        }
+
+        let num_tmpls = u32::from_le_bytes(stream[0..4].try_into().unwrap()) as usize;
+        let num_lines = u32::from_le_bytes(stream[4..8].try_into().unwrap()) as usize;
+        let flags = stream[8];
+
+        let mut offset = 9;
+        let mut lens = [0usize; 14];
+        for i in 0..14 {
+            lens[i] = u32::from_le_bytes(stream[offset..offset + 4].try_into().unwrap()) as usize;
+            offset += 4;
+        }
+
+        let mut slices = Vec::with_capacity(14);
+        for i in 0..14 {
+            if offset + lens[i] > stream.len() {
+                return Err("Corrupt G-code stream section bounds".to_string());
+            }
+            slices.push(&stream[offset..offset + lens[i]]);
+            offset += lens[i];
+        }
+
+        let tmpl_bytes = slices[0];
+        let b_line_ids = slices[1];
+
+        let b_x = slices[2];
+        let b_y = slices[3];
+        let b_z = slices[4];
+        let b_e = slices[5];
+        let b_f = slices[6];
+        let b_oth = slices[7];
+
+        let prec_x = slices[8];
+        let prec_y = slices[9];
+        let prec_z = slices[10];
+        let prec_e = slices[11];
+        let prec_f = slices[12];
+        let prec_oth = slices[13];
+
+        let d2_x = unpack_zigzag_varints(b_x);
+        let d2_y = unpack_zigzag_varints(b_y);
+        let d1_z = unpack_zigzag_varints(b_z);
+        let d1_e = unpack_zigzag_varints(b_e);
+        let d1_f = unpack_zigzag_varints(b_f);
+        let d1_oth = unpack_zigzag_varints(b_oth);
+
+        let ch_x = invert_delta_of_delta(&d2_x);
+        let ch_y = invert_delta_of_delta(&d2_y);
+        let ch_z = invert_delta_1d(&d1_z);
+        let ch_e = invert_delta_1d(&d1_e);
+        let ch_f = invert_delta_1d(&d1_f);
+        let ch_other = invert_delta_1d(&d1_oth);
+
+        let mut templates: Vec<(String, Vec<char>)> = Vec::with_capacity(num_tmpls);
+        let mut t_idx = 0;
+        for _ in 0..num_tmpls {
+            if t_idx + 4 > tmpl_bytes.len() { break; }
+            let s_len = u32::from_le_bytes(tmpl_bytes[t_idx..t_idx + 4].try_into().unwrap()) as usize;
+            t_idx += 4;
+            let s_str = std::str::from_utf8(&tmpl_bytes[t_idx..t_idx + s_len]).map_err(|e| e.to_string())?.to_string();
+            t_idx += s_len;
+            let num_slots = tmpl_bytes[t_idx] as usize;
+            t_idx += 1;
+            let mut slots = Vec::with_capacity(num_slots);
+            for _ in 0..num_slots {
+                slots.push(tmpl_bytes[t_idx] as char);
+                t_idx += 1;
+            }
+            templates.push((s_str, slots));
+        }
+
+        let line_ids = unpack_varints_u32(b_line_ids, num_lines);
+
+        let mut idx_x = 0;
+        let mut idx_y = 0;
+        let mut idx_z = 0;
+        let mut idx_e = 0;
+        let mut idx_f = 0;
+        let mut idx_oth = 0;
+
+        let has_crlf = (flags & 1) != 0;
+        let has_trailing_newline = (flags & 2) != 0;
+        let line_ending = if has_crlf { "\r\n" } else { "\n" };
+
+        let mut out = Vec::with_capacity(num_lines * 40);
+
+        for (i, &t_id) in line_ids.iter().enumerate() {
+            let (ref tmpl_str, ref slots) = templates[t_id as usize];
+            if slots.is_empty() {
+                out.extend_from_slice(tmpl_str.as_bytes());
+            } else {
+                let mut line_res = String::with_capacity(tmpl_str.len() + slots.len() * 10);
+                let mut slot_it = slots.iter();
+
+                let mut cur = tmpl_str.as_str();
+                while let Some(open_pos) = cur.find('{') {
+                    line_res.push_str(&cur[..open_pos]);
+                    let close_pos = cur[open_pos..].find('}').unwrap() + open_pos;
+                    let axis = *slot_it.next().unwrap();
+
+                    let (val, p) = match axis {
+                        'X' => { let res = (ch_x[idx_x], prec_x[idx_x]); idx_x += 1; res }
+                        'Y' => { let res = (ch_y[idx_y], prec_y[idx_y]); idx_y += 1; res }
+                        'Z' => { let res = (ch_z[idx_z], prec_z[idx_z]); idx_z += 1; res }
+                        'E' => { let res = (ch_e[idx_e], prec_e[idx_e]); idx_e += 1; res }
+                        'F' => { let res = (ch_f[idx_f], prec_f[idx_f]); idx_f += 1; res }
+                        _ => { let res = (ch_other[idx_oth], prec_oth[idx_oth]); idx_oth += 1; res }
+                    };
+
+                    let scale = 10f64.powi(if p == 255 { 0 } else { p as i32 });
+                    let val_f = (val as f64) / scale;
+                    let formatted = if p == 255 {
+                        format!("{}.", val)
+                    } else if p > 0 {
+                        format!("{:.*}", p as usize, val_f)
+                    } else {
+                        format!("{}", val)
+                    };
+                    line_res.push_str(&formatted);
+                    cur = &cur[close_pos + 1..];
+                }
+                line_res.push_str(cur);
+                out.extend_from_slice(line_res.as_bytes());
+            }
+
+            if i + 1 < line_ids.len() || has_trailing_newline {
+                out.extend_from_slice(line_ending.as_bytes());
+            }
+        }
+
+        Ok(out)
     }
 
     /// Compress raw G-code text bytes into a DMC-Gcode binary payload.
@@ -504,6 +787,23 @@ mod tests {
         let recon = GcodeCodec::decompress_gcode(&payload, num_lines as usize, num_tmpls as usize).unwrap();
 
         assert_eq!(gcode_sample.as_slice(), recon.as_slice(), "G-code exact byte reconstruction failed!");
+    }
+
+    #[test]
+    fn test_gcode_stream_pure_transform_roundtrip() {
+        use std::fs;
+        use std::path::Path;
+        let dir = Path::new("../real_datasets/gcode");
+        if !dir.exists() { return; }
+        for entry in fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().and_then(|s| s.to_str()) == Some("gcode") {
+                let raw = fs::read(&path).unwrap();
+                let stream = GcodeCodec::transform_gcode_stream(&raw).expect("Transform failed");
+                let untransformed = GcodeCodec::untransform_gcode_stream(&stream).expect("Untransform failed");
+                assert_eq!(untransformed, raw, "Mismatch on pure transform of {:?}", path);
+            }
+        }
     }
 
     #[test]

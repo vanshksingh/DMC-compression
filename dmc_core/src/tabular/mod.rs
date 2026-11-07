@@ -62,8 +62,9 @@ pub fn is_tabular(data: &[u8]) -> bool {
 }
 
 /// Parse CSV/TSV into cells with quote preservation
-fn parse_csv_cells(raw: &[u8]) -> Result<(u8, bool, usize, usize, Vec<Vec<Vec<u8>>>), DmcError> {
+fn parse_csv_cells(raw: &[u8]) -> Result<(u8, bool, bool, usize, usize, Vec<Vec<Vec<u8>>>), DmcError> {
     let has_crlf = raw.windows(2).any(|w| w == b"\r\n");
+    let has_trailing_newline = raw.ends_with(b"\n");
 
     // Detect delimiter from first non-empty line
     let mut delim = b',';
@@ -125,17 +126,121 @@ fn parse_csv_cells(raw: &[u8]) -> Result<(u8, bool, usize, usize, Vec<Vec<Vec<u8
         }
     }
 
-    Ok((delim, has_crlf, num_rows, num_cols, rows))
+    Ok((delim, has_crlf, has_trailing_newline, num_rows, num_cols, rows))
+}
+
+/// Transform tabular data using reversible columnar reorganization into a pure stream.
+pub fn transform_tabular_stream(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
+    let (delim, has_crlf, has_trailing_newline, num_rows, num_cols, rows) = parse_csv_cells(raw)?;
+
+    let mut out = Vec::new();
+    let flags: u8 = (if has_crlf { 1 } else { 0 }) | (if has_trailing_newline { 2 } else { 0 });
+    out.push(delim);
+    out.push(flags);
+    out.extend_from_slice(&(num_rows as u32).to_le_bytes());
+    out.extend_from_slice(&(num_cols as u32).to_le_bytes());
+
+    for c in 0..num_cols {
+        let mut lengths = Vec::with_capacity(num_rows);
+        let mut bytes = Vec::new();
+        for r in 0..num_rows {
+            let cell = &rows[r][c];
+            lengths.push(cell.len() as u32);
+            bytes.extend_from_slice(cell);
+        }
+
+        for &len in &lengths {
+            let mut val = len;
+            while val >= 0x80 {
+                out.push(((val & 0x7F) | 0x80) as u8);
+                val >>= 7;
+            }
+            out.push((val & 0x7F) as u8);
+        }
+        out.extend_from_slice(&bytes);
+    }
+
+    Ok(out)
+}
+
+/// Untransform pure tabular stream back into exact original CSV/TSV bytes.
+pub fn untransform_tabular_stream(stream: &[u8]) -> Result<Vec<u8>, DmcError> {
+    if stream.len() < 10 {
+        return Err(DmcError::UnexpectedEof { expected: 10, available: stream.len() });
+    }
+
+    let delim = stream[0];
+    let flags = stream[1];
+    let has_crlf = (flags & 1) != 0;
+    let has_trailing_newline = (flags & 2) != 0;
+    let num_rows = u32::from_le_bytes([stream[2], stream[3], stream[4], stream[5]]) as usize;
+    let num_cols = u32::from_le_bytes([stream[6], stream[7], stream[8], stream[9]]) as usize;
+
+    let col_payload = &stream[10..];
+
+    // Reconstruct columns
+    let mut columns: Vec<Vec<Vec<u8>>> = Vec::with_capacity(num_cols);
+    let mut offset = 0;
+
+    for _ in 0..num_cols {
+        let mut lengths = Vec::with_capacity(num_rows);
+        for _ in 0..num_rows {
+            let mut len = 0usize;
+            let mut shift = 0;
+            loop {
+                if offset >= col_payload.len() {
+                    return Err(DmcError::UnexpectedEof { expected: offset + 1, available: col_payload.len() });
+                }
+                let b = col_payload[offset] as usize;
+                offset += 1;
+                len |= (b & 0x7F) << shift;
+                if (b & 0x80) == 0 {
+                    break;
+                }
+                shift += 7;
+            }
+            lengths.push(len);
+        }
+
+        let mut col_cells = Vec::with_capacity(num_rows);
+        for &len in &lengths {
+            if offset + len > col_payload.len() {
+                return Err(DmcError::UnexpectedEof { expected: offset + len, available: col_payload.len() });
+            }
+            col_cells.push(col_payload[offset..offset + len].to_vec());
+            offset += len;
+        }
+        columns.push(col_cells);
+    }
+
+    // Interleave rows
+    let mut out = Vec::new();
+    let newline = if has_crlf { b"\r\n".as_slice() } else { b"\n".as_slice() };
+
+    for r in 0..num_rows {
+        for c in 0..num_cols {
+            if c > 0 {
+                out.push(delim);
+            }
+            out.extend_from_slice(&columns[c][r]);
+        }
+        if r + 1 < num_rows || has_trailing_newline {
+            out.extend_from_slice(newline);
+        }
+    }
+
+    Ok(out)
 }
 
 /// Compress tabular data using reversible columnar reorganization
 pub fn tabular_compress(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
-    let (delim, has_crlf, num_rows, num_cols, rows) = parse_csv_cells(raw)?;
+    let (delim, has_crlf, has_trailing_newline, num_rows, num_cols, rows) = parse_csv_cells(raw)?;
 
     let mut out = Vec::new();
+    let flags: u8 = (if has_crlf { 1 } else { 0 }) | (if has_trailing_newline { 2 } else { 0 });
     // 1. Tabular metadata header
     out.push(delim);
-    out.push(if has_crlf { 1u8 } else { 0u8 });
+    out.push(flags);
     out.extend_from_slice(&(num_rows as u32).to_le_bytes());
     out.extend_from_slice(&(num_cols as u32).to_le_bytes());
 
@@ -172,7 +277,9 @@ pub fn tabular_decompress(data: &[u8], _orig_len: usize) -> Result<Vec<u8>, DmcE
     }
 
     let delim = data[0];
-    let has_crlf = data[1] == 1;
+    let flags = data[1];
+    let has_crlf = (flags & 1) != 0;
+    let has_trailing_newline = (flags & 2) != 0;
     let num_rows = u32::from_le_bytes([data[2], data[3], data[4], data[5]]) as usize;
     let num_cols = u32::from_le_bytes([data[6], data[7], data[8], data[9]]) as usize;
 
@@ -222,7 +329,9 @@ pub fn tabular_decompress(data: &[u8], _orig_len: usize) -> Result<Vec<u8>, DmcE
             }
             out.extend_from_slice(&columns[c][r]);
         }
-        out.extend_from_slice(newline);
+        if r + 1 < num_rows || has_trailing_newline {
+            out.extend_from_slice(newline);
+        }
     }
 
     Ok(out)
@@ -239,6 +348,10 @@ mod tests {
         let comp = tabular_compress(sample).expect("Compress failed");
         let decomp = tabular_decompress(&comp, sample.len()).expect("Decompress failed");
         assert_eq!(&decomp, sample);
+
+        let stream = transform_tabular_stream(sample).expect("Tabular transform failed");
+        let recon = untransform_tabular_stream(&stream).expect("Tabular untransform failed");
+        assert_eq!(&recon, sample);
     }
 
     #[test]

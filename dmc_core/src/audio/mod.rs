@@ -246,6 +246,310 @@ pub fn audio_compress(data: &[u8]) -> Result<Vec<u8>, DmcError> {
     Ok(out)
 }
 
+/// Pure stream transform: decorrelate and predict audio frames into a continuous stream.
+pub fn transform_audio_stream(data: &[u8]) -> Result<Vec<u8>, DmcError> {
+    let wav = parse_wav(data)?;
+
+    let mut out = Vec::new();
+    let hdr_len = wav.header_bytes.len() as u32;
+    out.extend_from_slice(&hdr_len.to_le_bytes());
+    out.extend_from_slice(&wav.header_bytes);
+
+    if wav.bits_per_sample == 16 {
+        let num_samples = wav.pcm_bytes.len() / 2;
+        let mut samples: Vec<i16> = Vec::with_capacity(num_samples);
+        for chunk in wav.pcm_bytes.chunks_exact(2) {
+            samples.push(i16::from_le_bytes([chunk[0], chunk[1]]));
+        }
+
+        let channels = wav.channels as usize;
+        let num_frames_per_channel = num_samples / channels;
+        let mut channel_streams: Vec<Vec<i32>> = vec![Vec::with_capacity(num_frames_per_channel); channels];
+
+        for i in 0..num_frames_per_channel {
+            for c in 0..channels {
+                channel_streams[c].push(samples[i * channels + c] as i32);
+            }
+        }
+
+        if channels == 2 {
+            for i in 0..num_frames_per_channel {
+                let l = channel_streams[0][i];
+                let r = channel_streams[1][i];
+                let mid = l;
+                let side = r - l;
+                channel_streams[0][i] = mid;
+                channel_streams[1][i] = side;
+            }
+        }
+
+        let mut frame_orders = Vec::new();
+        let mut residuals = Vec::with_capacity(num_samples);
+
+        for ch in &channel_streams {
+            let mut offset = 0;
+            while offset < ch.len() {
+                let rem = ch.len() - offset;
+                let cur_frame_size = rem.min(FRAME_SIZE);
+                let frame = &ch[offset..offset + cur_frame_size];
+                offset += cur_frame_size;
+
+                if cur_frame_size < 4 {
+                    residuals.extend_from_slice(frame);
+                    frame_orders.push(0);
+                    continue;
+                }
+
+                // Compute order 1, 2, 3 residuals
+                let mut e1 = Vec::with_capacity(frame.len());
+                let mut e2 = Vec::with_capacity(frame.len());
+                let mut e3 = Vec::with_capacity(frame.len());
+
+                let mut s1: i64 = 0;
+                let mut s2: i64 = 0;
+                let mut s3: i64 = 0;
+
+                for (t, &val) in frame.iter().enumerate() {
+                    let r1 = if t == 0 { val } else { val - frame[t - 1] };
+                    e1.push(r1);
+                    s1 += r1.abs() as i64;
+
+                    let r2 = if t == 0 {
+                        val
+                    } else if t == 1 {
+                        val - frame[t - 1]
+                    } else {
+                        val - (2 * frame[t - 1] - frame[t - 2])
+                    };
+                    e2.push(r2);
+                    s2 += r2.abs() as i64;
+
+                    let r3 = if t == 0 {
+                        val
+                    } else if t == 1 {
+                        val - frame[t - 1]
+                    } else if t == 2 {
+                        val - (2 * frame[1] - frame[0])
+                    } else {
+                        val - (3 * frame[t - 1] - 3 * frame[t - 2] + frame[t - 3])
+                    };
+                    e3.push(r3);
+                    s3 += r3.abs() as i64;
+                }
+
+                if s1 <= s2 && s1 <= s3 {
+                    residuals.extend(e1);
+                    frame_orders.push(1);
+                } else if s2 <= s3 {
+                    residuals.extend(e2);
+                    frame_orders.push(2);
+                } else {
+                    residuals.extend(e3);
+                    frame_orders.push(3);
+                }
+            }
+        }
+
+        let orders_len = frame_orders.len() as u32;
+        out.extend_from_slice(&orders_len.to_le_bytes());
+        out.extend_from_slice(&frame_orders);
+
+        let mut low_plane = Vec::with_capacity(residuals.len());
+        let mut high_plane = Vec::with_capacity(residuals.len());
+
+        for &e in &residuals {
+            let zz = ((e << 1) ^ (e >> 31)) as u32;
+            low_plane.push((zz & 0xFF) as u8);
+            high_plane.push(((zz >> 8) & 0xFF) as u8);
+        }
+
+        out.extend_from_slice(&high_plane);
+        out.extend_from_slice(&low_plane);
+    } else {
+        out.extend_from_slice(&(0u32).to_le_bytes());
+        let mut prev = 0u8;
+        for &b in &wav.pcm_bytes {
+            out.push(b.wrapping_sub(prev));
+            prev = b;
+        }
+    }
+
+    Ok(out)
+}
+
+/// Untransform pure audio stream back to exact original WAV bytes.
+pub fn untransform_audio_stream(stream: &[u8]) -> Result<Vec<u8>, DmcError> {
+    if stream.len() < 4 {
+        return Err(DmcError::UnexpectedEof { expected: 4, available: stream.len() });
+    }
+
+    let mut offset = 0;
+    let hdr_len = u32::from_le_bytes([stream[0], stream[1], stream[2], stream[3]]) as usize;
+    offset += 4;
+
+    if offset + hdr_len > stream.len() {
+        return Err(DmcError::UnexpectedEof { expected: offset + hdr_len, available: stream.len() });
+    }
+
+    let header_bytes = &stream[offset..offset + hdr_len];
+    offset += hdr_len;
+
+    let channels = u16::from_le_bytes([header_bytes[22], header_bytes[23]]) as usize;
+    let bits_per_sample = u16::from_le_bytes([header_bytes[34], header_bytes[35]]) as usize;
+
+    let mut data_chunk_len = 0usize;
+    let mut h_off = 12;
+    while h_off + 8 <= header_bytes.len() {
+        let chunk_id = &header_bytes[h_off..h_off + 4];
+        let chunk_size = u32::from_le_bytes([
+            header_bytes[h_off + 4],
+            header_bytes[h_off + 5],
+            header_bytes[h_off + 6],
+            header_bytes[h_off + 7],
+        ]) as usize;
+        if chunk_id == b"data" {
+            data_chunk_len = chunk_size;
+            break;
+        }
+        h_off += 8 + chunk_size;
+    }
+
+    let num_total_samples = data_chunk_len / (bits_per_sample / 8);
+
+    if bits_per_sample == 16 {
+        if offset + 4 > stream.len() {
+            return Err(DmcError::UnexpectedEof { expected: offset + 4, available: stream.len() });
+        }
+        let orders_len = u32::from_le_bytes([
+            stream[offset],
+            stream[offset + 1],
+            stream[offset + 2],
+            stream[offset + 3],
+        ]) as usize;
+        offset += 4;
+
+        if offset + orders_len > stream.len() {
+            return Err(DmcError::UnexpectedEof { expected: offset + orders_len, available: stream.len() });
+        }
+        let frame_orders = &stream[offset..offset + orders_len];
+        offset += orders_len;
+
+        let transformed_payload = &stream[offset..];
+        if transformed_payload.len() < num_total_samples * 2 {
+            return Err(DmcError::UnexpectedEof {
+                expected: num_total_samples * 2,
+                available: transformed_payload.len(),
+            });
+        }
+
+        let high_plane = &transformed_payload[..num_total_samples];
+        let low_plane = &transformed_payload[num_total_samples..num_total_samples * 2];
+
+        let mut residuals = Vec::with_capacity(num_total_samples);
+        for i in 0..num_total_samples {
+            let zz = (low_plane[i] as u32) | ((high_plane[i] as u32) << 8);
+            let e = ((zz >> 1) as i32) ^ (-((zz & 1) as i32));
+            residuals.push(e);
+        }
+
+        let num_frames_per_channel = num_total_samples / channels;
+        let mut channel_streams: Vec<Vec<i32>> = Vec::with_capacity(channels);
+
+        let mut res_offset = 0;
+        let mut order_idx = 0;
+
+        for _ in 0..channels {
+            let mut ch = Vec::with_capacity(num_frames_per_channel);
+            while ch.len() < num_frames_per_channel {
+                let rem = num_frames_per_channel - ch.len();
+                let cur_frame_size = rem.min(FRAME_SIZE);
+
+                if cur_frame_size < 4 {
+                    ch.extend_from_slice(&residuals[res_offset..res_offset + cur_frame_size]);
+                    res_offset += cur_frame_size;
+                    order_idx += 1;
+                    continue;
+                }
+
+                let order = frame_orders[order_idx];
+                order_idx += 1;
+
+                let frame_res = &residuals[res_offset..res_offset + cur_frame_size];
+                res_offset += cur_frame_size;
+
+                let mut frame_samples = Vec::with_capacity(cur_frame_size);
+                for (t, &r) in frame_res.iter().enumerate() {
+                    let s = match order {
+                        1 => if t == 0 { r } else { r + frame_samples[t - 1] },
+                        2 => {
+                            if t == 0 {
+                                r
+                            } else if t == 1 {
+                                r + frame_samples[0]
+                            } else {
+                                r + 2 * frame_samples[t - 1] - frame_samples[t - 2]
+                            }
+                        }
+                        3 => {
+                            if t == 0 {
+                                r
+                            } else if t == 1 {
+                                r + frame_samples[0]
+                            } else if t == 2 {
+                                r + 2 * frame_samples[1] - frame_samples[0]
+                            } else {
+                                r + 3 * frame_samples[t - 1] - 3 * frame_samples[t - 2] + frame_samples[t - 3]
+                            }
+                        }
+                        _ => r,
+                    };
+                    frame_samples.push(s);
+                }
+                ch.extend(frame_samples);
+            }
+            channel_streams.push(ch);
+        }
+
+        let mut raw_pcm = Vec::with_capacity(data_chunk_len);
+        if channels == 2 {
+            for i in 0..num_frames_per_channel {
+                let mid = channel_streams[0][i];
+                let side = channel_streams[1][i];
+                let left = mid;
+                let right = left + side;
+                raw_pcm.extend_from_slice(&(left as i16).to_le_bytes());
+                raw_pcm.extend_from_slice(&(right as i16).to_le_bytes());
+            }
+        } else {
+            for i in 0..num_frames_per_channel {
+                for c in 0..channels {
+                    let s = channel_streams[c][i];
+                    raw_pcm.extend_from_slice(&(s as i16).to_le_bytes());
+                }
+            }
+        }
+
+        let mut reconstructed = Vec::with_capacity(header_bytes.len() + raw_pcm.len());
+        reconstructed.extend_from_slice(header_bytes);
+        reconstructed.extend_from_slice(&raw_pcm);
+        Ok(reconstructed)
+    } else {
+        offset += 4; // skip orders_len = 0
+        let res = &stream[offset..];
+        let mut raw_pcm = Vec::with_capacity(data_chunk_len);
+        let mut prev = 0u8;
+        for &r in res {
+            let b = prev.wrapping_add(r);
+            raw_pcm.push(b);
+            prev = b;
+        }
+        let mut reconstructed = Vec::with_capacity(header_bytes.len() + raw_pcm.len());
+        reconstructed.extend_from_slice(header_bytes);
+        reconstructed.extend_from_slice(&raw_pcm);
+        Ok(reconstructed)
+    }
+}
+
 /// Decompress WAV audio data
 pub fn audio_decompress(data: &[u8]) -> Result<Vec<u8>, DmcError> {
     if data.len() < 4 {
@@ -472,6 +776,10 @@ mod tests {
         assert!(compressed.len() < wav_bytes.len());
         let decompressed = audio_decompress(&compressed).expect("Decompression failed");
         assert_eq!(decompressed, wav_bytes);
+
+        let stream = transform_audio_stream(&wav_bytes).expect("Audio stream transform failed");
+        let recon_stream = untransform_audio_stream(&stream).expect("Audio stream untransform failed");
+        assert_eq!(recon_stream, wav_bytes);
     }
 
     #[test]

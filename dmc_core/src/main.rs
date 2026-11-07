@@ -74,6 +74,34 @@ enum Commands {
         /// Compressed DMC file
         compressed: PathBuf,
     },
+    /// Transform raw data using format-specific pure structural transforms
+    Transform {
+        /// Input file
+        input: PathBuf,
+        /// Output transformed stream file
+        output: PathBuf,
+    },
+    /// Untransform pure structural stream back into exact original bytes
+    Untransform {
+        /// Input transformed stream file
+        input: PathBuf,
+        /// Output reconstructed file
+        output: PathBuf,
+    },
+    /// Compress byte stream using PAQ context mixing backend
+    PaqCompress {
+        /// Input file
+        input: PathBuf,
+        /// Output compressed file
+        output: PathBuf,
+    },
+    /// Decompress byte stream using PAQ context mixing backend
+    PaqDecompress {
+        /// Input compressed file
+        input: PathBuf,
+        /// Output decompressed file
+        output: PathBuf,
+    },
 }
 
 fn load_image(path: &Path) -> Result<(ImageBuffer, usize, usize, usize), String> {
@@ -539,6 +567,53 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
 
             println!("=========================================================================================");
+            Ok(())
+        }
+        Commands::Transform { input, output } => {
+            let raw = fs::read(&input)?;
+            let stream = match detect::specialist_transform_stream(&raw) {
+                Some((codec_id, payload)) => {
+                    let mut out = vec![codec_id];
+                    out.extend_from_slice(&payload);
+                    out
+                }
+                None => {
+                    let mut out = vec![0xFFu8];
+                    out.extend_from_slice(&raw);
+                    out
+                }
+            };
+            fs::write(&output, &stream)?;
+            Ok(())
+        }
+        Commands::Untransform { input, output } => {
+            let stream = fs::read(&input)?;
+            if stream.is_empty() {
+                fs::write(&output, &[])?;
+                return Ok(());
+            }
+            let codec_id = stream[0];
+            let payload = &stream[1..];
+            let reconstructed = if codec_id == 0xFF {
+                payload.to_vec()
+            } else {
+                detect::specialist_untransform_stream(codec_id, payload)
+                    .map_err(|e| format!("Untransform failed: {:?}", e))?
+            };
+            fs::write(&output, &reconstructed)?;
+            Ok(())
+        }
+        Commands::PaqCompress { input, output } => {
+            let raw = fs::read(&input)?;
+            let comp = entropy::paq_cm::paq_cm_compress_best(&raw);
+            fs::write(&output, &comp)?;
+            Ok(())
+        }
+        Commands::PaqDecompress { input, output } => {
+            let comp = fs::read(&input)?;
+            let decomp = entropy::paq_cm::paq_cm_decompress(&comp, 256 * 1024 * 1024)
+                .map_err(|e| format!("PAQ decompress failed: {:?}", e))?;
+            fs::write(&output, &decomp)?;
             Ok(())
         }
     }
