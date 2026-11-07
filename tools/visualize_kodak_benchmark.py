@@ -62,3 +62,4 @@ def generate_kodak_chart():
 
 if __name__ == '__main__':
     generate_kodak_chart()
+

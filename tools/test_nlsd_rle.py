@@ -94,3 +94,4 @@ for p in [p_wall, p_pixel]:
     print(f"  PNG:      {png_sz} B")
     print(f"  WebP:     {webp_sz} B")
     print(f"  NLSD-RLE: {best_rle} B (vs WebP: {(webp_sz - best_rle)/webp_sz*100:+.1f}%)")
+

@@ -109,3 +109,4 @@ for p in images:
     
     vs_webp = ((webp_sz - best_pal_nlsd) / webp_sz) * 100.0
     print(f"{name:<32} | {k:>4} | {n_tot:>6} | {n_dict:>6} | {png_sz:>8,d} | {webp_sz:>8,d} | {cur_dmc:>8,d} | {best_pal_nlsd:>8,d} | {vs_webp:>+6.1f}%")
+
