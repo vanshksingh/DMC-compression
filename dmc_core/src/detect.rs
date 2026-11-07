@@ -63,20 +63,20 @@ pub fn specialist_compress(data: &[u8]) -> Option<(u8, Vec<u8>)> {
         }
     }
 
-    // 3. G-code Machine Toolpaths
-    if is_gcode(data) {
-        if let Ok(comp) = gcode_compress(data) {
-            if comp.len() < data.len() {
-                return Some((CODEC_GCODE_SPEC, comp));
-            }
-        }
-    }
-
-    // 4. Tabular Data (CSV, TSV)
+    // 3. Tabular Data (CSV, TSV)
     if is_tabular(data) {
         if let Ok(comp) = tabular_compress(data) {
             if comp.len() < data.len() {
                 return Some((CODEC_TABULAR_SPEC, comp));
+            }
+        }
+    }
+
+    // 4. G-code Machine Toolpaths
+    if is_gcode(data) {
+        if let Ok(comp) = gcode_compress(data) {
+            if comp.len() < data.len() {
+                return Some((CODEC_GCODE_SPEC, comp));
             }
         }
     }
@@ -129,6 +129,12 @@ pub fn specialist_decompress(codec_id: u8, payload: &[u8], orig_len: usize) -> R
             zstd::bulk::decompress(payload, orig_len)
                 .map_err(|e| DmcError::CorruptPayload(e.to_string()))
         }
+        crate::format::CODEC_FALLBACK_BZIP2 => {
+            crate::container::bzip2_decompress_fallback(payload, orig_len)
+        }
+        crate::format::CODEC_FALLBACK_BROTLI => {
+            crate::container::brotli_decompress_fallback(payload, orig_len)
+        }
         CODEC_AUDIO_SPEC => audio_decompress(payload),
         CODEC_MESH_SPEC => mesh_decompress(payload, orig_len),
         CODEC_GCODE_SPEC => gcode_decompress(payload, orig_len),
@@ -178,15 +184,15 @@ pub fn specialist_transform_stream(data: &[u8]) -> Option<(u8, Vec<u8>)> {
         }
     }
 
-    if is_gcode(data) {
-        if let Ok(stream) = GcodeCodec::transform_gcode_stream(data) {
-            return Some((CODEC_GCODE_SPEC, stream));
-        }
-    }
-
     if is_tabular(data) {
         if let Ok(stream) = crate::tabular::transform_tabular_stream(data) {
             return Some((CODEC_TABULAR_SPEC, stream));
+        }
+    }
+
+    if is_gcode(data) {
+        if let Ok(stream) = GcodeCodec::transform_gcode_stream(data) {
+            return Some((CODEC_GCODE_SPEC, stream));
         }
     }
 

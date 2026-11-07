@@ -26,6 +26,8 @@ pub const CODEC_TENSOR_SPEC: u8 = 8;
 pub const CODEC_NUMERIC_SPEC: u8 = 8;
 pub const CODEC_POINTCLOUD_SPEC: u8 = 9;
 pub const CODEC_TEXT_SPEC: u8 = 10;
+pub const CODEC_FALLBACK_BZIP2: u8 = 11;
+pub const CODEC_FALLBACK_BROTLI: u8 = 12;
 pub const CODEC_DMC6_PAQ: u8 = 0x20;
 
 /// File header for DMC 5.0 container format.

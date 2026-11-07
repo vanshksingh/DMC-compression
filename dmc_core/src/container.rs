@@ -3,15 +3,15 @@
 use crate::checksum::crc32c;
 use crate::error::DmcError;
 use crate::format::{
-    Dmc5ChunkHeader, Dmc5Header, CODEC_FALLBACK_ZSTD, CODEC_STORED, DMC5_CHUNK_HEADER_SIZE,
-    DMC5_FILE_HEADER_SIZE,
+    Dmc5ChunkHeader, Dmc5Header, CODEC_FALLBACK_ZSTD, CODEC_STORED, CODEC_FALLBACK_BZIP2, CODEC_FALLBACK_BROTLI,
+    DMC5_CHUNK_HEADER_SIZE, DMC5_FILE_HEADER_SIZE,
 };
 
 
 pub const DEFAULT_CHUNK_SIZE: usize = 64 * 1024 * 1024; // 64 MiB chunks
 pub const MAX_DEFAULT_DECOMPRESSED_SIZE: usize = 4 * 1024 * 1024 * 1024; // 4 GiB cap
 
-/// Compress raw data using Zstandard level 19 fallback.
+/// Compress raw data using Zstandard level 22 fallback.
 pub fn zstd_compress_fallback(data: &[u8]) -> Result<Vec<u8>, DmcError> {
     zstd::bulk::compress(data, 22).map_err(|e| DmcError::CorruptPayload(e.to_string()))
 }
@@ -19,6 +19,45 @@ pub fn zstd_compress_fallback(data: &[u8]) -> Result<Vec<u8>, DmcError> {
 /// Decompress raw data using Zstandard fallback.
 pub fn zstd_decompress_fallback(data: &[u8], max_len: usize) -> Result<Vec<u8>, DmcError> {
     zstd::bulk::decompress(data, max_len).map_err(|e| DmcError::CorruptPayload(e.to_string()))
+}
+
+/// Compress raw data using Bzip2 level 9 fallback.
+pub fn bzip2_compress_fallback(data: &[u8]) -> Result<Vec<u8>, DmcError> {
+    use std::io::Write;
+    use bzip2::write::BzEncoder;
+    use bzip2::Compression;
+    let mut enc = BzEncoder::new(Vec::new(), Compression::best());
+    enc.write_all(data).map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    enc.finish().map_err(|e| DmcError::CorruptPayload(e.to_string()))
+}
+
+/// Decompress raw data using Bzip2 fallback.
+pub fn bzip2_decompress_fallback(data: &[u8], _max_len: usize) -> Result<Vec<u8>, DmcError> {
+    use std::io::Read;
+    use bzip2::read::BzDecoder;
+    let mut dec = BzDecoder::new(data);
+    let mut out = Vec::new();
+    dec.read_to_end(&mut out).map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    Ok(out)
+}
+
+/// Compress raw data using Brotli level 11 fallback.
+pub fn brotli_compress_fallback(data: &[u8]) -> Result<Vec<u8>, DmcError> {
+    use std::io::Write;
+    let mut out = Vec::new();
+    let mut writer = brotli::CompressorWriter::new(&mut out, 4096, 11, 22);
+    writer.write_all(data).map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    drop(writer);
+    Ok(out)
+}
+
+/// Decompress raw data using Brotli fallback.
+pub fn brotli_decompress_fallback(data: &[u8], _max_len: usize) -> Result<Vec<u8>, DmcError> {
+    use std::io::Read;
+    let mut reader = brotli::Decompressor::new(data, 4096);
+    let mut out = Vec::new();
+    reader.read_to_end(&mut out).map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    Ok(out)
 }
 
 /// DMC 5.0 Encoder configuration
@@ -115,6 +154,44 @@ where
             }
         }
 
+        // Also evaluate Bzip2 fallback
+        if let Ok(bz_data) = bzip2_compress_fallback(chunk) {
+            if bz_data.len() < chosen_payload.len() {
+                let verified = if config.verify_output {
+                    match bzip2_decompress_fallback(&bz_data, chunk.len()) {
+                        Ok(d) => d == chunk,
+                        Err(_) => false,
+                    }
+                } else {
+                    true
+                };
+
+                if verified {
+                    chosen_codec = CODEC_FALLBACK_BZIP2;
+                    chosen_payload = bz_data;
+                }
+            }
+        }
+
+        // Also evaluate Brotli fallback
+        if let Ok(br_data) = brotli_compress_fallback(chunk) {
+            if br_data.len() < chosen_payload.len() {
+                let verified = if config.verify_output {
+                    match brotli_decompress_fallback(&br_data, chunk.len()) {
+                        Ok(d) => d == chunk,
+                        Err(_) => false,
+                    }
+                } else {
+                    true
+                };
+
+                if verified {
+                    chosen_codec = CODEC_FALLBACK_BROTLI;
+                    chosen_payload = br_data;
+                }
+            }
+        }
+
         // Emit chunk header and payload
         let compressed_len = chosen_payload.len() as u32;
         let chunk_header =
@@ -143,6 +220,8 @@ pub fn decompress_chunk_payload(
             Ok(payload.to_vec())
         }
         CODEC_FALLBACK_ZSTD => zstd_decompress_fallback(payload, uncompressed_len),
+        CODEC_FALLBACK_BZIP2 => bzip2_decompress_fallback(payload, uncompressed_len),
+        CODEC_FALLBACK_BROTLI => brotli_decompress_fallback(payload, uncompressed_len),
         crate::format::CODEC_DMC6_PAQ => {
             let stream = crate::entropy::paq_cm::paq_cm_decompress(payload, uncompressed_len * 4 + 65536)?;
             if stream.is_empty() {

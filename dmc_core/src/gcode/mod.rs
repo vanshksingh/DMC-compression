@@ -10,13 +10,57 @@ pub fn is_gcode(data: &[u8]) -> bool {
     if data.len() < 8 {
         return false;
     }
-    let prefix = &data[..data.len().min(4096)];
-    let has_newline = prefix.contains(&b'\n');
-    let has_gcode_commands = prefix.windows(3).any(|w| {
-        w == b"G0 " || w == b"G1 " || w == b"G2 " || w == b"G3 " || w == b"M10" || w == b"M14"
-            || w == b"M82" || w == b"M83" || w == b"G28" || w == b"G90" || w == b"G91" || w == b"G92"
-    });
-    has_newline && has_gcode_commands
+    let sample_len = data.len().min(8192);
+    let sample = &data[..sample_len];
+    let last_nl = match sample.iter().rposition(|&b| b == b'\n') {
+        Some(pos) if pos > 0 => pos,
+        _ => return false,
+    };
+    let text = match std::str::from_utf8(&sample[..last_nl]) {
+        Ok(s) => s,
+        Err(_) => return false,
+    };
+
+    let mut gcode_line_count = 0;
+    let mut total_lines = 0;
+    for line in text.lines().take(50) {
+        let trimmed = line.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        total_lines += 1;
+        let bytes = trimmed.as_bytes();
+        let first = bytes[0];
+        // Comments and special G-code directives
+        if first == b';' || first == b'%' || first == b'(' || first == b'#' {
+            gcode_line_count += 1;
+            continue;
+        }
+        // Subroutines in LinuxCNC
+        if (first == b'o' || first == b'O') && bytes.len() >= 2 && bytes[1] == b'<' {
+            gcode_line_count += 1;
+            continue;
+        }
+        // Motion & machine commands: G0-G99, M0-M999, T0-T99, N0-N99999
+        if bytes.len() >= 2 {
+            let upper = first.to_ascii_uppercase();
+            if upper == b'G' || upper == b'M' || upper == b'T' || upper == b'N' {
+                if bytes[1].is_ascii_digit() {
+                    gcode_line_count += 1;
+                    continue;
+                }
+            }
+            // Axis direct coordinates: X, Y, Z, E, F followed by digit or sign
+            if upper == b'X' || upper == b'Y' || upper == b'Z' || upper == b'E' || upper == b'F' {
+                if bytes[1].is_ascii_digit() || bytes[1] == b'-' || bytes[1] == b'+' || bytes[1] == b'.' {
+                    gcode_line_count += 1;
+                    continue;
+                }
+            }
+        }
+    }
+
+    total_lines >= 2 && (gcode_line_count * 2 >= total_lines || gcode_line_count >= 5)
 }
 
 /// Compress G-code into a self-contained payload.
@@ -264,13 +308,24 @@ impl GcodeCodec {
         let mut templates: Vec<(String, Vec<char>)> = Vec::with_capacity(num_tmpls);
         let mut t_idx = 0;
         for _ in 0..num_tmpls {
-            if t_idx + 4 > tmpl_bytes.len() { break; }
+            if t_idx + 4 > tmpl_bytes.len() {
+                return Err("Corrupt G-code stream: unexpected EOF in template header".to_string());
+            }
             let s_len = u32::from_le_bytes(tmpl_bytes[t_idx..t_idx + 4].try_into().unwrap()) as usize;
             t_idx += 4;
+            if t_idx + s_len > tmpl_bytes.len() {
+                return Err("Corrupt G-code stream: unexpected EOF in template string".to_string());
+            }
             let s_str = std::str::from_utf8(&tmpl_bytes[t_idx..t_idx + s_len]).map_err(|e| e.to_string())?.to_string();
             t_idx += s_len;
+            if t_idx >= tmpl_bytes.len() {
+                return Err("Corrupt G-code stream: unexpected EOF in slot count".to_string());
+            }
             let num_slots = tmpl_bytes[t_idx] as usize;
             t_idx += 1;
+            if t_idx + num_slots > tmpl_bytes.len() {
+                return Err("Corrupt G-code stream: unexpected EOF in slots".to_string());
+            }
             let mut slots = Vec::with_capacity(num_slots);
             for _ in 0..num_slots {
                 slots.push(tmpl_bytes[t_idx] as char);
@@ -295,6 +350,9 @@ impl GcodeCodec {
         let mut out = Vec::with_capacity(num_lines * 40);
 
         for (i, &t_id) in line_ids.iter().enumerate() {
+            if t_id as usize >= templates.len() {
+                return Err(format!("Corrupt G-code stream: invalid template ID {}", t_id));
+            }
             let (ref tmpl_str, ref slots) = templates[t_id as usize];
             if slots.is_empty() {
                 out.extend_from_slice(tmpl_str.as_bytes());
@@ -305,16 +363,34 @@ impl GcodeCodec {
                 let mut cur = tmpl_str.as_str();
                 while let Some(open_pos) = cur.find('{') {
                     line_res.push_str(&cur[..open_pos]);
-                    let close_pos = cur[open_pos..].find('}').unwrap() + open_pos;
-                    let axis = *slot_it.next().unwrap();
+                    let close_pos = cur[open_pos..].find('}').ok_or_else(|| "Unmatched { in template".to_string())? + open_pos;
+                    let axis = *slot_it.next().ok_or_else(|| "Missing slot for template variable".to_string())?;
 
                     let (val, p) = match axis {
-                        'X' => { let res = (ch_x[idx_x], prec_x[idx_x]); idx_x += 1; res }
-                        'Y' => { let res = (ch_y[idx_y], prec_y[idx_y]); idx_y += 1; res }
-                        'Z' => { let res = (ch_z[idx_z], prec_z[idx_z]); idx_z += 1; res }
-                        'E' => { let res = (ch_e[idx_e], prec_e[idx_e]); idx_e += 1; res }
-                        'F' => { let res = (ch_f[idx_f], prec_f[idx_f]); idx_f += 1; res }
-                        _ => { let res = (ch_other[idx_oth], prec_oth[idx_oth]); idx_oth += 1; res }
+                        'X' => {
+                            if idx_x >= ch_x.len() || idx_x >= prec_x.len() { return Err("X coordinate index out of bounds".to_string()); }
+                            let res = (ch_x[idx_x], prec_x[idx_x]); idx_x += 1; res
+                        }
+                        'Y' => {
+                            if idx_y >= ch_y.len() || idx_y >= prec_y.len() { return Err("Y coordinate index out of bounds".to_string()); }
+                            let res = (ch_y[idx_y], prec_y[idx_y]); idx_y += 1; res
+                        }
+                        'Z' => {
+                            if idx_z >= ch_z.len() || idx_z >= prec_z.len() { return Err("Z coordinate index out of bounds".to_string()); }
+                            let res = (ch_z[idx_z], prec_z[idx_z]); idx_z += 1; res
+                        }
+                        'E' => {
+                            if idx_e >= ch_e.len() || idx_e >= prec_e.len() { return Err("E coordinate index out of bounds".to_string()); }
+                            let res = (ch_e[idx_e], prec_e[idx_e]); idx_e += 1; res
+                        }
+                        'F' => {
+                            if idx_f >= ch_f.len() || idx_f >= prec_f.len() { return Err("F coordinate index out of bounds".to_string()); }
+                            let res = (ch_f[idx_f], prec_f[idx_f]); idx_f += 1; res
+                        }
+                        _ => {
+                            if idx_oth >= ch_other.len() || idx_oth >= prec_oth.len() { return Err("Other coordinate index out of bounds".to_string()); }
+                            let res = (ch_other[idx_oth], prec_oth[idx_oth]); idx_oth += 1; res
+                        }
                     };
 
                     let scale = 10f64.powi(if p == 255 { 0 } else { p as i32 });

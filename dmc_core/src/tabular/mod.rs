@@ -12,16 +12,15 @@ pub fn is_tabular(data: &[u8]) -> bool {
     if data.len() < 16 {
         return false;
     }
-    // Must be valid UTF-8 or ASCII text
-    let text = match std::str::from_utf8(&data[..data.len().min(4096)]) {
+    let sample_len = data.len().min(65536);
+    let sample = &data[..sample_len];
+    let last_nl = match sample.iter().rposition(|&b| b == b'\n') {
+        Some(pos) if pos > 0 => pos,
+        _ => return false,
+    };
+    let text = match std::str::from_utf8(&sample[..last_nl]) {
         Ok(s) => s,
         Err(_) => return false,
-    };
-
-    let mut lines = text.lines();
-    let first = match lines.next() {
-        Some(l) => l,
-        None => return false,
     };
 
     fn count_unquoted_delims(line: &str, delim: char) -> usize {
@@ -37,19 +36,24 @@ pub fn is_tabular(data: &[u8]) -> bool {
         count
     }
 
+    let non_empty: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
+    if non_empty.len() < 2 {
+        return false;
+    }
+
+    let first = non_empty[0];
+
     // Check candidate delimiters: ',', '\t', ';'
     for &delim in &[',', '\t', ';'] {
         let count1 = count_unquoted_delims(first, delim);
         if count1 >= 1 {
             let mut matches = true;
             let mut sample_rows = 0;
-            for l in lines.by_ref().take(3) {
-                if !l.trim().is_empty() {
-                    sample_rows += 1;
-                    if count_unquoted_delims(l, delim) != count1 {
-                        matches = false;
-                        break;
-                    }
+            for &l in non_empty.iter().skip(1).take(5) {
+                sample_rows += 1;
+                if count_unquoted_delims(l, delim) != count1 {
+                    matches = false;
+                    break;
                 }
             }
             if matches && sample_rows >= 1 {
