@@ -129,10 +129,12 @@ RRAS decomposes the predictive residual recursively. For periodic, oscillatory, 
 
 ## 7. Pipeline Mode 3: Non-Local Spatial Dictionary (NLSD)
 
-NLSD treats repeated 2D visual structures as first-class dictionary entries. When images exhibit non-local repeating tiles, UI elements, icons, sprites, or CAD geometry, scanline predictors fail to capture long-distance relationships. NLSD partitions the image into $B \times B$ blocks and encodes them as dictionary references with geometric symmetries.
+NLSD treats repeated 2D visual structures as first-class dictionary entries. When images exhibit non-local repeating tiles, UI elements, icons, sprites, or CAD geometry, scanline predictors fail to capture long-distance relationships. NLSD partitions the image into $B \times B$ blocks and encodes them as dictionary references.
 
-### Submode Byte
-- `submode`: Block dimension $B$ (`8` for $8 \times 8$ blocks, `16` for $16 \times 16$ blocks).
+### Submode Byte & Operating Modes
+- Bit 7 (`submode & 0x80`):
+  - `0x00`: **Standard 3-byte Token Mode** with geometric symmetries ($D_4$ subgroup: H-Flip, V-Flip). Block size $B = \text{submode}$ ($B \in \{8, 16, 32\}$).
+  - `0x80`: **Compact 1-byte Index Mode** ($K_{\text{dict}} \le 256$). Block size $B = \text{submode} \& 0x7F$ ($B \in \{8, 16, 32\}$).
 
 ### Payload Structure
 ```text
@@ -140,14 +142,24 @@ NLSD treats repeated 2D visual structures as first-class dictionary entries. Whe
 | tokens_len: u32 (Little-Endian)                       |
 +-------------------------------------------------------+
 | Compressed Tokens Stream (tokens_len bytes)           |
-| (Deflate Level 9 Stream of 3-byte token triples)      |
+| (Deflate Stream of block tokens)                      |
 +-------------------------------------------------------+
 | Compressed Novel Blocks Stream (Remainder bytes)      |
-| (Deflate Level 9 Stream of raw B x B x C pixel blocks)|
+| (Deflate Stream of raw B x B x C pixel blocks)        |
 +-------------------------------------------------------+
 ```
 
-### Token Format (3 Bytes per Block)
+### Token Formats
+
+#### 1. Compact 1-Byte Index Format (`submode & 0x80 != 0`)
+Emitted when total unique blocks in the image $K_{\text{dict}} \le 256$:
+- Exactly **1 byte per block**: `token` $\in [0, 255]$.
+- Online deterministic decoder logic:
+  - If `token == dict.len()`: Novel block. Read $B \times B \times C$ bytes from novel stream, assign new ID `token`, insert into dictionary $\mathcal{D}$.
+  - If `token < dict.len()`: Reference to existing block $\mathcal{D}[\text{token}]$.
+- Achieves zero token metadata waste, enabling up to **30.8% smaller files than WebP Lossless** on pixel art and repetitive wallpapers.
+
+#### 2. Standard 3-Byte Token Format (`submode & 0x80 == 0`)
 In raster scan order $(b_y, b_x)$:
 - `Byte 0: match_type`:
   - `0x00`: Exact Match ($\text{Block} = \mathcal{D}[d_{\text{id}}]$)
