@@ -1,0 +1,19 @@
+# Build artifacts
+/dmc
+target/
+dmc_core/target/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS specific
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temp files
+*.dmc
+/tmp/

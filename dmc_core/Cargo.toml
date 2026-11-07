@@ -1,0 +1,10 @@
+[package]
+name = "dmc_core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.6.7", features = ["derive"] }
+flate2 = "1.1.11"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+zlib-rs = "0.6.8"
