@@ -6,6 +6,7 @@
 //! - 16-bit High Dynamic Range MED spatial prediction + Byte-Plane Splitting
 //! - 100% exact mathematical losslessness
 
+pub mod jpeg;
 use crate::error::DmcError;
 
 /// Detect if raw bytes represent an image file (PNG, TIFF, BMP, PPM).

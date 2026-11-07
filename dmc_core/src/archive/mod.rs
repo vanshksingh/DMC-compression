@@ -7,4 +7,5 @@
 //! - 100% Bit-Exact Round-Trip Verification
 
 pub mod container_opener;
+pub mod pdf;
 pub mod solid;

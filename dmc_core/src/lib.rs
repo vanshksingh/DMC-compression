@@ -22,3 +22,4 @@ pub mod tabular;
 pub mod text;
 pub mod transforms;
 pub mod types;
+pub mod video;
