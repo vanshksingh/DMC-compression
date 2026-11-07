@@ -6,6 +6,7 @@ pub mod entropy;
 pub mod error;
 pub mod format;
 pub mod gcode;
+pub mod images;
 pub mod mesh;
 pub mod predictors;
 pub mod structural;
