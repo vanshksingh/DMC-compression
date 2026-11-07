@@ -1755,26 +1755,26 @@ unsafe extern "C" fn zfree_cb(_opaque: *mut std::ffi::c_void, address: *mut std:
     fn test_rust_bwt_on_titanic_cols() {
         let raw = std::fs::read("../real_datasets/tabular/titanic_passengers.csv").unwrap();
         let trans = crate::tabular::transform_tabular_stream(&raw).unwrap();
-        let num_rows = u32::from_le_bytes([trans[2], trans[3], trans[4], trans[5]]) as usize;
         let num_cols = u32::from_le_bytes([trans[6], trans[7], trans[8], trans[9]]) as usize;
         let mut ptr = &trans[10..];
 
         for c in 0..num_cols {
-            let mut col_bytes = 0usize;
-            for _ in 0..num_rows {
-                let mut val = 0usize;
-                let mut shift = 0;
-                loop {
-                    let b = ptr[0];
-                    ptr = &ptr[1..];
-                    val |= ((b & 0x7F) as usize) << shift;
-                    if (b & 0x80) == 0 { break; }
-                    shift += 7;
+            let mut end = 0;
+            let mut escaped = false;
+            while end < ptr.len() {
+                let b = ptr[end];
+                if escaped {
+                    escaped = false;
+                } else if b == 0x1B {
+                    escaped = true;
+                } else if b == 0x1E {
+                    end += 1;
+                    break;
                 }
-                col_cell_bytes_accum(val, &mut col_bytes);
+                end += 1;
             }
-            let data = &ptr[..col_bytes];
-            ptr = &ptr[col_bytes..];
+            let data = &ptr[..end];
+            ptr = &ptr[end..];
 
             let (bwt, p_idx) = bwt_transform(data);
             let recon = bwt_invert(&bwt, p_idx);
@@ -1782,10 +1782,6 @@ unsafe extern "C" fn zfree_cb(_opaque: *mut std::ffi::c_void, address: *mut std:
         }
         println!("All titanic columns passed BWT round-trip in Rust!");
     }
-
-fn col_cell_bytes_accum(val: usize, col_bytes: &mut usize) {
-    *col_bytes += val;
-}
 
     #[test]
     fn test_libz_png_all() {
