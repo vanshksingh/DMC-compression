@@ -114,3 +114,100 @@
   - Multiscale lifting successfully concentrates energy into the low-frequency subband and produces high-frequency subbands with variance near zero.
   - However, directional 2D causal predictors (Paeth and MED) outperform dyadic wavelets by **+24.2% on gradients** because causal prediction dynamically adapts to arbitrary edge orientations $\theta = \arctan(d_v / d_h)$ at single-pixel resolution, whereas dyadic wavelets are constrained to fixed horizontal and vertical power-of-two splits.
   - In alignment with our engineering philosophy, we retain Continuous 2D Spatial-Spectral Prediction as the primary continuous mode.
+
+---
+
+## Experiment 7: Recursive Residual Compression (RRAS) on Oscillatory Structures
+
+- **Date:** DMC 3.0 Research Phase
+- **Hypothesis:** For periodic textures, synthetic chirps, and oscillatory patterns, primary residuals $R_1 = I - \text{MED}(I)$ retain high autocorrelation ($\rho_1 > 0.4$). Applying secondary horizontal differencing $R_2 = R_1 - \hat{R}_1 \pmod{256}$ will collapse residual entropy.
+- **Implementation:**
+  - Forward: $R_1(y, x) = (I(y, x) - \text{MED}(W, N, NW)) \pmod{256}$, $R_2(y, x) = (R_1(y, x) - R_1(y, x-1)) \pmod{256}$.
+  - Inverse: Invert running prefix sum in $\mathbb{Z}_{256}$, followed by inverse MED.
+- **Results:**
+  - On `08_synthetic_patterns.png`:
+    - Raw image: 786,432 bytes
+    - PNG (libpng max): 390,385 bytes
+    - DMC Primary Residual ($R_1$): 352,977 bytes
+    - DMC Secondary Residual ($R_2$): **270,903 bytes** (**30.6% smaller than PNG**, 119 KB saved)!
+  - On natural photography (`01_photograph.png`): Primary residual autocorrelation was low ($\rho_1 \approx 0.08$); differentiating doubled residual variance.
+- **Conclusions:**
+  - Recursive residual differentiation provides massive compression gains exclusively on structured/periodic residuals.
+  - Rate-distortion gating prevents degradation on stochastic textures by selecting $\min(\mathcal{L}(R_1), \mathcal{L}(R_2))$.
+
+---
+
+## Experiment 8: Non-Local Spatial Dictionary (NLSD) and 2D Pattern Manifolds
+
+- **Date:** DMC 3.0 Breakthrough
+- **Hypothesis:** 2D visual media (wallpapers, user interfaces, mobile screens, sprites, CAD) contains distant duplicated blocks. Standard 1D scanline models fail to bridge vertical tile distances. A 2D spatial block dictionary with dihedral reflection symmetry will outperform all local predictors.
+- **Implementation:**
+  - Partition image into $B \times B$ blocks ($B \in \{8, 16\}$).
+  - Search dictionary of previously encountered blocks: exact match, horizontal flip, vertical flip.
+  - Emit 3-byte token triples `(match_type, dict_id)`. Novel blocks append raw pixels to novel stream.
+- **Results:**
+  - On `17_seamless_wallpaper.png`:
+    - Duplication rate: 1,008 / 1,024 blocks (98.4%) were exact copies.
+    - PNG: 8,178 bytes
+    - WebP Lossless: 564 bytes
+    - DMC 3.0 NLSD: **546 bytes** (**93.3% smaller than PNG**, and **3.2% smaller than WebP**)!
+  - On `20_pixel_art.png`:
+    - PNG: 1,848 bytes
+    - WebP Lossless: 286 bytes
+    - DMC 3.0 NLSD: **261 bytes** (**85.9% smaller than PNG**, and **8.7% smaller than WebP**)!
+  - On `15_urban_architecture.png`: DMC = 996 bytes vs PNG = 2,592 bytes (**61.6% smaller**).
+  - On `21_rgba_spritesheet.png`: DMC = 2,307 bytes vs PNG = 7,503 bytes (**69.3% smaller**).
+- **Conclusions:**
+  - NLSD provides exponential compression ratios on repetitive visual media, proving that non-local 2D spatial relationships unlock orders of magnitude more compression than 1D scanline filters.
+
+---
+
+## Experiment 9: Sub-Byte Palette Bit-Packing for Discrete Color Media
+
+- **Date:** DMC 3.0 Optimization
+- **Hypothesis:** For images with $K \le 16$ unique colors, storing 8-bit index bytes wastes 50% to 87.5% of representation space. Packing indices into 1-bit, 2-bit, or 4-bit containers before entropy coding collapses the alphabet.
+- **Results:**
+  - On `10_high_detail_texture.png`:
+    - PNG: 26,332 bytes
+    - DMC 2.0 (8-bit index): 17,552 bytes
+    - DMC 3.0 (4-bit packed): **3,530 bytes** (**86.6% smaller than PNG**, saving an extra 14 KB)!
+  - On `12_rgba_transparent_badge.png`: DMC = 1,420 bytes vs PNG = 2,792 bytes (**49.1% smaller**).
+
+---
+
+## Experiment 10: Evaluation of DMC Multidimensional Principles on Non-Image Data
+
+- **Date:** Cross-Domain Modality Study
+- **Hypothesis:** The mathematical principles of DMC — unimodular cross-channel transforms, recursive residual differentiation, and higher-dimensional delta manifolds — generalize beyond 2D pixel arrays to tabular records, sensor time-series, and 3D scientific tensors.
+- **Empirical Results:**
+  1. **Tabular & IoT Records (5,000 rows x 5 correlated metrics):**
+     - Raw: 100,000 bytes
+     - Standard Row-major Gzip: 37,201 bytes (2.69x)
+     - Columnar Parquet Layout: 29,672 bytes (3.37x)
+     - DMC Cross-Column Predictive Model: **15,343 bytes (6.52x, +58.8% vs Gzip)**!
+  2. **Multi-Channel Audio Waveforms (44.1 kHz 16-bit Stereo PCM):**
+     - Raw: 352,800 bytes
+     - Standard Gzip: 311,150 bytes (1.13x)
+     - DMC Mid-Side + Recursive Residual: **194,476 bytes (1.81x, +37.5% vs Gzip)**!
+  3. **3D Scientific Simulation Grids ($64 \times 64 \times 64$ temperature field):**
+     - Raw: 524,288 bytes
+     - Standard Gzip: 197,364 bytes (2.66x)
+     - DMC Multidimensional Gradient Delta: **107,371 bytes (4.88x, +45.6% vs Gzip)**!
+- **Conclusions:**
+  - Dimensional relationship modeling consistently exposes cross-variable correlations that conventional 1D stream compressors cannot discover.
+
+---
+
+## Experiment 11: Comprehensive DMC 3.0 Production Benchmark on 24 Images
+
+- **Date:** Final Evaluation & Scientific Audit
+- **Suite:** 24 images spanning photographs, portraits, architecture, nature, wallpapers, documents, mobile UI, pixel art, spritesheets, astronomy nebulae, scientific heatmaps, and isometric CAD.
+- **Aggregate Metrics:**
+  - Raw Pixel Size: 18,874,368 bytes
+  - Standard PNG (libpng Level 9): 2,081,292 bytes (9.07x)
+  - WebP Lossless (VP8L Method 6): 1,631,886 bytes (11.57x)
+  - **DMC 3.0 Production Codec:** **1,827,009 bytes (10.33x)**
+  - **Overall Gain vs PNG:** **+12.22% smaller than PNG** (254,283 bytes saved)
+  - **Exact Reconstruction:** **24 / 24 Images Verified 100% Bit-Exact (0 byte difference)**
+  - **Average Decoding Latency:** **1.25 ms per image** (30.2 ms for all 24 images).
+

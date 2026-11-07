@@ -95,4 +95,79 @@ mod tests {
             assert_eq!(rgba.data[c], recon_rgba.data[c]);
         }
     }
+
+    #[test]
+    fn test_codec_nlsd_repeating_tiles_roundtrip() {
+        let w = 64;
+        let h = 64;
+        let mut img = ImageBuffer::new(w, h, 3);
+        // Repeated 8x8 block across grid
+        for by in 0..8 {
+            for bx in 0..8 {
+                for y in 0..8 {
+                    for x in 0..8 {
+                        let px = bx * 8 + x;
+                        let py = by * 8 + y;
+                        img.set_pixel(0, px, py, ((x * 30) % 256) as i32);
+                        img.set_pixel(1, px, py, ((y * 30) % 256) as i32);
+                        img.set_pixel(2, px, py, (((x + y) * 20) % 256) as i32);
+                    }
+                }
+            }
+        }
+        let enc = DmcEncoder::new();
+        let comp = enc.encode(img.clone());
+        let dec = DmcDecoder::new();
+        let recon = dec.decode(&comp).unwrap();
+        for c in 0..3 {
+            assert_eq!(img.data[c], recon.data[c], "NLSD tile mismatch on channel {}", c);
+        }
+    }
+
+    #[test]
+    fn test_codec_rras_periodic_roundtrip() {
+        let w = 64;
+        let h = 64;
+        let mut img = ImageBuffer::new(w, h, 1);
+        for y in 0..h {
+            for x in 0..w {
+                // High frequency oscillatory sawtooth pattern
+                let v = ((x * 13 + y * 7) % 256) as i32;
+                img.set_pixel(0, x, y, v);
+            }
+        }
+        let enc = DmcEncoder::new();
+        let comp = enc.encode(img.clone());
+        let dec = DmcDecoder::new();
+        let recon = dec.decode(&comp).unwrap();
+        assert_eq!(img.data[0], recon.data[0], "RRAS mismatch on grayscale");
+    }
+
+    #[test]
+    fn test_codec_bitpacked_palette_roundtrip() {
+        let w = 32;
+        let h = 32;
+        let mut img = ImageBuffer::new(w, h, 3);
+        // Exactly 2 colors (1-bit packed)
+        for y in 0..h {
+            for x in 0..w {
+                if (x + y) % 2 == 0 {
+                    img.set_pixel(0, x, y, 255);
+                    img.set_pixel(1, x, y, 255);
+                    img.set_pixel(2, x, y, 255);
+                } else {
+                    img.set_pixel(0, x, y, 0);
+                    img.set_pixel(1, x, y, 0);
+                    img.set_pixel(2, x, y, 0);
+                }
+            }
+        }
+        let enc = DmcEncoder::new();
+        let comp = enc.encode(img.clone());
+        let dec = DmcDecoder::new();
+        let recon = dec.decode(&comp).unwrap();
+        for c in 0..3 {
+            assert_eq!(img.data[c], recon.data[c], "BitPacked mismatch on channel {}", c);
+        }
+    }
 }

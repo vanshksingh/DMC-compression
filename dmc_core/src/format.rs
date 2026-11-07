@@ -1,18 +1,25 @@
-//! Binary Container and File Format Specification for DMC v2.
+//! Binary Container and File Format Specification for DMC v3.
 
-pub const DMC_MAGIC: [u8; 4] = *b"DMC2";
+pub const DMC2_MAGIC: [u8; 4] = *b"DMC2";
+pub const DMC3_MAGIC: [u8; 4] = *b"DMC3";
+pub const DMC_MAGIC: [u8; 4] = DMC3_MAGIC;
 pub const HEADER_SIZE: usize = 20;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PipelineMode {
     Palette = 0,
     Continuous2D = 1,
+    RecursiveResidual = 2,
+    NonLocalDictionary = 3,
 }
 
 impl PipelineMode {
     pub fn from_u8(v: u8) -> Self {
         match v {
             0 => PipelineMode::Palette,
+            1 => PipelineMode::Continuous2D,
+            2 => PipelineMode::RecursiveResidual,
+            3 => PipelineMode::NonLocalDictionary,
             _ => PipelineMode::Continuous2D,
         }
     }
@@ -22,12 +29,14 @@ impl PipelineMode {
 pub enum EntropyStrategy {
     Default = 0,
     Filtered = 1,
+    BitPacked = 2,
 }
 
 impl EntropyStrategy {
     pub fn from_u8(v: u8) -> Self {
         match v {
             1 => EntropyStrategy::Filtered,
+            2 => EntropyStrategy::BitPacked,
             _ => EntropyStrategy::Default,
         }
     }
@@ -84,9 +93,12 @@ impl DmcHeader {
         if bytes.len() < HEADER_SIZE {
             return Err("Input too short for DMC header".to_string());
         }
-        if &bytes[0..4] != DMC_MAGIC {
-            return Err("Invalid DMC signature (expected DMC2)".to_string());
+        if &bytes[0..4] != DMC2_MAGIC && &bytes[0..4] != DMC3_MAGIC {
+            return Err("Invalid DMC signature (expected DMC2 or DMC3)".to_string());
         }
+
+        let mut magic = [0u8; 4];
+        magic.copy_from_slice(&bytes[0..4]);
 
         let width = u32::from_le_bytes([bytes[4], bytes[5], bytes[6], bytes[7]]);
         let height = u32::from_le_bytes([bytes[8], bytes[9], bytes[10], bytes[11]]);
@@ -101,7 +113,7 @@ impl DmcHeader {
         }
 
         Ok(Self {
-            magic: DMC_MAGIC,
+            magic,
             width,
             height,
             channels,

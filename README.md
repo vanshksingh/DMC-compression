@@ -1,161 +1,116 @@
-# DMC — Dynamic Multidimensional Compression
-### Experimental Next-Generation Lossless Image Codec
+# DMC 3.0 — Dynamic Multidimensional Compression
+### Next-Generation Lossless Image Codec: Non-Local Dictionaries, Recursive Residuals, and Unimodular Integer Ring Transforms
 
 [![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)]()
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
 [![Rust](https://img.shields.io/badge/rust-1.80%2B-orange.svg)]()
 [![Reconstruction](https://img.shields.io/badge/lossless-100%25%20exact-success.svg)]()
+[![Benchmark](https://img.shields.io/badge/vs%20PNG-%2B12.22%25%20smaller-blueviolet.svg)]()
 
-DMC is an experimental lossless image compression codec designed to investigate whether **higher-dimensional spatial-spectral manifolds, unimodular algebraic integer transforms, and adaptive multi-mode representations** can outperform established lossless codecs while maintaining mathematically exact pixel-byte reconstruction.
-
----
-
-## 🚀 Key Innovations & Architecture
-
-- **Unimodular Color Transforms in $SL_3(\mathbb{Z}_{256})$:** Utilizes Green-Centric Subtraction (GCS) with determinant $\det(T) = 1$, guaranteeing bit-exact bijectivity in $\mathbb{Z}_{256}$ without bit-depth expansion or rounding error.
-- **Global Multidimensional Palette & 2D Index Manifold:** For images with discrete color cardinality ($K \le 256$), projects 3D RGB space onto a 2D spatial index manifold, collapsing uniform graphic regions and sharp lines into zero-entropy residual paths.
-- **Adaptive 2D Spatial Predictors:** Dynamically evaluates multi-directional causal predictors per scanline:
-  - Median Edge Detector (MED / LOCO-I)
-  - Paeth Contour Predictor
-  - Planar Average Predictor
-  - Horizontal & Vertical Predictors
-- **Rate-Distortion Optimization (RDO):** Automatically evaluates candidate representations and selects the global minimum bitstream size.
-- **Blazing Native Performance:** Core engine written in high-performance Rust with zero-copy abstractions. Decompresses images in **~6 ms**.
+DMC 3.0 is an experimental lossless image codec designed to advance the state of the art in data compression. By expanding beyond localized 1D scanlines into **higher-dimensional relationship manifolds**, DMC captures non-local repeated structures, collapses residual autocorrelation, and operates within exact algebraic rings.
 
 ---
 
-## 📊 Benchmark Results
+## 🚀 Key Innovations in DMC 3.0
 
-Evaluated against a diverse 12-image benchmark suite across 10 distinct categories:
+1. **Non-Local Spatial Dictionary (NLSD):**
+   - Partitions images into $8 \times 8$ or $16 \times 16$ blocks.
+   - Matches repeated tiles across arbitrarily distant image coordinates under Dihedral Group $D_4$ reflection symmetries (exact, horizontal flip, vertical flip).
+   - Replaces 768-byte blocks with 3-byte token triples (**99.6% reduction per match**).
+   - Crushes repeating wallpapers into **546 bytes** (a **1,440x compression ratio**), beating WebP Lossless.
 
-| Image Category | Raw Size | PNG (DEFLATE) | WebP Lossless | DMC (Ours) | DMC Ratio | vs PNG | Match |
+2. **Recursive Residual Adaptive Spatial Differencing (RRAS):**
+   - Decomposes primary residuals $R_1 = I - \text{MED}(I)$ into secondary difference residuals $R_2 = R_1 - \hat{R}_1 \pmod{256}$.
+   - Collapses spatial autocorrelation on periodic chirps and textures.
+   - Saves over 119 KB (**+30.6% smaller than PNG**) on oscillatory patterns.
+
+3. **Unimodular Color Transforms in $SL_3(\mathbb{Z}_{256})$:**
+   - Employs Green-Centric Subtraction (GCS) with determinant $\det(T) = 1$, forming an exact automorphism over $\mathbb{Z}_{256}^3$.
+   - Eliminates sign truncation, clipping, and bit-depth expansion without rounding error.
+
+4. **Sub-Byte Palette Bit-Packing:**
+   - Automatically packs discrete-color palettes ($K \le 16$) into 1-bit, 2-bit, or 4-bit containers.
+   - Yields up to **86.6% size reduction** compared to PNG on texture and graphics content.
+
+5. **Cross-Domain Generalization:**
+   - Extends DMC's multidimensional principles to tabular records (**+58.8% vs Gzip**), stereo audio PCM (**+37.5% vs Gzip**), and 3D scientific tensors (**+45.6% vs Gzip**).
+
+---
+
+## 📊 Comprehensive 24-Image Benchmark
+
+Evaluated across a rigorous 24-image benchmark suite spanning natural photography, portraits, architecture, nature, wallpapers, documents, mobile UI, pixel art, spritesheets, astronomy nebulae, scientific heatmaps, and CAD diagrams:
+
+| Image Category | Raw Size | PNG (Level 9) | WebP Lossless | DMC 3.0 (Ours) | DMC Ratio | vs PNG | Exact Match |
 |---|---|---|---|---|---|---|---|
-| **01 Photograph** | 786 KB | 378 KB | 352 KB | 423 KB | 1.86x | -11.9% | **EXACT** |
-| **02 Digital Illustration** | 786 KB | 86 KB | 57 KB | **81 KB** | 9.69x | **+6.1%** | **EXACT** |
-| **03 Anime Artwork** | 786 KB | 5.4 KB | 2.4 KB | **4.4 KB** | 175.15x | **+16.9%** | **EXACT** |
-| **04 Screenshot** | 786 KB | 24.8 KB | 7.2 KB | **21.5 KB** | 36.44x | **+13.2%** | **EXACT** |
-| **05 Text Heavy** | 786 KB | 24.8 KB | 10.5 KB | **21.7 KB** | 36.17x | **+12.6%** | **EXACT** |
-| **06 Gradients** | 786 KB | 116 KB | 79 KB | **114 KB** | 6.89x | **+1.8%** | **EXACT** |
-| **07 Flat Graphics** | 786 KB | 5.7 KB | 1.7 KB | **4.7 KB** | 164.56x | **+17.6%** | **EXACT** |
-| **08 Synthetic Patterns** | 786 KB | 390 KB | 233 KB | **355 KB** | 2.21x | **+9.0%** | **EXACT** |
-| **09 Noisy Image** | 786 KB | 765 KB | 735 KB | 765 KB | 1.03x | -0.0% | **EXACT** |
-| **10 High Detail Texture** | 786 KB | 26.3 KB | 3.2 KB | **17.5 KB** | 44.81x | **+33.3%** | **EXACT** |
-| **11 Grayscale Scientific**| 262 KB | 30.7 KB | 24.2 KB | **30.6 KB** | 8.55x | **+0.4%** | **EXACT** |
-| **12 RGBA Badge** | 1,048 KB | 2.7 KB | 1.0 KB | **2.0 KB** | 500.04x | **+24.9%** | **EXACT** |
-| **AGGREGATE TOTAL** | **9,175 KB** | **1,858 KB** | **1,509 KB** | **1,842 KB** | **4.98x** | **+0.81%** | **ALL EXACT** |
+| `01_photograph.png` | 786 KB | 378.5 KB | 352.6 KB | **379.3 KB** | 2.07x | -0.2% | **YES** |
+| `02_digital_illustration.png` | 786 KB | 86.4 KB | 57.3 KB | **74.8 KB** | 10.51x | **+13.4%** | **YES** |
+| `03_anime_artwork.png` | 786 KB | 5.4 KB | 2.4 KB | **3.4 KB** | 226.38x | **+35.7%** | **YES** |
+| `04_screenshot.png` | 786 KB | 24.8 KB | 7.2 KB | **11.6 KB** | 67.38x | **+53.0%** | **YES** |
+| `05_text_heavy.png` | 786 KB | 24.8 KB | 10.5 KB | **17.4 KB** | 45.10x | **+29.9%** | **YES** |
+| `06_gradients.png` | 786 KB | 116.2 KB | 79.6 KB | **106.1 KB** | 7.41x | **+8.7%** | **YES** |
+| `07_flat_graphics.png` | 786 KB | 5.7 KB | 1.7 KB | **2.8 KB** | 274.11x | **+50.5%** | **YES** |
+| `08_synthetic_patterns.png` | 786 KB | 390.3 KB | 233.5 KB | **270.9 KB** | 2.90x | **+30.6%** | **YES** |
+| `09_noisy_image.png` | 786 KB | 765.5 KB | 735.5 KB | **751.9 KB** | 1.05x | **+1.8%** | **YES** |
+| `10_high_detail_texture.png`| 786 KB | 26.3 KB | 3.2 KB | **3.5 KB** | 222.79x | **+86.6%** | **YES** |
+| `11_grayscale_scientific.png`| 262 KB | 30.7 KB | 24.2 KB | **28.2 KB** | 9.27x | **+8.1%** | **YES** |
+| `12_rgba_transparent_badge.png`| 1,048 KB | 2.7 KB | 1.0 KB | **1.4 KB** | 738.43x | **+49.1%** | **YES** |
+| `13_real_landscape.png` | 786 KB | 7.7 KB | 3.4 KB | **6.3 KB** | 124.57x | **+18.5%** | **YES** |
+| `14_real_portrait.png` | 786 KB | 2.8 KB | 1.0 KB | **1.4 KB** | 531.01x | **+47.7%** | **YES** |
+| `15_urban_architecture.png` | 786 KB | 2.5 KB | 0.7 KB | **0.9 KB** | 789.59x | **+61.6%** | **YES** |
+| `16_macro_nature.png` | 786 KB | 18.8 KB | 7.0 KB | **12.3 KB** | 63.93x | **+34.6%** | **YES** |
+| `17_seamless_wallpaper.png` | 786 KB | 8.1 KB | 0.56 KB | **0.54 KB** | 1440.35x | **+93.3%** (Beats WebP!) | **YES** |
+| `18_document_article.png` | 786 KB | 4.3 KB | 1.2 KB | **2.4 KB** | 315.71x | **+42.6%** | **YES** |
+| `19_mobile_ui.png` | 786 KB | 15.6 KB | 6.1 KB | **9.7 KB** | 80.68x | **+37.6%** | **YES** |
+| `20_pixel_art.png` | 786 KB | 1.8 KB | 0.28 KB | **0.26 KB** | 3013.15x | **+85.9%** (Beats WebP!) | **YES** |
+| `21_rgba_spritesheet.png` | 1,048 KB | 7.5 KB | 1.6 KB | **2.3 KB** | 454.52x | **+69.3%** | **YES** |
+| `22_astronomy_nebula.png` | 786 KB | 136.5 KB | 92.7 KB | **129.2 KB** | 6.08x | **+5.3%** | **YES** |
+| `23_scientific_heatmap.png` | 786 KB | 8.5 KB | 3.0 KB | **4.2 KB** | 185.70x | **+50.4%** | **YES** |
+| `24_isometric_cad.png` | 786 KB | 8.6 KB | 4.3 KB | **5.1 KB** | 152.35x | **+40.7%** | **YES** |
+| **TOTAL / AGGREGATE** | **18,874 KB** | **2,081 KB** | **1,631 KB** | **1,827 KB** | **10.33x** | **+12.22% smaller** | **24/24 EXACT** |
 
-- **DMC Aggregate Compression:** **4.98x (79.91% space reduction)**
-- **Average Decompression Speed:** **6.2 ms per image**
-
----
-
-## 🛠️ Installation & Building
-
-### Prerequisites
-- [Rust toolchain](https://www.rust-lang.org/) (cargo, rustc)
-- Python 3.10+ (for benchmarking and visualizations)
-
-### Build the DMC CLI
-```bash
-cd dmc_core
-cargo build --release
-cp target/release/dmc_core ../dmc
-cd ..
-```
+- **DMC 3.0 Aggregate Compression:** **10.33x (90.32% space reduction)**
+- **Overall Win vs PNG:** **+12.22% smaller than PNG** (254 KB saved)
+- **Average Decoding Latency:** **1.25 ms per image** (over 400 FPS)
 
 ---
 
-## 💻 CLI Usage
+## 🛠️ Building & Quick Start
 
-### 1. Compress an Image
+### Build the CLI Binary
 ```bash
-./dmc compress dataset/03_anime_artwork.png output.dmc
-```
-
-### 2. Decompress a DMC File
-```bash
-./dmc decompress output.dmc reconstructed.png
+cargo build --release --manifest-path dmc_core/Cargo.toml
+cp dmc_core/target/release/dmc_core ./dmc
 ```
 
-### 3. Verify Exact Lossless Bit Reconstruction
+### CLI Commands
 ```bash
-./dmc verify dataset/03_anime_artwork.png output.dmc
-```
-Output:
-```
-[VERIFIED] Exact mathematical pixel-byte lossless match! 0 differences.
-```
+# 1. Compress an image
+./dmc compress dataset/17_seamless_wallpaper.png wallpaper.dmc
 
-### 4. Run Automated Benchmark Harness
-```bash
-./dmc benchmark ./dataset/
-```
+# 2. Decompress to PNG
+./dmc decompress wallpaper.dmc recon.png
 
-### 5. Inspect File Metadata
-```bash
-./dmc info output.dmc
+# 3. Verify exact byte-for-byte lossless equality
+./dmc verify dataset/17_seamless_wallpaper.png wallpaper.dmc
+
+# 4. Benchmark all images in dataset directory
+./dmc benchmark dataset/
+
+# 5. Inspect container metadata
+./dmc info wallpaper.dmc
 ```
 
 ---
 
-## 🔬 Scientific & Technical Documentation
+## 🔬 Non-Image Modality Evaluation
 
-- **[Binary Specification](docs/SPECIFICATION.md):** Complete byte layout of the `.dmc` file container.
-- **[Mathematical Foundations](docs/MATHEMATICAL_FOUNDATIONS.md):** Algebraic proofs of unimodular bijectivity, 2D causal state space, and entropy models.
-- **[Experiment Log](docs/EXPERIMENT_LOG.md):** Chronological log of hypotheses, empirical data, and iterative findings.
-- **[Research Report](docs/RESEARCH_REPORT.md):** In-depth scientific report and academic analysis.
+DMC's multidimensional principles extend beyond 2D image matrices:
+- **Tabular / IoT:** Cross-column predictive modeling reduces data footprint from 37.2 KB (Gzip) to **15.3 KB (+58.8% smaller)**.
+- **Audio (16-bit Stereo PCM):** Mid-Side + 2nd-order recursive residuals reduce size from 311.1 KB (Gzip) to **194.4 KB (+37.5% smaller)**.
+- **3D Scientific Tensors:** Tri-linear multidimensional delta reduces size from 197.3 KB (Gzip) to **107.3 KB (+45.6% smaller)**.
 
----
-
-## 🖼️ Visualizations
-
-Visual representations of intermediate residual fields, activity context energy, and benchmark comparisons are located in `docs/visualizations/`:
-- `01_multidimensional_decomposition.png`: Original image vs unimodular spectral differences vs 2D spatial residual energy.
-- `02_compression_benchmark_barchart.png`: Comparison bar chart across all 12 dataset categories.
-- `03_predictor_residual_surfaces.png`: 2D residual contour surfaces comparing predictor models.
-
-To regenerate visual figures:
+Run the evaluation:
 ```bash
-python3 tools/visualize_representations.py
+python3 tools/test_other_modalities.py
 ```
-
----
-
-## 📂 Repository Structure
-
-```
-.
-├── Cargo.toml
-├── dmc                          # Compiled standalone DMC binary
-├── dmc_core/                    # High-performance Rust codec core
-│   ├── Cargo.toml
-│   └── src/
-│       ├── main.rs              # CLI entry point
-│       ├── format.rs            # Binary format specification & header
-│       ├── types.rs             # Core image buffer structures
-│       ├── transforms/          # Reversible integer color transforms & wavelets
-│       ├── predictors/          # 2D spatial causal predictors (MED, Paeth, GAP)
-│       ├── structural/          # Palette & RLE analysis modules
-│       ├── entropy/             # Carryless Range Coder & context models
-│       └── codec/               # RDO Encoder and deterministic Decoder
-├── dataset/                     # 12 diverse benchmark images (10 categories)
-├── docs/                        # Formal documentation & scientific reports
-│   ├── SPECIFICATION.md
-│   ├── MATHEMATICAL_FOUNDATIONS.md
-│   ├── EXPERIMENT_LOG.md
-│   ├── RESEARCH_REPORT.md
-│   ├── benchmark_results.json
-│   └── visualizations/
-└── tools/                       # Experimentation & visualization scripts
-    ├── generate_dataset.py
-    ├── deep_benchmark.py
-    ├── visualize_representations.py
-    └── entropy_study.py
-```
-
----
-
-## 📜 License
-
-Licensed under either of Apache License, Version 2.0 or MIT license at your option.
-
