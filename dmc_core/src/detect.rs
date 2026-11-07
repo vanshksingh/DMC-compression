@@ -4,8 +4,8 @@
 use crate::audio::{audio_compress, audio_decompress, is_wav};
 use crate::error::DmcError;
 use crate::format::{
-    CODEC_AUDIO_SPEC, CODEC_FALLBACK_ZSTD, CODEC_GCODE_SPEC, CODEC_MESH_SPEC, CODEC_NUMERIC_SPEC,
-    CODEC_POINTCLOUD_SPEC, CODEC_STORED, CODEC_TABULAR_SPEC, CODEC_TEXT_SPEC,
+    CODEC_AUDIO_SPEC, CODEC_DMC6_PAQ, CODEC_FALLBACK_ZSTD, CODEC_GCODE_SPEC, CODEC_MESH_SPEC,
+    CODEC_NUMERIC_SPEC, CODEC_POINTCLOUD_SPEC, CODEC_STORED, CODEC_TABULAR_SPEC, CODEC_TEXT_SPEC,
 };
 use crate::gcode::{gcode_compress, gcode_decompress, is_gcode, GcodeCodec};
 use crate::mesh::ply::PlyCodec;
@@ -22,6 +22,27 @@ use crate::text::{is_text, text_compress, text_decompress};
 pub fn specialist_compress(data: &[u8]) -> Option<(u8, Vec<u8>)> {
     if data.is_empty() {
         return None;
+    }
+
+    // DMC 6.0 Adaptive Multi-Strategy Engine
+    let stream = match specialist_transform_stream(data) {
+        Some((codec_id, payload)) => {
+            let mut out = Vec::with_capacity(1 + payload.len());
+            out.push(codec_id);
+            out.extend_from_slice(&payload);
+            out
+        }
+        None => {
+            let mut out = Vec::with_capacity(1 + data.len());
+            out.push(0xFFu8);
+            out.extend_from_slice(data);
+            out
+        }
+    };
+
+    let comp = crate::entropy::paq_cm::paq_cm_compress_best(&stream);
+    if comp.len() < data.len() {
+        return Some((CODEC_DMC6_PAQ, comp));
     }
 
     // 1. Audio WAV PCM
@@ -94,6 +115,16 @@ pub fn specialist_compress(data: &[u8]) -> Option<(u8, Vec<u8>)> {
 pub fn specialist_decompress(codec_id: u8, payload: &[u8], orig_len: usize) -> Result<Vec<u8>, DmcError> {
     match codec_id {
         CODEC_STORED => Ok(payload.to_vec()),
+        CODEC_DMC6_PAQ => {
+            let stream = crate::entropy::paq_cm::paq_cm_decompress(payload, orig_len * 4 + 65536)?;
+            if stream.is_empty() {
+                Ok(Vec::new())
+            } else if stream[0] == 0xFF {
+                Ok(stream[1..].to_vec())
+            } else {
+                specialist_untransform_stream(stream[0], &stream[1..])
+            }
+        }
         CODEC_FALLBACK_ZSTD => {
             zstd::bulk::decompress(payload, orig_len)
                 .map_err(|e| DmcError::CorruptPayload(e.to_string()))

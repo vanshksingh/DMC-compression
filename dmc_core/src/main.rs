@@ -33,8 +33,8 @@ use types::ImageBuffer;
 #[derive(Parser)]
 #[command(
     name = "dmc",
-    about = "DMC 5.0 — Dynamic Multidimensional Compression: Multi-Domain Lossless Codec Suite",
-    version = "5.0.0"
+    about = "DMC 6.0 — Dynamic Multidimensional Compression: Multi-Domain Lossless Codec Suite",
+    version = "6.0.0"
 )]
 struct Cli {
     #[command(subcommand)]

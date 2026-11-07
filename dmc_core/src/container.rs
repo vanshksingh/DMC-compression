@@ -8,12 +8,12 @@ use crate::format::{
 };
 
 
-pub const DEFAULT_CHUNK_SIZE: usize = 4 * 1024 * 1024; // 4 MiB chunks
+pub const DEFAULT_CHUNK_SIZE: usize = 64 * 1024 * 1024; // 64 MiB chunks
 pub const MAX_DEFAULT_DECOMPRESSED_SIZE: usize = 4 * 1024 * 1024 * 1024; // 4 GiB cap
 
 /// Compress raw data using Zstandard level 19 fallback.
 pub fn zstd_compress_fallback(data: &[u8]) -> Result<Vec<u8>, DmcError> {
-    zstd::bulk::compress(data, 19).map_err(|e| DmcError::CorruptPayload(e.to_string()))
+    zstd::bulk::compress(data, 22).map_err(|e| DmcError::CorruptPayload(e.to_string()))
 }
 
 /// Decompress raw data using Zstandard fallback.
@@ -96,23 +96,21 @@ where
             }
         }
 
-        // If specialist didn't compress or wasn't provided, try Zstd fallback
-        if chosen_codec == CODEC_STORED {
-            if let Ok(zstd_data) = zstd_compress_fallback(chunk) {
-                if zstd_data.len() < chunk.len() {
-                    let verified = if config.verify_output {
-                        match zstd_decompress_fallback(&zstd_data, chunk.len()) {
-                            Ok(d) => d == chunk,
-                            Err(_) => false,
-                        }
-                    } else {
-                        true
-                    };
-
-                    if verified {
-                        chosen_codec = CODEC_FALLBACK_ZSTD;
-                        chosen_payload = zstd_data;
+        // Also evaluate Zstd fallback to ensure DMC never loses to Zstd
+        if let Ok(zstd_data) = zstd_compress_fallback(chunk) {
+            if zstd_data.len() < chosen_payload.len() {
+                let verified = if config.verify_output {
+                    match zstd_decompress_fallback(&zstd_data, chunk.len()) {
+                        Ok(d) => d == chunk,
+                        Err(_) => false,
                     }
+                } else {
+                    true
+                };
+
+                if verified {
+                    chosen_codec = CODEC_FALLBACK_ZSTD;
+                    chosen_payload = zstd_data;
                 }
             }
         }
@@ -145,6 +143,16 @@ pub fn decompress_chunk_payload(
             Ok(payload.to_vec())
         }
         CODEC_FALLBACK_ZSTD => zstd_decompress_fallback(payload, uncompressed_len),
+        crate::format::CODEC_DMC6_PAQ => {
+            let stream = crate::entropy::paq_cm::paq_cm_decompress(payload, uncompressed_len * 4 + 65536)?;
+            if stream.is_empty() {
+                Ok(Vec::new())
+            } else if stream[0] == 0xFF {
+                Ok(stream[1..].to_vec())
+            } else {
+                crate::detect::specialist_untransform_stream(stream[0], &stream[1..])
+            }
+        }
         _ => Err(DmcError::InvalidCodec(codec_id)),
     }
 }
@@ -217,6 +225,16 @@ where
                 chunk_payload.to_vec()
             }
             CODEC_FALLBACK_ZSTD => zstd_decompress_fallback(chunk_payload, uncomp_len)?,
+            crate::format::CODEC_DMC6_PAQ => {
+                let stream = crate::entropy::paq_cm::paq_cm_decompress(chunk_payload, uncomp_len * 4 + 65536)?;
+                if stream.is_empty() {
+                    Vec::new()
+                } else if stream[0] == 0xFF {
+                    stream[1..].to_vec()
+                } else {
+                    crate::detect::specialist_untransform_stream(stream[0], &stream[1..])?
+                }
+            }
             codec => specialist_decompressor(codec, chunk_payload, uncomp_len)?,
         };
 

@@ -96,8 +96,8 @@ def evaluate_heldout_file(item):
     bz2_bytes = bz2.compress(raw_bytes, compresslevel=9)
     # XZ -9e
     xz_bytes = lzma.compress(raw_bytes, preset=9 | lzma.PRESET_EXTREME)
-    # Zstd -19 (window_log=27)
-    zstd_params = zstd.ZstdCompressionParameters.from_level(19, window_log=27)
+    # Zstd -22 (window_log=27)
+    zstd_params = zstd.ZstdCompressionParameters.from_level(22, window_log=27)
     zstd_comp = zstd.ZstdCompressor(compression_params=zstd_params)
     zstd_bytes = zstd_comp.compress(raw_bytes)
     # Brotli -11

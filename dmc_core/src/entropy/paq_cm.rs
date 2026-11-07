@@ -12,7 +12,7 @@ use crate::entropy::range_coder::{RangeDecoder, RangeEncoder};
 use crate::error::DmcError;
 use std::io::{Read, Write};
 use xz2::read::XzDecoder;
-use xz2::stream::{Check, Filters, LzmaOptions, Stream};
+use xz2::stream::{LzmaOptions, Stream};
 use xz2::write::XzEncoder;
 
 pub const PROB_SCALE: usize = 4096;
@@ -1876,6 +1876,7 @@ fn col_cell_bytes_accum(val: usize, col_bytes: &mut usize) {
 
     #[test]
     fn test_lzma_streams() {
+        use xz2::stream::{Check, Filters};
         let input = b"Hello world! Testing raw lzma2 stream encoding in DMC 6.0";
 
         // 1. Stream encoder with Check::None
