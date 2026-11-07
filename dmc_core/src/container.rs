@@ -169,10 +169,7 @@ where
     let header = Dmc5Header::from_bytes(data)?;
     let orig_len = header.original_len as usize;
 
-    let max_allowed = max_output_size.unwrap_or_else(|| {
-        let relative_cap = data.len().saturating_mul(64);
-        relative_cap.max(DEFAULT_CHUNK_SIZE).min(MAX_DEFAULT_DECOMPRESSED_SIZE)
-    });
+    let max_allowed = max_output_size.unwrap_or(MAX_DEFAULT_DECOMPRESSED_SIZE);
 
     if orig_len > max_allowed {
         return Err(DmcError::DecompressedSizeExceeded {

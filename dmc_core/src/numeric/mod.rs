@@ -37,21 +37,26 @@ pub fn numeric_compress(data: &[u8]) -> Result<Vec<u8>, DmcError> {
     let mut floats = Vec::with_capacity(num_floats);
     let mut unique_map: BTreeMap<u32, u8> = BTreeMap::new();
     let mut unique_vec: Vec<u32> = Vec::new();
+    let mut overflow_unique = false;
 
     for chunk in data.chunks_exact(4) {
         let val = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
         floats.push(val);
-        if !unique_map.contains_key(&val) && unique_vec.len() < 256 {
-            let id = unique_vec.len() as u8;
-            unique_map.insert(val, id);
-            unique_vec.push(val);
+        if !unique_map.contains_key(&val) {
+            if unique_vec.len() < 256 {
+                let id = unique_vec.len() as u8;
+                unique_map.insert(val, id);
+                unique_vec.push(val);
+            } else {
+                overflow_unique = true;
+            }
         }
     }
 
     let mut out = Vec::new();
 
-    // Check if dictionary mode fits (<= 256 unique floats)
-    if unique_map.len() == unique_vec.len() && unique_map.len() <= 256 && unique_map.len() < num_floats / 2 {
+    // Check if dictionary mode fits (<= 256 unique floats total)
+    if !overflow_unique && unique_vec.len() <= 256 && unique_vec.len() < num_floats / 2 {
         out.push(1u8); // Sub-mode 1: Dictionary + Delta
         out.push(unique_vec.len() as u8); // dict size (0 means 256)
 
