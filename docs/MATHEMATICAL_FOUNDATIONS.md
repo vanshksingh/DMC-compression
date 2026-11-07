@@ -1,6 +1,6 @@
 # Mathematical Foundations of DMC 7.0 (Dynamic Multidimensional Compression)
 
-**Author:** Antigravity Advanced Agentic Coding Research Team  
+**Author:** vanshksingh  
 **Focus:** Information Theory, Invertible Ring Automorphisms, Topological Manifolds, Kinematics, and Context Mixing  
 
 ---

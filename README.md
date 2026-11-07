@@ -5,6 +5,9 @@
 [![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg)]()
 [![Lossless Guarantee](https://img.shields.io/badge/lossless-100%25%20bit--exact-success.svg)]()
 [![Branch](https://img.shields.io/badge/branch-dmc--v7--research-purple.svg)]()
+[![Author](https://img.shields.io/badge/author-vanshksingh-blue.svg)]()
+
+**Author / Lead Researcher:** vanshksingh  
 
 **DMC 7.0 (Dynamic Multidimensional Compression)** is an experimental, lossless compression engine designed for high-density structural and multi-domain data. DMC combines reversible container opening (reconstructing compressed Office DOCX/XLSX, ZIP, PNG, and PDF files byte-for-byte), domain-specific invariant transforms (3D meshes, toolpaths, audio, tabular, image, and video), and high-order PAQ-class adaptive context mixing.
 

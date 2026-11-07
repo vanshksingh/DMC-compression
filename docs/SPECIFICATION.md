@@ -1,5 +1,6 @@
 # DMC 7.0 Container & Chunk Specification
 
+**Author / Lead Researcher:** vanshksingh  
 **Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
 **Standard Extensions:** `.dmc` (single-file / stream), `.dmca` (solid multi-file archive)  
 **Byte Order:** Little-Endian for all multi-byte integers unless explicitly noted  
