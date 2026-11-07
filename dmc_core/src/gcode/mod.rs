@@ -2,7 +2,45 @@
 //! Structural command template deduplication + multi-axis continuous delta modeling.
 //! Preserves 100% byte-for-byte exactness, including whitespace, comments, and line endings.
 
+use crate::error::DmcError;
 use std::collections::HashMap;
+
+/// Detect if raw bytes represent G-code machine instructions.
+pub fn is_gcode(data: &[u8]) -> bool {
+    if data.len() < 8 {
+        return false;
+    }
+    // G-code starts with comments or common motion commands
+    let prefix = &data[..data.len().min(512)];
+    let has_newline = prefix.contains(&b'\n');
+    let has_gcode_marker = prefix.starts_with(b";")
+        || prefix.starts_with(b"%")
+        || prefix.windows(3).any(|w| w == b"\nG1" || w == b"\nG0" || w == b"\nM1" || w == b"\nG2");
+    has_newline && has_gcode_marker
+}
+
+/// Compress G-code into a self-contained payload.
+pub fn gcode_compress(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
+    let (payload, num_lines, num_tmpls) = GcodeCodec::compress_gcode(raw)
+        .map_err(|e| DmcError::CorruptPayload(e))?;
+    let mut out = Vec::with_capacity(8 + payload.len());
+    out.extend_from_slice(&num_lines.to_le_bytes());
+    out.extend_from_slice(&num_tmpls.to_le_bytes());
+    out.extend_from_slice(&payload);
+    Ok(out)
+}
+
+/// Decompress G-code back to exact original bytes.
+pub fn gcode_decompress(data: &[u8], _orig_len: usize) -> Result<Vec<u8>, DmcError> {
+    if data.len() < 8 {
+        return Err(DmcError::UnexpectedEof { expected: 8, available: data.len() });
+    }
+    let num_lines = u32::from_le_bytes([data[0], data[1], data[2], data[3]]) as usize;
+    let num_tmpls = u32::from_le_bytes([data[4], data[5], data[6], data[7]]) as usize;
+    let payload = &data[8..];
+    GcodeCodec::decompress_gcode(payload, num_lines, num_tmpls)
+        .map_err(|e| DmcError::CorruptPayload(e))
+}
 
 pub struct GcodeCodec;
 
@@ -466,5 +504,51 @@ mod tests {
         let recon = GcodeCodec::decompress_gcode(&payload, num_lines as usize, num_tmpls as usize).unwrap();
 
         assert_eq!(gcode_sample.as_slice(), recon.as_slice(), "G-code exact byte reconstruction failed!");
+    }
+
+    #[test]
+    fn test_gcode_real_dev_files() {
+        let dev_manifest_path = "../manifests/manifest_dev.json";
+        if !std::path::Path::new(dev_manifest_path).exists() {
+            return;
+        }
+
+        let content = std::fs::read_to_string(dev_manifest_path).unwrap();
+        let mut total_raw = 0usize;
+        let mut total_comp = 0usize;
+
+        for line in content.lines() {
+            if line.contains("\"rel_path\":") && line.contains("real_datasets/gcode/") {
+                let parts: Vec<&str> = line.split('"').collect();
+                if parts.len() >= 4 {
+                    let rel_path = parts[3];
+                    let full_path = format!("../{}", rel_path);
+                    if let Ok(raw) = std::fs::read(&full_path) {
+                        let (payload, num_lines, num_tmpls) = GcodeCodec::compress_gcode(&raw).expect("Gcode compress failed");
+                        let recon = GcodeCodec::decompress_gcode(&payload, num_lines as usize, num_tmpls as usize).expect("Gcode decompress failed");
+                        assert_eq!(recon, raw, "Exact roundtrip failed on {}", rel_path);
+                        let comp_len = payload.len() + 8; // including 8 bytes metadata
+                        total_raw += raw.len();
+                        total_comp += comp_len;
+                        println!(
+                            "  [DEV G-code] {}: raw={} -> comp={} (ratio={:.2}x)",
+                            rel_path,
+                            raw.len(),
+                            comp_len,
+                            raw.len() as f64 / comp_len as f64
+                        );
+                    }
+                }
+            }
+        }
+
+        if total_raw > 0 {
+            println!(
+                "TOTAL DEV G-code: raw={} -> dmc_gcode={} (overall ratio={:.2}x)",
+                total_raw,
+                total_comp,
+                total_raw as f64 / total_comp as f64
+            );
+        }
     }
 }
