@@ -253,6 +253,21 @@ where
     Ok(out)
 }
 
+/// Universal DMC 5.0 compression function.
+/// Automatically sniffs format, applies domain specialist transformations,
+/// verifies byte-for-byte exact equality in memory, and falls back to safe paths if needed.
+pub fn dmc_compress(input: &[u8]) -> Result<Vec<u8>, DmcError> {
+    let config = EncoderConfig::default();
+    encode_container(input, &config, crate::detect::specialist_compress)
+}
+
+/// Universal DMC 5.0 decompression function.
+/// Decompresses any DMC 5.0 archive back to its exact original bytes.
+/// Verifies CRC16 header checksum, per-chunk CRC32C checksums, and caps memory.
+pub fn dmc_decompress(data: &[u8]) -> Result<Vec<u8>, DmcError> {
+    decode_container(data, None, crate::detect::specialist_decompress)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -344,5 +359,28 @@ mod tests {
         // Should be rejected before allocating 100GB
         let res = decode_container(&encoded, Some(1024 * 1024), |_, _, _| unreachable!());
         assert!(res.is_err());
+    }
+
+    #[test]
+    fn test_universal_dmc5_roundtrip_edge_cases() {
+        let edge_cases: Vec<Vec<u8>> = vec![
+            vec![],
+            vec![0x42],
+            vec![0x00, 0xFF],
+            vec![0xAA; 255],
+            vec![0x55; 256],
+            vec![0x77; 257],
+            vec![0x00; 100_000],
+            vec![0xFF; 100_000],
+            (0..=255).cycle().take(10_000).collect(),
+            b"id,name,score\n1,Alice,95.5\n2,\"Bob, Jr.\",88.0\n3,Charlie,91.2\n".to_vec(),
+            b"; G-code\nG28\nG1 X10.5 Y20.25 E0.045 F3000\nG1 X11.0 Y20.50 E0.090\n".to_vec(),
+        ];
+
+        for (idx, sample) in edge_cases.iter().enumerate() {
+            let comp = dmc_compress(sample).expect("Universal dmc_compress failed");
+            let decomp = dmc_decompress(&comp).expect("Universal dmc_decompress failed");
+            assert_eq!(&decomp, sample, "Mismatch on edge case {}", idx);
+        }
     }
 }

@@ -23,6 +23,7 @@ pub const CODEC_GCODE_SPEC: u8 = 5;
 pub const CODEC_AUDIO_SPEC: u8 = 6;
 pub const CODEC_TABULAR_SPEC: u8 = 7;
 pub const CODEC_TENSOR_SPEC: u8 = 8;
+pub const CODEC_NUMERIC_SPEC: u8 = 8;
 pub const CODEC_POINTCLOUD_SPEC: u8 = 9;
 pub const CODEC_TEXT_SPEC: u8 = 10;
 

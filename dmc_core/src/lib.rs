@@ -5,6 +5,7 @@ pub mod audio;
 pub mod checksum;
 pub mod codec;
 pub mod container;
+pub mod detect;
 pub mod entropy;
 pub mod error;
 pub mod format;

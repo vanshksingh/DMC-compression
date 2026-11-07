@@ -2,6 +2,7 @@ pub mod audio;
 pub mod checksum;
 pub mod codec;
 pub mod container;
+pub mod detect;
 pub mod entropy;
 pub mod error;
 pub mod format;
@@ -32,8 +33,8 @@ use types::ImageBuffer;
 #[derive(Parser)]
 #[command(
     name = "dmc",
-    about = "DMC 4.0 — Dynamic Multidimensional Compression: Multi-Domain Lossless Codec",
-    version = "4.0.0"
+    about = "DMC 5.0 — Dynamic Multidimensional Compression: Multi-Domain Lossless Codec Suite",
+    version = "5.0.0"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -42,7 +43,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Compress an input file (Image, STL/PLY Mesh, or G-code) into a DMC file
+    /// Compress an input file (any domain) into a self-verifying DMC 5.0 container
     Compress {
         /// Path to input file
         input: PathBuf,
@@ -56,7 +57,7 @@ enum Commands {
         /// Path to output reconstructed file
         output: PathBuf,
     },
-    /// Run benchmark against all files in a directory (Images, Meshes, or G-code)
+    /// Run benchmark against all files in a directory
     Benchmark {
         /// Directory containing test files
         dir: PathBuf,
@@ -133,100 +134,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Commands::Compress { input, output } => {
             let t0 = Instant::now();
-            let ext = input.extension().and_then(|s| s.to_str()).unwrap_or("").to_lowercase();
+            let raw = fs::read(&input)?;
+            let raw_size = raw.len();
 
-            let (compressed_bytes, raw_size, domain_str) = match ext.as_str() {
-                "stl" => {
-                    let raw = fs::read(&input)?;
-                    let raw_sz = raw.len();
-                    match StlCodec::compress_binary_stl(&raw) {
-                        Ok((payload, num_triangles, num_verts)) => {
-                            let header = DmcHeader::new(
-                                num_triangles,
-                                num_verts,
-                                0,
-                                PipelineMode::MeshSTL,
-                                0,
-                                EntropyStrategy::Default,
-                                payload.len() as u32,
-                            );
-                            let mut out = Vec::with_capacity(HEADER_SIZE + payload.len());
-                            out.extend_from_slice(&header.to_bytes());
-                            out.extend_from_slice(&payload);
-                            (out, raw_sz, format!("Mesh STL (Binary: {} triangles)", num_triangles))
-                        }
-                        Err(_) => {
-                            let payload = zstd::bulk::compress(&raw, 19).map_err(|e| e.to_string())?;
-                            let header = DmcHeader::new(
-                                raw_sz as u32,
-                                0,
-                                0,
-                                PipelineMode::MeshSTL,
-                                1,
-                                EntropyStrategy::Default,
-                                payload.len() as u32,
-                            );
-                            let mut out = Vec::with_capacity(HEADER_SIZE + payload.len());
-                            out.extend_from_slice(&header.to_bytes());
-                            out.extend_from_slice(&payload);
-                            (out, raw_sz, "Mesh STL (ASCII text)".to_string())
-                        }
-                    }
-                }
-                "ply" => {
-                    let raw = fs::read(&input)?;
-                    let raw_sz = raw.len();
-                    let (payload, hdr_len, body_len) = PlyCodec::compress_ply(&raw)?;
-                    let header = DmcHeader::new(
-                        hdr_len,
-                        body_len,
-                        2,
-                        PipelineMode::MeshPLY,
-                        0,
-                        EntropyStrategy::Default,
-                        payload.len() as u32,
-                    );
-                    let mut out = Vec::with_capacity(HEADER_SIZE + payload.len());
-                    out.extend_from_slice(&header.to_bytes());
-                    out.extend_from_slice(&payload);
-                    (out, raw_sz, "Mesh PLY".to_string())
-                }
-                "gcode" | "nc" | "g" => {
-                    let raw = fs::read(&input)?;
-                    let raw_sz = raw.len();
-                    let (payload, num_lines, num_tmpls) = GcodeCodec::compress_gcode(&raw)?;
-                    let header = DmcHeader::new(
-                        num_lines,
-                        num_tmpls,
-                        0,
-                        PipelineMode::GCode,
-                        0,
-                        EntropyStrategy::Default,
-                        payload.len() as u32,
-                    );
-                    let mut out = Vec::with_capacity(HEADER_SIZE + payload.len());
-                    out.extend_from_slice(&header.to_bytes());
-                    out.extend_from_slice(&payload);
-                    (out, raw_sz, format!("G-code ({} lines, {} templates)", num_lines, num_tmpls))
-                }
-                _ => {
-                    let (img, width, height, channels) = load_image(&input)?;
-                    let raw_sz = width * height * channels;
-                    let encoder = DmcEncoder::new();
-                    let comp = encoder.encode(img);
-                    (comp, raw_sz, format!("Image ({}x{}, {} ch)", width, height, channels))
-                }
-            };
+            let compressed_bytes = container::dmc_compress(&raw)
+                .map_err(|e| format!("DMC 5.0 compression failed: {}", e))?;
 
             let elapsed = t0.elapsed();
             fs::write(&output, &compressed_bytes)?;
 
             let dmc_size = compressed_bytes.len();
-            let ratio = raw_size as f64 / dmc_size as f64;
+            let ratio = if dmc_size > 0 { raw_size as f64 / dmc_size as f64 } else { 1.0 };
             let saved = (1.0 - (dmc_size as f64 / raw_size as f64)) * 100.0;
 
-            println!("DMC 4.0 Compression Complete:");
-            println!("  Input:         {} ({})", input.display(), domain_str);
+            println!("DMC 5.0 Compression Complete:");
+            println!("  Input:         {}", input.display());
             println!("  Output:        {}", output.display());
             println!("  Raw Size:      {:>10} bytes", raw_size);
             println!("  DMC Size:      {:>10} bytes", dmc_size);
@@ -238,36 +160,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Decompress { input, output } => {
             let t0 = Instant::now();
             let compressed = fs::read(&input)?;
-            let header = DmcHeader::from_bytes(&compressed).map_err(|e| e)?;
-            let payload = &compressed[HEADER_SIZE..];
 
-            match header.pipeline_mode {
-                PipelineMode::MeshSTL => {
-                    let recon = if header.submode == 1 {
-                        zstd::decode_all(payload).map_err(|e| e.to_string())?
-                    } else {
-                        StlCodec::decompress_binary_stl(payload, header.width as usize, header.height as usize)?
-                    };
-                    fs::write(&output, recon)?;
-                }
-                PipelineMode::MeshPLY => {
-                    let recon = PlyCodec::decompress_ply(payload, header.width as usize, header.height as usize)?;
-                    fs::write(&output, recon)?;
-                }
-                PipelineMode::GCode => {
-                    let recon = GcodeCodec::decompress_gcode(payload, header.width as usize, header.height as usize)?;
-                    fs::write(&output, recon)?;
-                }
-                _ => {
-                    let decoder = DmcDecoder::new();
-                    let recon = decoder.decode(&compressed).map_err(|e| e)?;
-                    save_image(&output, &recon, recon.width, recon.height, recon.channels)?;
+            if compressed.starts_with(&format::DMC5_MAGIC) {
+                let recon = container::dmc_decompress(&compressed)
+                    .map_err(|e| format!("DMC 5.0 decompression failed: {}", e))?;
+                fs::write(&output, recon)?;
+            } else {
+                // Legacy DMC 2/3/4 fallback
+                let header = DmcHeader::from_bytes(&compressed).map_err(|e| e)?;
+                let payload = &compressed[HEADER_SIZE..];
+
+                match header.pipeline_mode {
+                    PipelineMode::MeshSTL => {
+                        let recon = if header.submode == 1 {
+                            zstd::decode_all(payload).map_err(|e| e.to_string())?
+                        } else {
+                            StlCodec::decompress_binary_stl(payload, header.width as usize, header.height as usize)?
+                        };
+                        fs::write(&output, recon)?;
+                    }
+                    PipelineMode::MeshPLY => {
+                        let recon = PlyCodec::decompress_ply(payload, header.width as usize, header.height as usize)?;
+                        fs::write(&output, recon)?;
+                    }
+                    PipelineMode::GCode => {
+                        let recon = GcodeCodec::decompress_gcode(payload, header.width as usize, header.height as usize)?;
+                        fs::write(&output, recon)?;
+                    }
+                    _ => {
+                        let decoder = DmcDecoder::new();
+                        let recon = decoder.decode(&compressed).map_err(|e| e)?;
+                        save_image(&output, &recon, recon.width, recon.height, recon.channels)?;
+                    }
                 }
             }
 
             let elapsed = t0.elapsed();
-            println!("DMC 4.0 Decompression Complete:");
-            println!("  Input:         {} (Mode: {:?})", input.display(), header.pipeline_mode);
+            println!("DMC 5.0 Decompression Complete:");
+            println!("  Input:         {}", input.display());
             println!("  Output:        {}", output.display());
             println!("  Decoding Time: {:>10.2} ms", elapsed.as_secs_f64() * 1000.0);
             Ok(())
