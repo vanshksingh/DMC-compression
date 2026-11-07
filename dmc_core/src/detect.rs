@@ -106,3 +106,4 @@ pub fn specialist_decompress(codec_id: u8, payload: &[u8], orig_len: usize) -> R
         _ => Err(DmcError::InvalidCodec(codec_id)),
     }
 }
+

@@ -32,3 +32,4 @@ test-all: build test test-compressed test-robustness test-correctness
 clean:
 	cd dmc_core && cargo clean
 	rm -f ./dmc
+

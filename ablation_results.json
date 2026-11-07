@@ -1,0 +1,58 @@
+[
+  {
+    "component": "Audio: Mid/Side Stereo Decorrelation",
+    "domain": "audio",
+    "full_size": 184786,
+    "ablated_size": 154580,
+    "delta_pct": -19.54069090438608,
+    "decision": "CUT"
+  },
+  {
+    "component": "Audio: Frame-Adaptive Polynomial Prediction (O1/O2/O3)",
+    "domain": "audio",
+    "full_size": 184786,
+    "ablated_size": 226407,
+    "delta_pct": 18.383265535076212,
+    "decision": "RETAIN (Gain >= 0.5%)"
+  },
+  {
+    "component": "3D Mesh STL: Vertex Deduplication & Connectivity Indexing",
+    "domain": "meshes",
+    "full_size": 11199723,
+    "ablated_size": 16250000,
+    "delta_pct": 31.07862769230769,
+    "decision": "RETAIN (Gain >= 0.5%)"
+  },
+  {
+    "component": "3D Mesh STL: Geometric Normal Synthesis + Bit XOR Residuals",
+    "domain": "meshes",
+    "full_size": 11199723,
+    "ablated_size": 11849723,
+    "delta_pct": 5.485360290700466,
+    "decision": "RETAIN (Gain >= 0.5%)"
+  },
+  {
+    "component": "Tabular: Reversible Columnar Transposition",
+    "domain": "tabular",
+    "full_size": 327318,
+    "ablated_size": 379925,
+    "delta_pct": 13.846680265841943,
+    "decision": "RETAIN (Gain >= 0.5%)"
+  },
+  {
+    "component": "G-code: Structural Template Extraction & Axis Delta Streams",
+    "domain": "gcode",
+    "full_size": 9831,
+    "ablated_size": 38701,
+    "delta_pct": 74.59755561871786,
+    "decision": "RETAIN (Gain >= 0.5%)"
+  },
+  {
+    "component": "Numeric: Low-Cardinality Float32 Dictionary Indexing",
+    "domain": "numeric",
+    "full_size": 4501,
+    "ablated_size": 5452,
+    "delta_pct": 17.44314013206163,
+    "decision": "RETAIN (Gain >= 0.5%)"
+  }
+]

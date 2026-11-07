@@ -98,3 +98,4 @@ fn test_c_dmc_self_recompression() {
     let decomp_orig = dmc_decompress(&decomp_1).expect("Decompress level 1 failed");
     assert_eq!(decomp_orig, sample);
 }
+

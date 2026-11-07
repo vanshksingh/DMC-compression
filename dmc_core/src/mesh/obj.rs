@@ -195,3 +195,4 @@ mod tests {
         assert_eq!(&decomp, sample);
     }
 }
+

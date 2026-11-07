@@ -19,5 +19,6 @@ real_datasets/
 
 # Temp files
 *.dmc
+!test_vectors/*.dmc
 /tmp/
 
