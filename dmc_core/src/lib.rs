@@ -12,6 +12,7 @@ pub mod gcode;
 pub mod images;
 pub mod mesh;
 pub mod numeric;
+pub mod pointcloud;
 pub mod predictors;
 pub mod structural;
 pub mod tabular;
