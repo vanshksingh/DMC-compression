@@ -1,8 +1,9 @@
-//! Binary Container and File Format Specification for DMC v3.
+//! Binary Container and File Format Specification for DMC v4.
 
 pub const DMC2_MAGIC: [u8; 4] = *b"DMC2";
 pub const DMC3_MAGIC: [u8; 4] = *b"DMC3";
-pub const DMC_MAGIC: [u8; 4] = DMC3_MAGIC;
+pub const DMC4_MAGIC: [u8; 4] = *b"DMC4";
+pub const DMC_MAGIC: [u8; 4] = DMC4_MAGIC;
 pub const HEADER_SIZE: usize = 20;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -11,6 +12,10 @@ pub enum PipelineMode {
     Continuous2D = 1,
     RecursiveResidual = 2,
     NonLocalDictionary = 3,
+    MeshSTL = 4,
+    MeshPLY = 5,
+    GCode = 6,
+    PlanarSpectral = 7,
 }
 
 impl PipelineMode {
@@ -20,6 +25,10 @@ impl PipelineMode {
             1 => PipelineMode::Continuous2D,
             2 => PipelineMode::RecursiveResidual,
             3 => PipelineMode::NonLocalDictionary,
+            4 => PipelineMode::MeshSTL,
+            5 => PipelineMode::MeshPLY,
+            6 => PipelineMode::GCode,
+            7 => PipelineMode::PlanarSpectral,
             _ => PipelineMode::Continuous2D,
         }
     }
@@ -93,8 +102,8 @@ impl DmcHeader {
         if bytes.len() < HEADER_SIZE {
             return Err("Input too short for DMC header".to_string());
         }
-        if &bytes[0..4] != DMC2_MAGIC && &bytes[0..4] != DMC3_MAGIC {
-            return Err("Invalid DMC signature (expected DMC2 or DMC3)".to_string());
+        if &bytes[0..4] != DMC2_MAGIC && &bytes[0..4] != DMC3_MAGIC && &bytes[0..4] != DMC4_MAGIC {
+            return Err("Invalid DMC signature (expected DMC2, DMC3, or DMC4)".to_string());
         }
 
         let mut magic = [0u8; 4];
@@ -108,7 +117,11 @@ impl DmcHeader {
         let entropy_strategy = EntropyStrategy::from_u8(bytes[15]);
         let payload_size = u32::from_le_bytes([bytes[16], bytes[17], bytes[18], bytes[19]]);
 
-        if channels != 1 && channels != 3 && channels != 4 {
+        if pipeline_mode != PipelineMode::MeshSTL
+            && pipeline_mode != PipelineMode::MeshPLY
+            && pipeline_mode != PipelineMode::GCode
+            && channels != 1 && channels != 3 && channels != 4
+        {
             return Err(format!("Unsupported channel count: {}", channels));
         }
 

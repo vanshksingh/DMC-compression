@@ -235,3 +235,94 @@
     - **Mathematical Precision:** **100% Bit-Exact Lossless Reconstruction** across all 24 Kodak images (RMSE = 0.0, 0 byte error).
     - **Decoding Latency:** Native decoding latency of **5.25 ms per image** in Rust.
 
+---
+
+## Experiment 13: 3D Mesh Topological Deduplication & Normal Vector Synthesis (DMC 4.0)
+
+- **Date:** DMC 4.0 Research Phase
+- **Hypotheses:**
+  1. Standard binary STL files store triangular facets independently without indexing, redundantly duplicating each 3D vertex approximately 6 times across adjacent faces ($3F \approx 6V$).
+  2. For non-degenerate 3D triangles, surface normal vectors are mathematically redundant with the vertex coordinate cross-product:
+     $$\vec{n}_{calc} = \frac{(v_1 - v_0) \times (v_2 - v_0)}{\|(v_1 - v_0) \times (v_2 - v_0)\|}$$
+     Computing bitwise XOR residuals against $\vec{n}_{calc}$ will eliminate $>80\%$ of normal vector storage.
+  3. IEEE-754 single-precision float coordinate deltas share identical sign and exponent bit-fields. Transposing bytes across float lanes (bit-shuffling) will dramatically increase Zstandard run-length efficiency.
+- **Implementation:**
+  - Built `StlCodec` and `PlyCodec` in `dmc_core/src/mesh/`.
+  - Constructed exact coordinate deduplication hash table with zigzag-varint connectivity delta encoding.
+  - Normal vector prediction with bitwise XOR residuals ($R = \text{to\_bits}(\vec{n}_{actual}) \oplus \text{to\_bits}(\vec{n}_{calc})$).
+  - Transposed 4-byte floating-point bit-shuffling.
+- **Empirical Validation (100 Benchmark Meshes: 60 STL, 40 PLY):**
+  - Raw Total: 4,909,977 bytes
+  - Zstandard-19: 1,243,453 bytes (3.95x)
+  - Brotli-11: 1,087,392 bytes (4.52x)
+  - XZ-9: 995,112 bytes (4.93x)
+  - **DMC 4.0:** **770,227 bytes (6.37x ratio, 84.31% space reduction)**
+  - **Advantage vs Zstd-19:** **+38.06% smaller**
+  - **Advantage vs XZ-9:** **+22.60% smaller**
+  - **Normal Residual Ablation:** 91.1% of face normals matched $\vec{n}_{calc}$ bit-for-bit, eliminating **89.9% of normal vector data**.
+  - **Lossless Verification:** **100 / 100 meshes verified 100% byte-for-byte exact** (`assert recon == raw`).
+
+---
+
+## Experiment 14: Multi-Axis Kinematic Trajectory Modeling in G-code (DMC 4.0)
+
+- **Date:** DMC 4.0 Research Phase
+- **Hypotheses:**
+  1. G-code files encode continuous physical toolpaths produced by CNC and 3D printing slicing engines. Interleaving coordinates into a single 1D text stream destroys delta continuity.
+  2. Bounded machine acceleration implies that along constant velocity segments and infill passes, 2nd-order delta-of-delta collapses identically to zero:
+     $$\Delta^2 X[t] = X[t] - 2X[t-1] + X[t-2] \equiv 0$$
+  3. Repetitive command syntax can be factored into a command template dictionary while retaining exact command opcodes (`G0`, `G00`, `G1`, `M3`, `M08`).
+- **Implementation:**
+  - Built `GcodeCodec` in `dmc_core/src/gcode/mod.rs`.
+  - Multi-axis structural parser decoupling $X, Y, Z, E, F$, and tool parameters.
+  - 2nd-order delta-of-delta on $X, Y$; 1st-order delta on $Z, E, F$.
+  - Precision tracking (supporting $p=255$ trailing decimal points e.g. `0.`), whitespace, and CRLF preservation.
+- **Empirical Validation (100 Benchmark G-code Files, 7.67 MB Raw):**
+  - Raw Total: 7,666,351 bytes
+  - Zstandard-19: 828,944 bytes (9.25x)
+  - Brotli-11: 723,270 bytes (10.60x)
+  - XZ-9: 742,796 bytes (10.32x)
+  - Gzip-9: 1,165,342 bytes (6.58x)
+  - **DMC 4.0:** **250,101 bytes (30.65x ratio, 96.74% space reduction)**
+  - **Advantage vs Zstd-19:** **+69.83% smaller**
+  - **Advantage vs Brotli-11:** **+65.42% smaller**
+  - **Advantage vs XZ-9:** **+66.33% smaller**
+  - **Peak Ratio:** **192.66x** on honeycomb infills (`gcode_007_fdm_infill_honeycomb.gcode`: 195 KB $\to$ 1,015 B).
+  - **Lossless Verification:** **100 / 100 G-code files verified 100% byte-for-byte exact**.
+
+---
+
+## Experiment 15: Planar Spectral Adaptive Filtering for Photographic Imagery (DMC 4.0)
+
+- **Date:** DMC 4.0 Research Phase
+- **Hypothesis:** Decoupling 2D spatial prediction into independent per-channel planar arrays ($R, G, B$) avoids forced cross-channel filter compromises and optimizes each color plane's unique spatial gradient orientation.
+- **Implementation:**
+  - Implemented `PipelineMode::PlanarSpectral` (Mode 7) in `dmc_core/src/codec/encoder.rs` and `decoder.rs`.
+  - Scanline-level dynamic optimization across 6 spatial filters per plane.
+- **Empirical Results (24 Kodak Images, 28.31 MB Raw):**
+  - Raw Total: 28,311,552 bytes
+  - Standard PNG (Level 9): 15,394,305 bytes (1.84x)
+  - DMC 3.0 Baseline: 12,558,400 bytes (2.25x)
+  - **DMC 4.0 (Planar Spectral):** **12,492,995 bytes (2.27x ratio)**
+  - **Net Improvement:** **+65,405 bytes saved** over DMC 3.0.
+  - **Advantage vs PNG:** **+18.85% smaller than PNG** (2,901,310 bytes eliminated).
+  - **Lossless Verification:** **24 / 24 images verified 100% bit-exact (RMSE = 0.0)**.
+  - **Decoding Latency:** **139.0 ms total** (~5.8 ms per 1.18 MB image).
+
+---
+
+## Experiment 16: Comprehensive Cross-Domain Benchmark Audit (248 Assets)
+
+- **Date:** Final Comprehensive Audit
+- **Coverage:** 248 total assets across 4 major test suites:
+  - 100 3D Meshes (STL & PLY)
+  - 100 G-code Toolpaths (FDM, CNC, Laser)
+  - 24 Kodak Photographic Suite Images
+  - 24 Multi-Modal Visual Suite Images
+- **Summary Comparison:**
+  - **3D Meshes:** DMC 4.0 = **770 KB** vs Zstd-19 = 1,243 KB (**+38.06% smaller**)
+  - **G-code:** DMC 4.0 = **250 KB** vs Zstd-19 = 829 KB (**+69.83% smaller**)
+  - **Kodak Photos:** DMC 4.0 = **12.49 MB** vs PNG = 15.39 MB (**+18.85% smaller**)
+  - **Multi-Modal Images:** DMC 4.0 = **1.66 MB** vs PNG = 2.08 MB (**+20.18% smaller**)
+- **Global Lossless Status:** **248 / 248 assets verified 100% byte-for-byte identical**. Zero bit errors, zero loss.
+

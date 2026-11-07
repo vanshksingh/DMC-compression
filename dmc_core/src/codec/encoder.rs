@@ -422,6 +422,35 @@ impl DmcEncoder {
         }
 
         // -------------------------------------------------------------
+        // Candidate 2B: Planar Spectral Adaptive Mode
+        // Independent optimal 2D filtering per channel plane
+        // -------------------------------------------------------------
+        let mut planar_candidates = vec![(raw_channels.clone(), ColorTransformMode::None)];
+        if let Some(ref gcs_ch) = gcs_channels_opt {
+            planar_candidates.push((gcs_ch.clone(), ColorTransformMode::Gcs));
+        }
+
+        for (chans, color_mode) in planar_candidates {
+            let mut all_filtered = Vec::with_capacity(channels * height * (width + 1));
+            for c in 0..channels {
+                let filtered_plane = Self::filter_2d_plane(&chans[c], width, height);
+                all_filtered.extend_from_slice(&filtered_plane);
+            }
+
+            for &strat in &[EntropyStrategy::Default, EntropyStrategy::Filtered] {
+                let comp = Self::compress_stream(&all_filtered, strat);
+                let total_size = HEADER_SIZE + comp.len();
+                if total_size < min_total_size {
+                    min_total_size = total_size;
+                    best_payload = comp;
+                    best_pipeline_mode = PipelineMode::PlanarSpectral;
+                    best_submode = color_mode as u8;
+                    best_strategy = strat;
+                }
+            }
+        }
+
+        // -------------------------------------------------------------
         // Candidate 3: Recursive Residual Adaptive Spatial Mode (RRAS)
         // Evaluates R1 (MED residual) and R2 (horizontal delta-of-residual)
         // -------------------------------------------------------------

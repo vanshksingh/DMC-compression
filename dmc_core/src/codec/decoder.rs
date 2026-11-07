@@ -477,6 +477,31 @@ impl DmcDecoder {
                     }
                 }
             }
+
+            PipelineMode::PlanarSpectral => {
+                let plane_filtered_len = height * (width + 1);
+                let expected_filtered_len = plane_filtered_len * channels;
+                let decompressed_filtered = Self::decompress_stream(payload, expected_filtered_len)?;
+
+                for c in 0..channels {
+                    let start = c * plane_filtered_len;
+                    let end = start + plane_filtered_len;
+                    if end > decompressed_filtered.len() {
+                        return Err("Planar buffer truncated".to_string());
+                    }
+                    let plane_u8 = Self::unfilter_2d_plane(&decompressed_filtered[start..end], width, height)?;
+                    recon.data[c] = plane_u8.into_iter().map(|v| v as i32).collect();
+                }
+
+                let color_mode = ColorTransformMode::from_u8(header.submode);
+                if color_mode != ColorTransformMode::None {
+                    inverse_color_transform(&mut recon, color_mode);
+                }
+            }
+
+            _ => {
+                return Err(format!("Pipeline mode {:?} not handled by ImageDecoder", header.pipeline_mode));
+            }
         }
 
         Ok(recon)
