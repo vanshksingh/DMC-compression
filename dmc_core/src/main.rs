@@ -1,3 +1,4 @@
+pub mod archive;
 pub mod audio;
 pub mod checksum;
 pub mod codec;
@@ -101,6 +102,39 @@ enum Commands {
         input: PathBuf,
         /// Output decompressed file
         output: PathBuf,
+    },
+    /// Solid multi-file archive operations (create, extract, list)
+    Archive {
+        #[command(subcommand)]
+        action: ArchiveAction,
+    },
+}
+
+#[derive(Subcommand)]
+enum ArchiveAction {
+    /// Create a DMC solid archive from a directory or folder
+    Create {
+        /// Input directory or files
+        input: PathBuf,
+        /// Output .dmc archive path
+        #[arg(short, long)]
+        output: PathBuf,
+        /// Solid chunk size in megabytes (default: 16)
+        #[arg(long, default_value = "16")]
+        chunk_mb: usize,
+    },
+    /// Extract a DMC solid archive into an output directory
+    Extract {
+        /// Path to input .dmc archive
+        input: PathBuf,
+        /// Output destination directory
+        #[arg(short, long)]
+        output: PathBuf,
+    },
+    /// List contents of a DMC solid archive
+    List {
+        /// Path to .dmc archive
+        input: PathBuf,
     },
 }
 
@@ -615,6 +649,58 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map_err(|e| format!("PAQ decompress failed: {:?}", e))?;
             fs::write(&output, &decomp)?;
             Ok(())
+        }
+        Commands::Archive { action } => {
+            match action {
+                ArchiveAction::Create { input, output, chunk_mb } => {
+                    let t0 = Instant::now();
+                    let builder = archive::solid::SolidArchiveBuilder::new(chunk_mb * 1024 * 1024);
+                    let pkg = builder.build_archive_from_directory(&input)
+                        .map_err(|e| format!("Archive create failed: {:?}", e))?;
+                    let serialized = archive::solid::SolidArchiveBuilder::serialize_archive(&pkg);
+                    fs::write(&output, &serialized)?;
+                    let dt = t0.elapsed();
+                    let total_orig: u64 = pkg.files.iter().map(|f| f.original_size).sum();
+                    println!("DMC 7.0 Archive Created Successfully:");
+                    println!("  Output:          {:?}", output);
+                    println!("  Files Packed:    {}", pkg.files.len());
+                    println!("  Raw Volume:      {} bytes ({:.2} MB)", total_orig, total_orig as f64 / 1_048_576.0);
+                    println!("  Archive Size:    {} bytes ({:.2} MB)", serialized.len(), serialized.len() as f64 / 1_048_576.0);
+                    println!("  Compression:     {:.2}x ({:.1}% space saved)", total_orig as f64 / serialized.len().max(1) as f64, (1.0 - (serialized.len() as f64 / total_orig.max(1) as f64)) * 100.0);
+                    println!("  Time Elapsed:    {:.2}s ({:.2} MB/s)", dt.as_secs_f64(), (total_orig as f64 / 1_048_576.0) / dt.as_secs_f64().max(0.001));
+                    Ok(())
+                }
+                ArchiveAction::Extract { input, output } => {
+                    let t0 = Instant::now();
+                    let data = fs::read(&input)?;
+                    let pkg = archive::solid::SolidArchiveBuilder::deserialize_archive(&data)
+                        .map_err(|e| format!("Archive deserialize failed: {:?}", e))?;
+                    archive::solid::SolidArchiveBuilder::extract_archive(&pkg, &output)
+                        .map_err(|e| format!("Archive extract failed: {:?}", e))?;
+                    let dt = t0.elapsed();
+                    let total_orig: u64 = pkg.files.iter().map(|f| f.original_size).sum();
+                    println!("DMC 7.0 Archive Extracted Successfully:");
+                    println!("  Source:          {:?}", input);
+                    println!("  Target Dir:      {:?}", output);
+                    println!("  Files Restored:  {} (100% bit-exact verified)", pkg.files.len());
+                    println!("  Time Elapsed:    {:.2}s ({:.2} MB/s)", dt.as_secs_f64(), (total_orig as f64 / 1_048_576.0) / dt.as_secs_f64().max(0.001));
+                    Ok(())
+                }
+                ArchiveAction::List { input } => {
+                    let data = fs::read(&input)?;
+                    let pkg = archive::solid::SolidArchiveBuilder::deserialize_archive(&data)
+                        .map_err(|e| format!("Archive deserialize failed: {:?}", e))?;
+                    println!("{:<50} | {:>12} | {:>10} | {:>8}", "Filename", "Raw Bytes", "CRC32C", "Container");
+                    println!("{:-<50}-+-{:-<12}-+-{:-<10}-+-{:-<8}", "", "", "", "");
+                    for f in &pkg.files {
+                        println!("{:<50} | {:>12} | {:>08x} | {:>8}", f.rel_path, f.original_size, f.original_crc32c, if f.is_container { "YES" } else { "NO" });
+                    }
+                    let total_orig: u64 = pkg.files.iter().map(|f| f.original_size).sum();
+                    println!("{:-<50}-+-{:-<12}-+-{:-<10}-+-{:-<8}", "", "", "", "");
+                    println!("Total: {} files, {} bytes uncompressed", pkg.files.len(), total_orig);
+                    Ok(())
+                }
+            }
         }
     }
 }

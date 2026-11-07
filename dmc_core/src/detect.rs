@@ -202,6 +202,21 @@ pub fn specialist_transform_stream(data: &[u8]) -> Option<(u8, Vec<u8>)> {
         }
     }
 
+    if data.starts_with(b"PK\x03\x04") || data.starts_with(b"\x1F\x8B\x08") {
+        if let Some(opened) = crate::archive::container_opener::open_container_if_applicable(data) {
+            let mut out = Vec::new();
+            let recipe = opened.serialize_recipe();
+            out.extend_from_slice(&(recipe.len() as u32).to_le_bytes());
+            out.extend_from_slice(&recipe);
+            out.extend_from_slice(&(opened.uncompressed_streams.len() as u32).to_le_bytes());
+            for s in &opened.uncompressed_streams {
+                out.extend_from_slice(&(s.len() as u32).to_le_bytes());
+                out.extend_from_slice(s);
+            }
+            return Some((crate::format::CODEC_CONTAINER_SPEC, out));
+        }
+    }
+
     None
 }
 
@@ -224,6 +239,34 @@ pub fn specialist_untransform_stream(codec_id: u8, stream: &[u8]) -> Result<Vec<
         CODEC_GCODE_SPEC => GcodeCodec::untransform_gcode_stream(stream).map_err(DmcError::CorruptPayload),
         CODEC_TABULAR_SPEC => crate::tabular::untransform_tabular_stream(stream),
         CODEC_NUMERIC_SPEC => crate::numeric::untransform_numeric_stream(stream),
+        crate::format::CODEC_CONTAINER_SPEC => {
+            if stream.len() < 4 {
+                return Err(DmcError::CorruptPayload("Truncated container stream".to_string()));
+            }
+            let recipe_len = u32::from_le_bytes([stream[0], stream[1], stream[2], stream[3]]) as usize;
+            let mut offset = 4;
+            if stream.len() < offset + recipe_len + 4 {
+                return Err(DmcError::CorruptPayload("Truncated recipe payload".to_string()));
+            }
+            let (mut recipe, _) = crate::archive::container_opener::ContainerOpenResult::deserialize_recipe(&stream[offset..offset + recipe_len])?;
+            offset += recipe_len;
+            let num_streams = u32::from_le_bytes([stream[offset], stream[offset+1], stream[offset+2], stream[offset+3]]) as usize;
+            offset += 4;
+            recipe.uncompressed_streams.clear();
+            for _ in 0..num_streams {
+                if stream.len() < offset + 4 {
+                    return Err(DmcError::CorruptPayload("Truncated uncompressed stream length".to_string()));
+                }
+                let slen = u32::from_le_bytes([stream[offset], stream[offset+1], stream[offset+2], stream[offset+3]]) as usize;
+                offset += 4;
+                if stream.len() < offset + slen {
+                    return Err(DmcError::CorruptPayload("Truncated uncompressed stream payload".to_string()));
+                }
+                recipe.uncompressed_streams.push(stream[offset..offset + slen].to_vec());
+                offset += slen;
+            }
+            crate::archive::container_opener::reconstruct_container(&recipe)
+        }
         _ => Err(DmcError::InvalidCodec(codec_id)),
     }
 }

@@ -1,6 +1,7 @@
 //! DMC 5.0 Core Compression Library
 //! Dynamic Multidimensional Compression Architecture
 
+pub mod archive;
 pub mod audio;
 pub mod checksum;
 pub mod codec;
