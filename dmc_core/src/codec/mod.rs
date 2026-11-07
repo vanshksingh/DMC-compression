@@ -170,4 +170,34 @@ mod tests {
             assert_eq!(img.data[c], recon.data[c], "BitPacked mismatch on channel {}", c);
         }
     }
+
+    #[test]
+    fn test_codec_compact_nlsd_roundtrip() {
+        let w = 64;
+        let h = 64;
+        let mut img = ImageBuffer::new(w, h, 3);
+        // Create 4 distinct 16x16 blocks repeating across a 4x4 block grid (many unique colors so Palette mode is ineligible)
+        for by in 0..4 {
+            for bx in 0..4 {
+                let blk_id = (bx + by) % 4;
+                for y in 0..16 {
+                    for x in 0..16 {
+                        let px = bx * 16 + x;
+                        let py = by * 16 + y;
+                        // Use varied continuous values so total color count > 256
+                        img.set_pixel(0, px, py, ((blk_id * 50 + x * 3 + y * 2) % 256) as i32);
+                        img.set_pixel(1, px, py, ((blk_id * 30 + x * 5 + y * 7) % 256) as i32);
+                        img.set_pixel(2, px, py, ((blk_id * 70 + (x ^ y) * 4) % 256) as i32);
+                    }
+                }
+            }
+        }
+        let enc = DmcEncoder::new();
+        let comp = enc.encode(img.clone());
+        let dec = DmcDecoder::new();
+        let recon = dec.decode(&comp).unwrap();
+        for c in 0..3 {
+            assert_eq!(img.data[c], recon.data[c], "Compact NLSD mismatch on channel {}", c);
+        }
+    }
 }

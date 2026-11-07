@@ -19,11 +19,11 @@ Traditional lossless image codecs (PNG, WebP Lossless, JPEG-LS) treat digital im
 - **Aggregate Raw Size:** 18,874,368 bytes (18.87 MB)
 - **Standard PNG (libpng Level 9):** 2,081,292 bytes (9.07x compression ratio)
 - **WebP Lossless (VP8L Method 6):** 1,631,886 bytes (11.57x compression ratio)
-- **DMC 3.0 Production Binary:** **1,827,009 bytes (10.33x compression ratio)**
-- **Overall Performance vs PNG:** **+12.22% smaller than PNG** (254,283 bytes eliminated)
-- **Wins vs WebP Lossless:** DMC 3.0 outperforms WebP on repetitive wallpapers (`17_seamless_wallpaper.png`: **546 B** vs 564 B WebP, **+3.2%**) and pixel art (`20_pixel_art.png`: **261 B** vs 286 B WebP, **+8.7%**).
+- **DMC 3.0 Production Binary:** **1,818,176 bytes (10.38x compression ratio)**
+- **Overall Performance vs PNG:** **+12.64% smaller than PNG** (263,116 bytes eliminated)
+- **Wins vs WebP Lossless:** DMC 3.0 decisively outperforms WebP on repetitive wallpapers (`17_seamless_wallpaper.png`: **430 B** vs 564 B WebP, **+23.8%**) and pixel art (`20_pixel_art.png`: **198 B** vs 286 B WebP, **+30.8%**).
 - **Exact Reconstruction:** **24 / 24 images verified 100% bit-exact (0 byte difference, RMSE = 0.0)**.
-- **Decoding Latency:** **1.25 ms average per 512x512 image** (30.2 ms for the entire 24-image suite).
+- **Decoding Latency:** **1.26 ms average per 512x512 image** (30.3 ms for the entire 24-image suite).
 
 ---
 
@@ -75,11 +75,11 @@ The evaluation suite was expanded to 24 diverse images spanning all visual domai
 | `02_digital_illustration.png` | 786,432 | 86,454 | 57,368 | **74,848** | 10.51x | **+13.4%** | -30.5% | RRAS | YES |
 | `03_anime_artwork.png` | 786,432 | 5,405 | 2,444 | **3,474** | 226.38x | **+35.7%** | -42.1% | NLSD-8 | YES |
 | `04_screenshot.png` | 786,432 | 24,855 | 7,228 | **11,672** | 67.38x | **+53.0%** | -61.5% | NLSD-8 | YES |
-| `05_text_heavy.png` | 786,432 | 24,880 | 10,550 | **17,438** | 45.10x | **+29.9%** | -65.3% | NLSD-8 | YES |
+| `05_text_heavy.png` | 786,432 | 24,880 | 10,550 | **17,241** | 45.61x | **+30.7%** | -63.4% | NLSD-16 | YES |
 | `06_gradients.png` | 786,432 | 116,274 | 79,688 | **106,109** | 7.41x | **+8.7%** | -33.2% | RRAS | YES |
-| `07_flat_graphics.png` | 786,432 | 5,798 | 1,764 | **2,869** | 274.11x | **+50.5%** | -62.6% | NLSD-8 | YES |
+| `07_flat_graphics.png` | 786,432 | 5,798 | 1,764 | **2,581** | 304.70x | **+55.5%** | -46.3% | Compact NLSD-8 | YES |
 | `08_synthetic_patterns.png` | 786,432 | 390,385 | 233,538 | **270,903** | 2.90x | **+30.6%** | -16.0% | RRAS | YES |
-| `09_noisy_image.png` | 786,432 | 765,510 | 735,572 | **751,947** | 1.05x | **+1.8%** | -2.2% | NLSD-16 | YES |
+| `09_noisy_image.png` | 786,432 | 765,510 | 735,572 | **744,045** | 1.06x | **+2.8%** | -1.2% | NLSD-16 | YES |
 | `10_high_detail_texture.png` | 786,432 | 26,332 | 3,246 | **3,530** | 222.79x | **+86.6%** | -8.7% | BitPacked-Pal | YES |
 | `11_grayscale_scientific.png` | 262,144 | 30,768 | 24,258 | **28,284** | 9.27x | **+8.1%** | -16.6% | RRAS | YES |
 | `12_rgba_transparent_badge.png` | 1,048,576 | 2,792 | 1,042 | **1,420** | 738.43x | **+49.1%** | -36.3% | NLSD-8 | YES |
@@ -87,15 +87,15 @@ The evaluation suite was expanded to 24 diverse images spanning all visual domai
 | `14_real_portrait.png` | 786,432 | 2,831 | 1,090 | **1,481** | 531.01x | **+47.7%** | -35.9% | NLSD-8 | YES |
 | `15_urban_architecture.png` | 786,432 | 2,592 | 744 | **996** | 789.59x | **+61.6%** | -33.9% | BitPacked-Pal | YES |
 | `16_macro_nature.png` | 786,432 | 18,810 | 7,062 | **12,302** | 63.93x | **+34.6%** | -74.2% | BitPacked-Pal | YES |
-| `17_seamless_wallpaper.png` | 786,432 | 8,178 | 564 | **546** | 1440.35x | **+93.3%** | **+3.2%** | NLSD-16 | YES |
+| `17_seamless_wallpaper.png` | 786,432 | 8,178 | 564 | **430** | 1828.91x | **+94.7%** | **+23.8%** | Compact NLSD-32 | YES |
 | `18_document_article.png` | 786,432 | 4,336 | 1,296 | **2,491** | 315.71x | **+42.6%** | -92.2% | BitPacked-Pal | YES |
 | `19_mobile_ui.png` | 786,432 | 15,627 | 6,184 | **9,747** | 80.68x | **+37.6%** | -57.6% | NLSD-8 | YES |
-| `20_pixel_art.png` | 786,432 | 1,848 | 286 | **261** | 3013.15x | **+85.9%** | **+8.7%** | NLSD-8 | YES |
-| `21_rgba_spritesheet.png` | 1,048,576 | 7,503 | 1,696 | **2,307** | 454.52x | **+69.3%** | -36.0% | NLSD-16 | YES |
+| `20_pixel_art.png` | 786,432 | 1,848 | 286 | **198** | 3971.88x | **+89.3%** | **+30.8%** | Compact NLSD-8 | YES |
+| `21_rgba_spritesheet.png` | 1,048,576 | 7,503 | 1,696 | **2,040** | 514.01x | **+72.8%** | -20.3% | NLSD-16 | YES |
 | `22_astronomy_nebula.png` | 786,432 | 136,556 | 92,708 | **129,289** | 6.08x | **+5.3%** | -39.5% | RRAS | YES |
 | `23_scientific_heatmap.png` | 786,432 | 8,543 | 3,092 | **4,235** | 185.70x | **+50.4%** | -37.0% | NLSD-16 | YES |
 | `24_isometric_cad.png` | 786,432 | 8,698 | 4,374 | **5,162** | 152.35x | **+40.7%** | -18.0% | NLSD-8 | YES |
-| **TOTAL / AGGREGATE** | **18,874,368** | **2,081,292** | **1,631,886** | **1,827,009** | **10.33x** | **+12.22%** | **-11.96%** | **ADAPTIVE** | **24/24** |
+| **TOTAL / AGGREGATE** | **18,874,368** | **2,081,292** | **1,631,886** | **1,818,176** | **10.38x** | **+12.64%** | **-11.42%** | **ADAPTIVE** | **24/24** |
 
 ---
 

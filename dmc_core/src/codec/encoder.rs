@@ -502,74 +502,130 @@ impl DmcEncoder {
         }
 
         // -------------------------------------------------------------
-        // Candidate 4: Non-Local Spatial Dictionary (NLSD 16x16 & 8x8)
+        // Candidate 4: Non-Local Spatial Dictionary (NLSD 32x32, 16x16, 8x8)
         // -------------------------------------------------------------
-        for &block_sz in &[16usize, 8usize] {
+        for &block_sz in &[32usize, 16usize, 8usize] {
             if width % block_sz == 0 && height % block_sz == 0 {
                 let num_bx = width / block_sz;
                 let num_by = height / block_sz;
 
-                let mut dict_blocks: Vec<Vec<u8>> = Vec::new();
-                let mut block_map: HashMap<Vec<u8>, u16> = HashMap::new();
-                let mut tokens = Vec::with_capacity(num_bx * num_by * 3);
-                let mut novel_bytes = Vec::new();
+                // 4A: Compact 1-byte Block Indexing (if <= 256 unique blocks)
+                {
+                    let mut dict_blocks: Vec<Vec<u8>> = Vec::new();
+                    let mut block_map: HashMap<Vec<u8>, u8> = HashMap::new();
+                    let mut tokens = Vec::with_capacity(num_bx * num_by);
+                    let mut novel_bytes = Vec::new();
+                    let mut eligible = true;
 
-                for by in 0..num_by {
-                    for bx in 0..num_bx {
-                        let blk = Self::extract_block(&raw_channels, width, bx, by, block_sz);
-
-                        if let Some(&d_id) = block_map.get(&blk) {
-                            // Exact match
-                            tokens.push(0u8);
-                            tokens.extend_from_slice(&d_id.to_le_bytes());
-                        } else {
-                            let h_flip = Self::hflip_block(&blk, block_sz, channels);
-                            let v_flip = Self::vflip_block(&blk, block_sz, channels);
-
-                            if let Some(&d_id) = block_map.get(&h_flip) {
-                                // H-Flip match
-                                tokens.push(1u8);
-                                tokens.extend_from_slice(&d_id.to_le_bytes());
-                            } else if let Some(&d_id) = block_map.get(&v_flip) {
-                                // V-Flip match
-                                tokens.push(2u8);
-                                tokens.extend_from_slice(&d_id.to_le_bytes());
+                    for by in 0..num_by {
+                        for bx in 0..num_bx {
+                            let blk = Self::extract_block(&raw_channels, width, bx, by, block_sz);
+                            if let Some(&d_id) = block_map.get(&blk) {
+                                tokens.push(d_id);
                             } else {
-                                // Novel block
-                                let d_id = dict_blocks.len() as u16;
-                                tokens.push(3u8);
-                                tokens.extend_from_slice(&d_id.to_le_bytes());
-
-                                if (dict_blocks.len() as u32) < 65535 {
-                                    dict_blocks.push(blk.clone());
-                                    block_map.insert(blk.clone(), d_id);
+                                if dict_blocks.len() >= 256 {
+                                    eligible = false;
+                                    break;
                                 }
+                                let d_id = dict_blocks.len() as u8;
+                                block_map.insert(blk.clone(), d_id);
+                                dict_blocks.push(blk.clone());
                                 novel_bytes.extend_from_slice(&blk);
+                                tokens.push(d_id);
                             }
+                        }
+                        if !eligible {
+                            break;
+                        }
+                    }
+
+                    if eligible && !dict_blocks.is_empty() {
+                        let comp_tokens = Self::compress_stream(&tokens, EntropyStrategy::Default);
+                        let comp_novel = if !novel_bytes.is_empty() {
+                            Self::compress_stream(&novel_bytes, EntropyStrategy::Default)
+                        } else {
+                            Vec::new()
+                        };
+
+                        let mut payload = Vec::with_capacity(4 + comp_tokens.len() + comp_novel.len());
+                        payload.extend_from_slice(&(comp_tokens.len() as u32).to_le_bytes());
+                        payload.extend_from_slice(&comp_tokens);
+                        payload.extend_from_slice(&comp_novel);
+
+                        let total_sz = HEADER_SIZE + payload.len();
+                        if total_sz < min_total_size {
+                            min_total_size = total_sz;
+                            best_payload = payload;
+                            best_pipeline_mode = PipelineMode::NonLocalDictionary;
+                            best_submode = (block_sz as u8) | 0x80; // Compact flag
+                            best_strategy = EntropyStrategy::Default;
                         }
                     }
                 }
 
-                let comp_tokens = Self::compress_stream(&tokens, EntropyStrategy::Default);
-                let comp_novel = if !novel_bytes.is_empty() {
-                    Self::compress_stream(&novel_bytes, EntropyStrategy::Default)
-                } else {
-                    Vec::new()
-                };
+                // 4B: Standard 3-byte Token NLSD with Symmetries (H-Flip / V-Flip)
+                {
+                    let mut dict_blocks: Vec<Vec<u8>> = Vec::new();
+                    let mut block_map: HashMap<Vec<u8>, u16> = HashMap::new();
+                    let mut tokens = Vec::with_capacity(num_bx * num_by * 3);
+                    let mut novel_bytes = Vec::new();
 
-                // Payload: [tokens_len (4 bytes LE)] + [comp_tokens] + [comp_novel]
-                let mut payload = Vec::with_capacity(4 + comp_tokens.len() + comp_novel.len());
-                payload.extend_from_slice(&(comp_tokens.len() as u32).to_le_bytes());
-                payload.extend_from_slice(&comp_tokens);
-                payload.extend_from_slice(&comp_novel);
+                    for by in 0..num_by {
+                        for bx in 0..num_bx {
+                            let blk = Self::extract_block(&raw_channels, width, bx, by, block_sz);
 
-                let total_sz = HEADER_SIZE + payload.len();
-                if total_sz < min_total_size {
-                    min_total_size = total_sz;
-                    best_payload = payload;
-                    best_pipeline_mode = PipelineMode::NonLocalDictionary;
-                    best_submode = block_sz as u8;
-                    best_strategy = EntropyStrategy::Default;
+                            if let Some(&d_id) = block_map.get(&blk) {
+                                // Exact match
+                                tokens.push(0u8);
+                                tokens.extend_from_slice(&d_id.to_le_bytes());
+                            } else {
+                                let h_flip = Self::hflip_block(&blk, block_sz, channels);
+                                let v_flip = Self::vflip_block(&blk, block_sz, channels);
+
+                                if let Some(&d_id) = block_map.get(&h_flip) {
+                                    // H-Flip match
+                                    tokens.push(1u8);
+                                    tokens.extend_from_slice(&d_id.to_le_bytes());
+                                } else if let Some(&d_id) = block_map.get(&v_flip) {
+                                    // V-Flip match
+                                    tokens.push(2u8);
+                                    tokens.extend_from_slice(&d_id.to_le_bytes());
+                                } else {
+                                    // Novel block
+                                    let d_id = dict_blocks.len() as u16;
+                                    tokens.push(3u8);
+                                    tokens.extend_from_slice(&d_id.to_le_bytes());
+
+                                    if (dict_blocks.len() as u32) < 65535 {
+                                        dict_blocks.push(blk.clone());
+                                        block_map.insert(blk.clone(), d_id);
+                                    }
+                                    novel_bytes.extend_from_slice(&blk);
+                                }
+                            }
+                        }
+                    }
+
+                    let comp_tokens = Self::compress_stream(&tokens, EntropyStrategy::Default);
+                    let comp_novel = if !novel_bytes.is_empty() {
+                        Self::compress_stream(&novel_bytes, EntropyStrategy::Default)
+                    } else {
+                        Vec::new()
+                    };
+
+                    let mut payload = Vec::with_capacity(4 + comp_tokens.len() + comp_novel.len());
+                    payload.extend_from_slice(&(comp_tokens.len() as u32).to_le_bytes());
+                    payload.extend_from_slice(&comp_tokens);
+                    payload.extend_from_slice(&comp_novel);
+
+                    let total_sz = HEADER_SIZE + payload.len();
+                    if total_sz < min_total_size {
+                        min_total_size = total_sz;
+                        best_payload = payload;
+                        best_pipeline_mode = PipelineMode::NonLocalDictionary;
+                        best_submode = block_sz as u8;
+                        best_strategy = EntropyStrategy::Default;
+                    }
                 }
             }
         }

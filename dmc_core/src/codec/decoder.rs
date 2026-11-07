@@ -354,7 +354,8 @@ impl DmcDecoder {
             }
 
             PipelineMode::NonLocalDictionary => {
-                let block_sz = header.submode as usize;
+                let is_compact = (header.submode & 0x80) != 0;
+                let block_sz = (header.submode & 0x7F) as usize;
                 if block_sz == 0 || width % block_sz != 0 || height % block_sz != 0 {
                     return Err(format!("Invalid NLSD block size {} for {}x{}", block_sz, width, height));
                 }
@@ -373,69 +374,104 @@ impl DmcDecoder {
 
                 let num_bx = width / block_sz;
                 let num_by = height / block_sz;
-                let expected_tokens_len = num_bx * num_by * 3;
-
-                let decomp_tokens = Self::decompress_stream(comp_tokens, expected_tokens_len)?;
-                let decomp_novel = if !comp_novel.is_empty() {
-                    Self::decompress_stream(comp_novel, 0)?
-                } else {
-                    Vec::new()
-                };
-
                 let blk_bytes_len = block_sz * block_sz * channels;
                 let mut dict_blocks: Vec<Vec<u8>> = Vec::new();
                 let mut novel_offset = 0;
-                let mut token_offset = 0;
 
-                for by in 0..num_by {
-                    for bx in 0..num_bx {
-                        if token_offset + 3 > decomp_tokens.len() {
-                            return Err("Decompressed tokens buffer truncated".to_string());
-                        }
-                        let match_type = decomp_tokens[token_offset];
-                        let d_id = u16::from_le_bytes([
-                            decomp_tokens[token_offset + 1],
-                            decomp_tokens[token_offset + 2],
-                        ]) as usize;
-                        token_offset += 3;
+                if is_compact {
+                    let decomp_tokens = Self::decompress_stream(comp_tokens, num_bx * num_by)?;
+                    let decomp_novel = if !comp_novel.is_empty() {
+                        Self::decompress_stream(comp_novel, 0)?
+                    } else {
+                        Vec::new()
+                    };
 
-                        match match_type {
-                            3 => {
+                    if decomp_tokens.len() < num_bx * num_by {
+                        return Err("Decompressed compact tokens buffer truncated".to_string());
+                    }
+
+                    for by in 0..num_by {
+                        for bx in 0..num_bx {
+                            let token = decomp_tokens[by * num_bx + bx] as usize;
+                            if token == dict_blocks.len() {
                                 // Novel block
                                 if novel_offset + blk_bytes_len > decomp_novel.len() {
-                                    return Err("Decompressed novel buffer truncated".to_string());
+                                    return Err("Decompressed novel buffer truncated in compact NLSD".to_string());
                                 }
                                 let blk = decomp_novel[novel_offset..novel_offset + blk_bytes_len].to_vec();
                                 novel_offset += blk_bytes_len;
                                 Self::put_block(&mut recon.data, width, bx, by, block_sz, &blk);
                                 dict_blocks.push(blk);
-                            }
-                            0 => {
-                                // Exact match
-                                if d_id >= dict_blocks.len() {
-                                    return Err(format!("Corrupt dict id {} >= size {}", d_id, dict_blocks.len()));
-                                }
-                                let blk = &dict_blocks[d_id];
+                            } else if token < dict_blocks.len() {
+                                // Reference to existing block
+                                let blk = &dict_blocks[token];
                                 Self::put_block(&mut recon.data, width, bx, by, block_sz, blk);
+                            } else {
+                                return Err(format!("Corrupt compact token {} > dict size {}", token, dict_blocks.len()));
                             }
-                            1 => {
-                                // H-Flip match
-                                if d_id >= dict_blocks.len() {
-                                    return Err(format!("Corrupt dict id {} >= size {}", d_id, dict_blocks.len()));
+                        }
+                    }
+                } else {
+                    let expected_tokens_len = num_bx * num_by * 3;
+                    let decomp_tokens = Self::decompress_stream(comp_tokens, expected_tokens_len)?;
+                    let decomp_novel = if !comp_novel.is_empty() {
+                        Self::decompress_stream(comp_novel, 0)?
+                    } else {
+                        Vec::new()
+                    };
+
+                    let mut token_offset = 0;
+
+                    for by in 0..num_by {
+                        for bx in 0..num_bx {
+                            if token_offset + 3 > decomp_tokens.len() {
+                                return Err("Decompressed tokens buffer truncated".to_string());
+                            }
+                            let match_type = decomp_tokens[token_offset];
+                            let d_id = u16::from_le_bytes([
+                                decomp_tokens[token_offset + 1],
+                                decomp_tokens[token_offset + 2],
+                            ]) as usize;
+                            token_offset += 3;
+
+                            match match_type {
+                                3 => {
+                                    // Novel block
+                                    if novel_offset + blk_bytes_len > decomp_novel.len() {
+                                        return Err("Decompressed novel buffer truncated".to_string());
+                                    }
+                                    let blk = decomp_novel[novel_offset..novel_offset + blk_bytes_len].to_vec();
+                                    novel_offset += blk_bytes_len;
+                                    Self::put_block(&mut recon.data, width, bx, by, block_sz, &blk);
+                                    dict_blocks.push(blk);
                                 }
-                                let flipped = Self::hflip_block(&dict_blocks[d_id], block_sz, channels);
-                                Self::put_block(&mut recon.data, width, bx, by, block_sz, &flipped);
-                            }
-                            2 => {
-                                // V-Flip match
-                                if d_id >= dict_blocks.len() {
-                                    return Err(format!("Corrupt dict id {} >= size {}", d_id, dict_blocks.len()));
+                                0 => {
+                                    // Exact match
+                                    if d_id >= dict_blocks.len() {
+                                        return Err(format!("Corrupt dict id {} >= size {}", d_id, dict_blocks.len()));
+                                    }
+                                    let blk = &dict_blocks[d_id];
+                                    Self::put_block(&mut recon.data, width, bx, by, block_sz, blk);
                                 }
-                                let flipped = Self::vflip_block(&dict_blocks[d_id], block_sz, channels);
-                                Self::put_block(&mut recon.data, width, bx, by, block_sz, &flipped);
-                            }
-                            _ => {
-                                return Err(format!("Unknown NLSD match type {}", match_type));
+                                1 => {
+                                    // H-Flip match
+                                    if d_id >= dict_blocks.len() {
+                                        return Err(format!("Corrupt dict id {} >= size {}", d_id, dict_blocks.len()));
+                                    }
+                                    let flipped = Self::hflip_block(&dict_blocks[d_id], block_sz, channels);
+                                    Self::put_block(&mut recon.data, width, bx, by, block_sz, &flipped);
+                                }
+                                2 => {
+                                    // V-Flip match
+                                    if d_id >= dict_blocks.len() {
+                                        return Err(format!("Corrupt dict id {} >= size {}", d_id, dict_blocks.len()));
+                                    }
+                                    let flipped = Self::vflip_block(&dict_blocks[d_id], block_sz, channels);
+                                    Self::put_block(&mut recon.data, width, bx, by, block_sz, &flipped);
+                                }
+                                _ => {
+                                    return Err(format!("Unknown NLSD match type {}", match_type));
+                                }
                             }
                         }
                     }

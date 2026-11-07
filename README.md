@@ -47,11 +47,11 @@ Evaluated across a rigorous 24-image benchmark suite spanning natural photograph
 | `02_digital_illustration.png` | 786 KB | 86.4 KB | 57.3 KB | **74.8 KB** | 10.51x | **+13.4%** | **YES** |
 | `03_anime_artwork.png` | 786 KB | 5.4 KB | 2.4 KB | **3.4 KB** | 226.38x | **+35.7%** | **YES** |
 | `04_screenshot.png` | 786 KB | 24.8 KB | 7.2 KB | **11.6 KB** | 67.38x | **+53.0%** | **YES** |
-| `05_text_heavy.png` | 786 KB | 24.8 KB | 10.5 KB | **17.4 KB** | 45.10x | **+29.9%** | **YES** |
+| `05_text_heavy.png` | 786 KB | 24.8 KB | 10.5 KB | **17.2 KB** | 45.61x | **+30.7%** | **YES** |
 | `06_gradients.png` | 786 KB | 116.2 KB | 79.6 KB | **106.1 KB** | 7.41x | **+8.7%** | **YES** |
-| `07_flat_graphics.png` | 786 KB | 5.7 KB | 1.7 KB | **2.8 KB** | 274.11x | **+50.5%** | **YES** |
+| `07_flat_graphics.png` | 786 KB | 5.7 KB | 1.7 KB | **2.58 KB** | 304.70x | **+55.5%** | **YES** |
 | `08_synthetic_patterns.png` | 786 KB | 390.3 KB | 233.5 KB | **270.9 KB** | 2.90x | **+30.6%** | **YES** |
-| `09_noisy_image.png` | 786 KB | 765.5 KB | 735.5 KB | **751.9 KB** | 1.05x | **+1.8%** | **YES** |
+| `09_noisy_image.png` | 786 KB | 765.5 KB | 735.5 KB | **744.0 KB** | 1.06x | **+2.8%** | **YES** |
 | `10_high_detail_texture.png`| 786 KB | 26.3 KB | 3.2 KB | **3.5 KB** | 222.79x | **+86.6%** | **YES** |
 | `11_grayscale_scientific.png`| 262 KB | 30.7 KB | 24.2 KB | **28.2 KB** | 9.27x | **+8.1%** | **YES** |
 | `12_rgba_transparent_badge.png`| 1,048 KB | 2.7 KB | 1.0 KB | **1.4 KB** | 738.43x | **+49.1%** | **YES** |
@@ -59,19 +59,19 @@ Evaluated across a rigorous 24-image benchmark suite spanning natural photograph
 | `14_real_portrait.png` | 786 KB | 2.8 KB | 1.0 KB | **1.4 KB** | 531.01x | **+47.7%** | **YES** |
 | `15_urban_architecture.png` | 786 KB | 2.5 KB | 0.7 KB | **0.9 KB** | 789.59x | **+61.6%** | **YES** |
 | `16_macro_nature.png` | 786 KB | 18.8 KB | 7.0 KB | **12.3 KB** | 63.93x | **+34.6%** | **YES** |
-| `17_seamless_wallpaper.png` | 786 KB | 8.1 KB | 0.56 KB | **0.54 KB** | 1440.35x | **+93.3%** (Beats WebP!) | **YES** |
+| `17_seamless_wallpaper.png` | 786 KB | 8.1 KB | 0.56 KB | **0.43 KB** | 1828.91x | **+94.7%** (**-23.8% vs WebP!**) | **YES** |
 | `18_document_article.png` | 786 KB | 4.3 KB | 1.2 KB | **2.4 KB** | 315.71x | **+42.6%** | **YES** |
 | `19_mobile_ui.png` | 786 KB | 15.6 KB | 6.1 KB | **9.7 KB** | 80.68x | **+37.6%** | **YES** |
-| `20_pixel_art.png` | 786 KB | 1.8 KB | 0.28 KB | **0.26 KB** | 3013.15x | **+85.9%** (Beats WebP!) | **YES** |
-| `21_rgba_spritesheet.png` | 1,048 KB | 7.5 KB | 1.6 KB | **2.3 KB** | 454.52x | **+69.3%** | **YES** |
+| `20_pixel_art.png` | 786 KB | 1.8 KB | 0.28 KB | **0.19 KB** | 3971.88x | **+89.3%** (**-30.8% vs WebP!**) | **YES** |
+| `21_rgba_spritesheet.png` | 1,048 KB | 7.5 KB | 1.6 KB | **2.0 KB** | 514.01x | **+72.8%** | **YES** |
 | `22_astronomy_nebula.png` | 786 KB | 136.5 KB | 92.7 KB | **129.2 KB** | 6.08x | **+5.3%** | **YES** |
 | `23_scientific_heatmap.png` | 786 KB | 8.5 KB | 3.0 KB | **4.2 KB** | 185.70x | **+50.4%** | **YES** |
 | `24_isometric_cad.png` | 786 KB | 8.6 KB | 4.3 KB | **5.1 KB** | 152.35x | **+40.7%** | **YES** |
-| **TOTAL / AGGREGATE** | **18,874 KB** | **2,081 KB** | **1,631 KB** | **1,827 KB** | **10.33x** | **+12.22% smaller** | **24/24 EXACT** |
+| **TOTAL / AGGREGATE** | **18,874 KB** | **2,081 KB** | **1,631 KB** | **1,818 KB** | **10.38x** | **+12.64% smaller** | **24/24 EXACT** |
 
-- **DMC 3.0 Aggregate Compression:** **10.33x (90.32% space reduction)**
-- **Overall Win vs PNG:** **+12.22% smaller than PNG** (254 KB saved)
-- **Average Decoding Latency:** **1.25 ms per image** (over 400 FPS)
+- **DMC 3.0 Aggregate Compression:** **10.38x (90.37% space reduction)**
+- **Overall Win vs PNG:** **+12.64% smaller than PNG** (263,116 bytes saved)
+- **Average Decoding Latency:** **1.26 ms per image** (over 400 FPS)
 
 ---
 
