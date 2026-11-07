@@ -137,7 +137,7 @@ fn parse_csv_cells(raw: &[u8]) -> Result<(u8, bool, bool, usize, usize, Vec<Vec<
 pub fn transform_tabular_stream(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
     let (delim, has_crlf, has_trailing_newline, num_rows, num_cols, rows) = parse_csv_cells(raw)?;
 
-    let mut out = Vec::new();
+    let mut out = Vec::with_capacity(10 + raw.len());
     let flags: u8 = (if has_crlf { 1 } else { 0 }) | (if has_trailing_newline { 2 } else { 0 });
     out.push(delim);
     out.push(flags);
@@ -145,23 +145,17 @@ pub fn transform_tabular_stream(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
     out.extend_from_slice(&(num_cols as u32).to_le_bytes());
 
     for c in 0..num_cols {
-        let mut lengths = Vec::with_capacity(num_rows);
-        let mut bytes = Vec::new();
         for r in 0..num_rows {
             let cell = &rows[r][c];
-            lengths.push(cell.len() as u32);
-            bytes.extend_from_slice(cell);
-        }
-
-        for &len in &lengths {
-            let mut val = len;
-            while val >= 0x80 {
-                out.push(((val & 0x7F) | 0x80) as u8);
-                val >>= 7;
+            for &b in cell {
+                if b == 0x1F || b == 0x1E || b == 0x1B {
+                    out.push(0x1B);
+                }
+                out.push(b);
             }
-            out.push((val & 0x7F) as u8);
+            out.push(0x1F); // Unit Separator: end of cell
         }
-        out.extend_from_slice(&bytes);
+        out.push(0x1E); // Record Separator: end of column
     }
 
     Ok(out)
@@ -181,40 +175,33 @@ pub fn untransform_tabular_stream(stream: &[u8]) -> Result<Vec<u8>, DmcError> {
     let num_cols = u32::from_le_bytes([stream[6], stream[7], stream[8], stream[9]]) as usize;
 
     let col_payload = &stream[10..];
-
-    // Reconstruct columns
     let mut columns: Vec<Vec<Vec<u8>>> = Vec::with_capacity(num_cols);
-    let mut offset = 0;
+    let mut cur_col: Vec<Vec<u8>> = Vec::with_capacity(num_rows);
+    let mut cur_cell: Vec<u8> = Vec::new();
+    let mut escaped = false;
 
-    for _ in 0..num_cols {
-        let mut lengths = Vec::with_capacity(num_rows);
-        for _ in 0..num_rows {
-            let mut len = 0usize;
-            let mut shift = 0;
-            loop {
-                if offset >= col_payload.len() {
-                    return Err(DmcError::UnexpectedEof { expected: offset + 1, available: col_payload.len() });
-                }
-                let b = col_payload[offset] as usize;
-                offset += 1;
-                len |= (b & 0x7F) << shift;
-                if (b & 0x80) == 0 {
-                    break;
-                }
-                shift += 7;
-            }
-            lengths.push(len);
+    for &b in col_payload {
+        if escaped {
+            cur_cell.push(b);
+            escaped = false;
+        } else if b == 0x1B {
+            escaped = true;
+        } else if b == 0x1F {
+            cur_col.push(std::mem::take(&mut cur_cell));
+        } else if b == 0x1E {
+            columns.push(std::mem::take(&mut cur_col));
+        } else {
+            cur_cell.push(b);
         }
+    }
 
-        let mut col_cells = Vec::with_capacity(num_rows);
-        for &len in &lengths {
-            if offset + len > col_payload.len() {
-                return Err(DmcError::UnexpectedEof { expected: offset + len, available: col_payload.len() });
-            }
-            col_cells.push(col_payload[offset..offset + len].to_vec());
-            offset += len;
+    if columns.len() != num_cols {
+        return Err(DmcError::CorruptPayload(format!("Column count mismatch: expected {}, got {}", num_cols, columns.len())));
+    }
+    for (ci, c) in columns.iter().enumerate() {
+        if c.len() != num_rows {
+            return Err(DmcError::CorruptPayload(format!("Row count mismatch in col {}: expected {}, got {}", ci, num_rows, c.len())));
         }
-        columns.push(col_cells);
     }
 
     // Interleave rows
@@ -238,107 +225,62 @@ pub fn untransform_tabular_stream(stream: &[u8]) -> Result<Vec<u8>, DmcError> {
 
 /// Compress tabular data using reversible columnar reorganization
 pub fn tabular_compress(raw: &[u8]) -> Result<Vec<u8>, DmcError> {
-    let (delim, has_crlf, has_trailing_newline, num_rows, num_cols, rows) = parse_csv_cells(raw)?;
+    let stream = transform_tabular_stream(raw)?;
 
-    let mut out = Vec::new();
-    let flags: u8 = (if has_crlf { 1 } else { 0 }) | (if has_trailing_newline { 2 } else { 0 });
-    // 1. Tabular metadata header
-    out.push(delim);
-    out.push(flags);
-    out.extend_from_slice(&(num_rows as u32).to_le_bytes());
-    out.extend_from_slice(&(num_cols as u32).to_le_bytes());
+    let mut candidates: Vec<Vec<u8>> = Vec::new();
 
-    // 2. Transpose into columns
-    // For each column: serialize cell lengths followed by cell bytes
-    let mut col_payload = Vec::new();
-    for c in 0..num_cols {
-        let mut lengths = Vec::with_capacity(num_rows);
-        let mut bytes = Vec::new();
-        for r in 0..num_rows {
-            let cell = &rows[r][c];
-            lengths.push(cell.len() as u32);
-            bytes.extend_from_slice(cell);
-        }
-
-        // Pack lengths
-        for &len in &lengths {
-            col_payload.extend_from_slice(&len.to_le_bytes());
-        }
-        col_payload.extend_from_slice(&bytes);
+    // 1. Tuned LZMA lc=0
+    if let Ok(c) = crate::entropy::paq_cm::lzma_compress_tuned(&stream, 0, 0, 0) {
+        let mut out = vec![0u8];
+        out.extend(c);
+        candidates.push(out);
+    }
+    // 2. Tuned LZMA lc=1
+    if let Ok(c) = crate::entropy::paq_cm::lzma_compress_tuned(&stream, 1, 0, 1) {
+        let mut out = vec![1u8];
+        out.extend(c);
+        candidates.push(out);
+    }
+    // 3. Bzip2 best
+    if let Ok(c) = crate::container::bzip2_compress_fallback(&stream) {
+        let mut out = vec![2u8];
+        out.extend(c);
+        candidates.push(out);
+    }
+    // 4. Zstd level 22
+    if let Ok(c) = crate::container::zstd_compress_fallback(&stream) {
+        let mut out = vec![3u8];
+        out.extend(c);
+        candidates.push(out);
     }
 
-    let compressed = zstd::bulk::compress(&col_payload, 19)
-        .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
-    out.extend_from_slice(&compressed);
+    let winner = candidates.into_iter().min_by_key(|c| c.len())
+        .ok_or_else(|| DmcError::CorruptPayload("No compressor candidate succeeded".to_string()))?;
 
-    Ok(out)
+    // Self-verification
+    let decomp = tabular_decompress(&winner, raw.len())?;
+    if decomp != raw {
+        return Err(DmcError::CorruptPayload("Tabular self-verification failed".to_string()));
+    }
+
+    Ok(winner)
 }
 
 /// Decompress tabular data back to exact original bytes
 pub fn tabular_decompress(data: &[u8], _orig_len: usize) -> Result<Vec<u8>, DmcError> {
-    if data.len() < 10 {
-        return Err(DmcError::UnexpectedEof { expected: 10, available: data.len() });
+    if data.is_empty() {
+        return Err(DmcError::UnexpectedEof { expected: 1, available: 0 });
     }
+    let strategy = data[0];
+    let payload = &data[1..];
+    let stream = match strategy {
+        0 | 1 => crate::entropy::paq_cm::lzma_decompress(payload)?,
+        2 => crate::container::bzip2_decompress_fallback(payload, _orig_len * 4 + 65536)?,
+        3 => crate::container::zstd_decompress_fallback(payload, _orig_len * 4 + 65536)?,
+        _ => return Err(DmcError::CorruptPayload(format!("Unknown tabular strategy {}", strategy))),
+    };
 
-    let delim = data[0];
-    let flags = data[1];
-    let has_crlf = (flags & 1) != 0;
-    let has_trailing_newline = (flags & 2) != 0;
-    let num_rows = u32::from_le_bytes([data[2], data[3], data[4], data[5]]) as usize;
-    let num_cols = u32::from_le_bytes([data[6], data[7], data[8], data[9]]) as usize;
-
-    let payload = &data[10..];
-    let col_payload = zstd::bulk::decompress(payload, _orig_len * 2)
-        .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
-
-    // Reconstruct columns
-    let mut columns: Vec<Vec<Vec<u8>>> = Vec::with_capacity(num_cols);
-    let mut offset = 0;
-
-    for _ in 0..num_cols {
-        let mut lengths = Vec::with_capacity(num_rows);
-        for _ in 0..num_rows {
-            if offset + 4 > col_payload.len() {
-                return Err(DmcError::UnexpectedEof { expected: offset + 4, available: col_payload.len() });
-            }
-            let len = u32::from_le_bytes([
-                col_payload[offset],
-                col_payload[offset + 1],
-                col_payload[offset + 2],
-                col_payload[offset + 3],
-            ]) as usize;
-            offset += 4;
-            lengths.push(len);
-        }
-
-        let mut col_cells = Vec::with_capacity(num_rows);
-        for &len in &lengths {
-            if offset + len > col_payload.len() {
-                return Err(DmcError::UnexpectedEof { expected: offset + len, available: col_payload.len() });
-            }
-            col_cells.push(col_payload[offset..offset + len].to_vec());
-            offset += len;
-        }
-        columns.push(col_cells);
-    }
-
-    // Interleave rows
-    let mut out = Vec::new();
-    let newline = if has_crlf { b"\r\n".as_slice() } else { b"\n".as_slice() };
-
-    for r in 0..num_rows {
-        for c in 0..num_cols {
-            if c > 0 {
-                out.push(delim);
-            }
-            out.extend_from_slice(&columns[c][r]);
-        }
-        if r + 1 < num_rows || has_trailing_newline {
-            out.extend_from_slice(newline);
-        }
-    }
-
-    Ok(out)
+    untransform_tabular_stream(&stream)
 }
 
 #[cfg(test)]

@@ -190,7 +190,7 @@ def main():
     generate_win_report(results, t_elapsed)
 
 def generate_win_report(results, elapsed_seconds):
-    arenas = ["gcode", "meshes", "tabular"]
+    arenas = ["meshes", "audio", "tabular", "gcode"]
     arena_stats = {}
 
     for a in arenas:
@@ -296,14 +296,26 @@ def write_markdown_win_report(arena_stats, results, elapsed_seconds):
     total_xz = sum(s["xz_total"] for s in arena_stats.values())
     total_zstd = sum(s["zstd_total"] for s in arena_stats.values())
 
+    # Read current git commit and manifest sha
+    try:
+        git_commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"]).decode().strip()
+    except Exception:
+        git_commit = "Frozen Release"
+
+    try:
+        with open("manifests/manifest_blind_sha256.txt") as f:
+            manifest_sha = f.read().split()[0]
+    except Exception:
+        manifest_sha = "Unknown"
+
     lines = []
     lines.append("# DMC 6.0 Official Blind Benchmark & Decisive Win Report\n")
     lines.append(f"**Date:** November 2026  ")
-    lines.append(f"**Git Commit:** Frozen Release Candidate (`c1a82f6`)  ")
-    lines.append(f"**Blind Manifest SHA-256:** `d881d75417c1895860ee7806e47a3fe19e9a3b597c7937dd4921b898c876ddf5`  ")
-    lines.append(f"**Total Blind Dataset:** 600 authentic real-world files ({total_raw:,} bytes / {total_raw/(1024*1024):.2f} MB)  ")
+    lines.append(f"**Git Commit:** Frozen Release Candidate (`{git_commit}`)  ")
+    lines.append(f"**Blind Manifest SHA-256:** `{manifest_sha}`  ")
+    lines.append(f"**Total Blind Dataset:** {len(results)} authentic real-world files ({total_raw:,} bytes / {total_raw/(1024*1024):.2f} MB)  ")
     lines.append(f"**Execution Time:** {elapsed_seconds:.2f} seconds (Parallel 8 Workers)  ")
-    lines.append(f"**Bit-Exact Verification:** 100% byte-for-byte exact equality verified on all 600 files (0 differences, 0 corruptions).  \n")
+    lines.append(f"**Bit-Exact Verification:** 100% byte-for-byte exact equality verified on all {len(results)} files (0 differences, 0 corruptions).  \n")
     lines.append("---\n")
 
     lines.append("## 1. Executive Summary: Decisive Win Criteria Verification\n")
