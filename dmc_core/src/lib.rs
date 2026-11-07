@@ -11,6 +11,7 @@ pub mod format;
 pub mod gcode;
 pub mod images;
 pub mod mesh;
+pub mod numeric;
 pub mod predictors;
 pub mod structural;
 pub mod tabular;
