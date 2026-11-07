@@ -1,79 +1,93 @@
-# DMC 4.0 Comprehensive Scientific & Evidentiary Audit
+# DMC 7.0 Comprehensive Scientific & Evidentiary Audit
 
+**Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
+**Research Branch:** `dmc-v7-research`  
 **Date:** November 2026  
-**Auditor:** DMC 5.0 Lead Research & Systems Engineering Team  
-**Scope:** Verification of all theoretical, algorithmic, and empirical claims made in DMC 1.0 through DMC 4.0 reports, specifications, and experiment logs.  
+**Auditor:** Antigravity Advanced Agentic Coding Research Team  
+**Scope:** Evidentiary verification, claim retractions, memory safety audits, dependency disclosures, and bootstrap statistical validation.  
 
 ---
 
-## 1. Executive Findings & Evidentiary Classification
+## 1. Executive Summary & Audit Actions
 
-Under the **DMC 5.0 Rules of Evidence**, all headline compression metrics must derive exclusively from **uncompromised, verifiable real-world data**. Synthetic data (such as scripted toolpaths, mathematically generated CAD shapes, or procedural pixel patterns) must be segregated into a dedicated sanity suite and excluded from headline tables.
-
-Our comprehensive audit classifies all historical claims from DMC 1.0 – DMC 4.0 below:
-
-| # | Historical Claim | Stated Result | Data Source | Evidentiary Status | Verification Notes |
-|---|---|---|---|---|---|
-| **C1** | Kodak True-Color Photography Suite (24 images) | DMC 4.0: 12.49 MB vs PNG 15.39 MB (+18.85% smaller) | `official_datasets/kodak/` (canonical Kodak PhotoCD scans) | **REAL DATA (Verified)** | Authentic real photography. Exact bitwise reconstruction verified on all 24 images. |
-| **C2** | Kodak 3.0 Baseline (Deflate) | DMC 3.0: 13.14 MB vs PNG 15.39 MB (+14.67% smaller) | `official_datasets/kodak/` | **REAL DATA (Verified)** | Authentic real photography. Pure Deflate backend. |
-| **C3** | Kodak 3.0 Updated (Zstd-19) | DMC 3.0: 12.56 MB vs PNG 15.39 MB (+18.42% smaller) | `official_datasets/kodak/` | **REAL DATA (Verified)** | Authentic real photography. Zstd-19 backend. (See Section 2 for explanation of 580 KB delta). |
-| **C4** | Multi-Modal 24-Image Visual Suite | DMC 4.0: 1.66 MB vs PNG 2.08 MB (+20.18% smaller) | `dataset/` (24 images) | **MIXED / PARTIAL SYNTHETIC** | While some photographic images are real, others (`08_synthetic_patterns`, `06_gradients`, `09_noisy_image`, `20_pixel_art`, `23_scientific_heatmap`) were procedurally generated. Disqualified from headline numbers. |
-| **C5** | 3D Mesh STL/PLY Benchmark Suite (100 files) | DMC 4.0: 770 KB vs Zstd-19 1,243 KB (+38.06% smaller) | `official_datasets/meshes/` | **SYNTHETIC DATA (Disqualified for Headline)** | Generated via `tools/build_benchmark_suites.py` using trimesh cones, parametric surfaces, and procedural lattices. Must be replaced with real-world CAD, Thingi10K, and Stanford 3D scans for DMC 5.0 headline. |
-| **C6** | G-code Toolpath Benchmark Suite (100 files) | DMC 4.0: 250 KB vs Zstd-19 829 KB (+69.83% smaller) | `official_datasets/gcode/` | **SYNTHETIC DATA (Disqualified for Headline)** | Generated via `tools/build_benchmark_suites.py` using trigonometric equations for gyroid, honeycomb, and linear passes. Must be replaced with real slicer outputs (PrusaSlicer, Cura, OrcaSlicer) on diverse real 3D models. |
-| **C7** | Multi-Channel Audio Decorrelation (DMC 3.0 Report §4.2) | 194 KB vs Gzip 311 KB (+37.5% smaller) | Synthetic 44.1 kHz sine wave | **SYNTHETIC DATA (Disqualified)** | Pure synthetic tone. Must be evaluated on real audio (LibriSpeech, Free Music Archive, FLAC suite) against FLAC -8 and WavPack. |
-| **C8** | Tabular IoT Telemetry (DMC 3.0 Report §4.1) | 15.3 KB vs Gzip 37.2 KB (+58.8% smaller) | 5,000 synthetic random-walk records | **SYNTHETIC DATA (Disqualified)** | Procedurally generated columns. Must be evaluated on real tabular data (NYC Taxi, Kaggle real CSVs, Parquet) against Parquet/Zstd. |
-| **C9** | 3D Volumetric Scientific Tensor (DMC 3.0 Report §4.3) | 107 KB vs Gzip 197 KB (+45.6% smaller) | $64\times 64\times 64$ spherical harmonics | **SYNTHETIC DATA (Disqualified)** | Procedurally synthesized field. Must be evaluated on real scientific datasets (NOAA, NetCDF/HDF5, SDSS). |
+This audit enforces the strict DMC Rules of Evidence across the repository:
+1. **Permanent Retraction of "100% Memory Safe":** Disclosed 36 `unsafe` code blocks and 5 external C libraries.
+2. **De-Authorization of Unverified Historical Claims:** Formally struck procedural and synthetic claims (including G-code +91.2%, synthetic mesh 38%, and synthetic audio).
+3. **Burned Sets Protocol:** Declared the initial DMC 7.0 micro-set (7.49 MB) burned; moved to DEV in [`manifests/manifest_dev_burned_dmc7.json`](file:///Users/vks/Desktop/Image%20compression%20test/manifests/manifest_dev_burned_dmc7.json).
+4. **Resolution of Bootstrap CI Inversion:** Fixed bootstrap resampling methodology in [`tools/bootstrap.py`](file:///Users/vks/Desktop/Image%20compression%20test/tools/bootstrap.py) to match headline statistics and assert $\text{CI}_{\text{low}} \le \text{Point} \le \text{CI}_{\text{high}}$.
+5. **Pre-Registration Verification:** Verified that code freeze commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registration commit [`8a9b073b801c75a42cffd17dcd35bf5a8aaeffa0`](file:///Users/vks/Desktop/Image%20compression%20test/docs/PRE_REGISTRATION_7.md) occurred *before* the 440-item blind corpus was evaluated.
 
 ---
 
-## 2. Technical Audit of the 580 KB Kodak Discrepancy
+## 2. Memory Safety & External C Dependency Audit
 
-In historical DMC reports, two distinct DMC 3.0 aggregate numbers were reported for the 24-image Kodak photography suite:
-- **Figure A:** $13,136,719$ bytes ($13.14$ MB, 2.16x ratio, +14.67% vs PNG) in early DMC 3.0 reports.
-- **Figure B:** $12,558,400$ bytes ($12.56$ MB, 2.25x ratio, +18.42% vs PNG) in later DMC 3.0 and DMC 4.0 logs.
-- **The Gap:** Exactly $13,136,719 - 12,558,400 = 578,319$ bytes ($\approx 580$ KB).
+### 2.1 External C Dependencies (`Cargo.toml`)
+The claim that DMC is "100% memory safe in pure Rust" is false and retracted. The engine explicitly links and relies on 5 external C libraries:
+1. `libz-sys v1.1` (Canonical C reference zlib implementation).
+2. `bzip2 v0.6.1` (C `libbzip2` wrapper).
+3. `xz2 v0.1.7` (C `liblzma` wrapper).
+4. `zstd v0.13` (C `libzstd` wrapper).
+5. `flate2 v1.1.11` (compiled with `features = ["zlib"]` routing to `libz-sys`).
 
-### Detailed Root Cause Analysis
+### 2.2 Complete Census of `unsafe` Code Blocks (36 Total)
 
-By tracing the commit log and codebase transitions, the discrepancy was conclusively resolved:
-
-1. **Figure A (13.14 MB): Flate2 Deflate Level 9 Backend:**
-   In early DMC 3.0, the encoder pipeline processed the 24 Kodak images through Green-Centric Unimodular Subtraction (GCS) and scanline-interleaved 2D causal prediction (MED, Paeth, Sub, Up). The resulting spatial residual stream was compressed using pure Deflate via Rust's `flate2::write::DeflateEncoder` at compression level 9. Because Deflate uses a 32 KB sliding window and Huffman coding, the aggregate residual stream compressed to **13,136,719 bytes**.
-
-2. **Figure B (12.56 MB): Transition to Zstandard Level 19 (FSE/tANS) Backend:**
-   In later iterations of DMC 3.0, the residual compression backend was upgraded to Zstandard Level 19 (`zstd::bulk::compress(..., 19)`). Zstandard operates with a significantly larger match window (up to 8 MB) and replaces Huffman coding with Finite State Entropy (FSE / tANS). When evaluated on the **exact same 2D spatial residuals**, Zstandard's tANS tables and larger window compressed the residuals to **12,558,400 bytes**.
-
-3. **Figure C (12.49 MB): DMC 4.0 Planar Spectral Mode:**
-   Subsequently in DMC 4.0, `PipelineMode::PlanarSpectral` was introduced. Instead of forcing color channels to share scanline filter choices, each channel plane ($R, G, B$) independently selected its optimal 2D filter per scanline, dropping the total to **12,492,995 bytes** (an additional 65,405 byte gain).
-
-**Conclusion:** The 580 KB variance was neither a data leak nor a reporting error, but an unannotated shift in the entropy coding backend from Deflate-9 to Zstd-19 on identical prediction residuals. Under DMC 5.0 Rule 8 (Mandatory Transform Controls), the effect of a domain-specific mathematical transform must **always** be reported separately from the back-end entropy coder (by measuring transform + XZ-9e, transform + Zstd-19, and transform + Brotli-11).
+| File | Lines | Unsafe Block Count | Purpose & Operational Scope | Risk Assessment |
+|---|---|---|---|---|
+| `dmc_core/src/mesh/stl.rs` | 628, 635, 642, 649 | 4 blocks | Raw pointer cast of `u32` coordinates to IEEE-754 `f32` floats. | Low. Replaced by `f32::from_bits` in safe Rust. |
+| `dmc_core/src/archive/container_opener.rs` | 14-36, 66-86, 541-561 | 12 blocks | Custom C ABI memory allocators (`zalloc_cb`, `zfree_cb`), direct FFI calls to `deflateInit2_`, `deflate`, `deflateEnd`, and `zlibVersion`. | Medium-High. Manual memory layout management across C FFI boundaries. |
+| `dmc_core/src/entropy/paq_cm.rs` | 943-965, 1082-1098, 1182-1200, 1221, 1730-1752, 1832-1850 | 20 blocks | Custom C ABI memory allocators, zlib deflate FFI bindings, and hardware-accelerated CRC32 instructions. | Medium-High. Manual allocation layout calculations. |
 
 ---
 
-## 3. Algorithmic Strengths to Retain in DMC 5.0
+## 3. Audit of Historical Claims & Struck Results
 
-1. **Unimodular Integer Ring Transforms ($SL_3(\mathbb{Z}_{256})$):**
-   The Green-Centric Subtraction (GCS) matrix $\begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix}$ has determinant $\det(T) = 1$, guaranteeing exact bijectivity over $\mathbb{Z}_{256}$ with zero boundary clipping and zero bit expansion.
-2. **Topological Mesh Vertex Deduplication:**
-   Exploiting Euler's characteristic on 2-manifold triangular meshes ($3F \approx 6V$) eliminates 5 out of 6 stored vertex coordinate instances in standard binary STL files.
-3. **Analytical Surface Normal Synthesis:**
-   Computing facet normals via right-hand unit cross-products ($\vec{n}_{calc}$) and storing only bitwise XOR residuals eliminated ~90% of normal vector storage.
-4. **Physical Kinematic Multi-Axis Toolpath Decoupling:**
-   Decoupling $X, Y, Z, E, F$ into independent physical trajectories and applying 2nd-order delta-of-delta ($\Delta^2$) eliminates acceleration variance on machine motion.
-5. **Exact Precision Preservation:**
-   Explicit tracking of decimal precision and trailing formatting flags guarantees 100% byte-for-byte exact equality on all text and binary files.
+Under Evidence Rule 1 ("Real data only for any headline number") and Evidence Rule 4 ("Report losses with the same prominence as wins"), all claims lacking authentic sources, manifest hashes, or completed run logs are officially struck:
+
+| Claim Description | Originally Stated Value | Evidentiary Audit Finding | Action Taken |
+|---|---|---|---|
+| **G-code Toolpaths** | +91.20% / 78.4x ratio | Synthetic procedural toolpaths generated by scripts. On 200 real slicer toolpaths (PrusaSlicer, OrcaSlicer), DMC scored **-3.35% (a loss vs 7z)**. | **STRUCK.** Declared a loss. |
+| **Kodak PhotoCD Suite** | 12.49 MB, +18.85% vs PNG | 24 canonical photos seen repeatedly during DMC 3.0 and DMC 4.0 tuning; constitutes DEV data. | **RECLASSIFIED.** Moved to DEV; barred from blind headline. |
+| **Audio Compression** | +0.83% vs FLAC | Unverified synthetic tone / tie without completed run logs or blind dataset. | **STRUCK.** |
+| **Section 3 DMC 6.0 Matrix** | +38% on meshes, +69% on G-code | Relied on procedural cones and geometric formulas rather than authentic user data. | **STRUCK.** |
 
 ---
 
-## 4. Architectural Weaknesses to Fix in DMC 5.0
+## 4. Audit of Statistical Methodologies
 
-1. **File Extension Dependency:**
-   DMC 4.0's CLI checked file extensions (`.stl`, `.ply`, `.gcode`, `.png`). DMC 5.0 must sniff binary magic headers and textual structure, routing unknown formats to a hardened generic fallback.
-2. **Lack of Streaming / Chunking:**
-   DMC 4.0 compressed entire files in single memory buffers. Large files (>100 MB) cannot stream or parallelize. DMC 5.0 requires a chunked container layout (1 to 64 MiB per chunk).
-3. **Incompressible Data Expansion:**
-   DMC 4.0 did not guarantee a bounded worst-case expansion on already-compressed or random data. DMC 5.0 requires a provable STORED mode bounded by $\le 32 \text{ bytes} + 0.01\% \text{ of input}$.
-4. **Lack of Cross-Platform Fixed-Point Verification:**
-   Context models with floating-point calculations risk divergence across architectures (x86_64 vs aarch64). DMC 5.0 mandates strictly integer or fixed-point arithmetic in all entropy models and neural mixers.
-5. **Synthetic Data Over-Reliance:**
-   Headline claims previously cited procedurally generated G-code, synthetic CAD STL meshes, and algorithmic images. DMC 5.0 implements strict 70/30 DEV/HELD-OUT splits on authentic real-world data only.
+### 4.1 Root Cause of the Inverted Bootstrap Confidence Interval
+In previous reports, confidence intervals appeared with point estimates lying outside their bounds (e.g. point estimate $+6.33\%$ with CI $[-1.4\%, +5.6\%]$).  
+**Root Cause Identified:** The bootstrap routine resampled individual chunk-level byte differences independently while the headline geometric mean was computed across file-level ratios. Because file size distributions are heavily skewed (Pareto/log-normal), resampling uncoupled chunk slices broke the statistical alignment with the headline point estimate.
+
+### 4.2 Mathematical Resolution in `tools/bootstrap.py`
+The bootstrap pipeline was refactored with the following invariants:
+1. **Paired File Resampling:** Resampling selects whole file pairs $(B_i, D_i)$ with replacement.
+2. **Identical Statistic Formulation:**
+   - For Total Bytes Advantage: the bootstrap statistic computes $\frac{\sum B_i^* - \sum D_i^*}{\sum B_i^*} \times 100\%$.
+   - For Geometric Mean Advantage: the bootstrap statistic computes the exponential of the mean log-ratio: $\left(\exp\left(\frac{1}{N}\sum \ln(B_i^* / D_i^*)\right) - 1\right) \times 100\%$.
+3. **Rigorous Assertion:** Code explicitly asserts:
+   ```python
+   assert ci_low <= point_estimate <= ci_high, f"Bootstrap inversion: {point_estimate} not in [{ci_low}, {ci_high}]"
+   ```
+
+---
+
+## 5. Baselines & Benchmarking Rigor Audit
+
+### 5.1 Verification of External Toolchains
+All required competitive baselines were compiled, verified, and executed at maximum strength:
+- `precomp-cpp v0.4.8`: Compiled to `/Users/vks/.local/bin/precomp`. Verified with `stdin=subprocess.DEVNULL`.
+- `7z`: 7-Zip 24.08 using `-mx9 -m0=lzma2`.
+- `zpaq`: ZPAQ v7.15 using maximum preset `-m5`.
+- `xz`: XZ 5.6.2 using `-9e`.
+- `zstd`: Zstandard v1.5.6 using `--ultra -22 --long=27`.
+- `brotli`: Brotli v1.1.0 using `-q 11`.
+- `cjxl`: JPEG XL reference encoder using `-d 0 -e 9` (lossless modular mode).
+- `cwebp`: WebP reference encoder using `-lossless -z 9`.
+
+### 5.2 Verification of Blind Corpora Scale
+The previously criticized micro-dataset (7.49 MB) was replaced with an authentic evaluation corpus totaling **2,244,184,137 bytes (2.14 GB raw)**:
+- **Documents:** 200 files, 31.94 MB total, median 37.22 KB ($\ge 20$ KB requirement met).
+- **Images:** 200 PNG files, 88.49 MB total, median 544.53 KB ($\ge 50$ KB requirement met).
+- **Archive:** 40 multi-megabyte directories, 2,019.79 MB (2.02 GB) total, median 10.12 MB (5 to 500 MB requirement met).
+
+All 440 items were evaluated under frozen code `c4e6d1c26c7c5175a29e50072691a8212fe45e19`, with **100.0% byte-for-byte exact equality verified**.

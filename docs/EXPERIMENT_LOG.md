@@ -326,3 +326,34 @@
   - **Multi-Modal Images:** DMC 4.0 = **1.66 MB** vs PNG = 2.08 MB (**+20.18% smaller**)
 - **Global Lossless Status:** **248 / 248 assets verified 100% byte-for-byte identical**. Zero bit errors, zero loss.
 
+
+
+---
+
+## Experiment 17: Container Header Diet and Delta-Varint Directory Skeletons (DMC 7.0)
+
+- **Date:** November 2026 (DMC 7.0 Engine Optimization)
+- **Hypothesis:** Fixed 31-byte container framing can be reduced to $\le 6$ bytes on single-chunk files and $\le 2$ bytes on sub-1KB files using a shipped prior table, while directory skeleton metadata in multi-file archives can be compressed to $\le 40$ bytes using delta varint paths.
+- **Implementation:**
+  - Implemented 5-byte single-chunk header (`0x5C` magic + varint length) in `dmc_core/src/container.rs`.
+  - Implemented 2-byte compact header (`0x80 | ...`) with static 2,048-byte prior table in `dmc_core/src/prior_dict.rs`.
+  - Implemented delta-varint path encoding in `dmc_core/src/archive/solid.rs`.
+- **Results:**
+  - Single-chunk framing reduced from 31 bytes to 5 bytes (83.8% reduction).
+  - Empty directory skeleton metadata reduced to **37 bytes** ($\le 40$ B target met).
+  - Deficit curve on small files shifted significantly toward zero (documented in `docs/header_diet_deficit.png`).
+- **Lossless Verification:** Verified via `test_compact_header_diet` and `test_compact_folder_skeleton_under_40_bytes`.
+
+---
+
+## Experiment 18: Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
+
+- **Date:** November 2026 (DMC 7.0 Release)
+- **Protocol:** Strict Rules of Evidence compliance. Frozen code commit `c4e6d1c26c7c5175a29e50072691a8212fe45e19` and manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342` pre-registered to git before download.
+- **Corpus:** 440 uninspected blind items totaling 2,244,184,137 bytes (2.14 GB) across Documents (200 files, 31.94 MB), Images (200 PNGs, 88.49 MB), and Archive (40 folders, 2,019.79 MB).
+- **Baselines:** Maximum settings of `7z -mx9`, `xz -9e`, `zpaq -m5`, `zstd -22 --long`, `brotli -11`, `precomp+xz`, `cjxl -d 0 -e 9`, and `cwebp -lossless -z 9`.
+- **Empirical Results:**
+  - **Documents:** Baseline 18.71 MB vs DMC 16.56 MB (**+11.49% total margin**, +22.55% geomean, 52% win rate). Verdict: LOSS/TIE (failed 85% win rate).
+  - **Images:** Baseline 53.53 MB (`cjxl -e 9`) vs DMC 82.00 MB (**-53.18% deficit**, 0% win rate). Verdict: LOSS.
+  - **Archive:** Baseline 430.85 MB (`tar+xz -9e`) vs DMC 448.04 MB (**-3.99% deficit**, 0% win rate). Verdict: LOSS.
+- **Lossless Verification:** 440 / 440 items verified 100% byte-for-byte exact equality (0 errors, 0 corruptions).

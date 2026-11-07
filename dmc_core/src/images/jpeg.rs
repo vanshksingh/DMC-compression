@@ -198,3 +198,4 @@ mod tests {
         assert_eq!(recon, jpeg, "Bit-exact reconstruction failed");
     }
 }
+

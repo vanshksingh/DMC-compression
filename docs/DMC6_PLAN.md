@@ -1,4 +1,7 @@
-# DMC 6.0 Research Plan
+# DMC 6.0 Research Plan (Historical)
+
+> [!NOTE]
+> This plan represents historical roadmap planning for DMC 6.0. The active project status, audited frozen benchmark results, and production implementation are documented in [`docs/WIN_REPORT_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/WIN_REPORT_7.md) and [`README.md`](file:///Users/vks/Desktop/Image%20compression%20test/README.md).
 
 ## Phase 0 (BLOCKING): PAQ-Class Backend + Unlimited Window
 

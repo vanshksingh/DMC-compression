@@ -1,4 +1,10 @@
-# DMC 6.0 Official Blind Benchmark & Decisive Win Report
+# DMC 6.0 Official Blind Benchmark & Decisive Win Report (Historical)
+
+> [!WARNING]
+> **SUPERSEDED BY DMC 7.0 AUDITED BENCHMARK REPORT**  
+> This document records the historical DMC 6.0 release candidate. Under the DMC 7.0 Rules of Evidence and comprehensive evidentiary audit (see [`docs/AUDIT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/AUDIT.md)), historical claims have been audited, bootstrap CI methodologies corrected, and burned datasets reclassified.  
+> **For current official results on 2.14 GB of real blind data, see [`docs/WIN_REPORT_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/WIN_REPORT_7.md).**
+
 **Date:** November 2026  **Git Commit:** Frozen Release Candidate (`53435aa`)  **Blind Manifest SHA-256:** `a7cf0b7dc91777b7987f33cda08da0ede1c0eb3d13d90813fe06ab48250344a5`  **Total Blind Dataset:** 800 authentic real-world files (280,411,715 bytes / 267.42 MB)  **Execution Time:** 260.29 seconds (Parallel 8 Workers)  **Bit-Exact Verification:** 100% byte-for-byte exact equality verified on all 800 files (0 differences, 0 corruptions).  
 ---
 ## 1. Executive Summary: Decisive Win Criteria Verification

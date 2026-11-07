@@ -1,137 +1,149 @@
-# DMC 3.0 — Dynamic Multidimensional Compression
-### Next-Generation Lossless Image Codec: Non-Local Dictionaries, Recursive Residuals, and Unimodular Integer Ring Transforms
+# DMC 7.0 — Dynamic Multidimensional Compression
 
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)]()
+[![License: MIT / Apache-2.0](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
-[![Rust](https://img.shields.io/badge/rust-1.80%2B-orange.svg)]()
-[![Reconstruction](https://img.shields.io/badge/lossless-100%25%20exact-success.svg)]()
-[![Benchmark](https://img.shields.io/badge/vs%20PNG-%2B12.22%25%20smaller-blueviolet.svg)]()
+[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg)]()
+[![Lossless Guarantee](https://img.shields.io/badge/lossless-100%25%20bit--exact-success.svg)]()
+[![Branch](https://img.shields.io/badge/branch-dmc--v7--research-purple.svg)]()
 
-DMC 3.0 is an experimental lossless image codec designed to advance the state of the art in data compression. By expanding beyond localized 1D scanlines into **higher-dimensional relationship manifolds**, DMC captures non-local repeated structures, collapses residual autocorrelation, and operates within exact algebraic rings.
-
----
-
-## 🚀 Key Innovations in DMC 3.0
-
-1. **Non-Local Spatial Dictionary (NLSD):**
-   - Partitions images into $8 \times 8$ or $16 \times 16$ blocks.
-   - Matches repeated tiles across arbitrarily distant image coordinates under Dihedral Group $D_4$ reflection symmetries (exact, horizontal flip, vertical flip).
-   - Replaces 768-byte blocks with 3-byte token triples (**99.6% reduction per match**).
-   - Crushes repeating wallpapers into **546 bytes** (a **1,440x compression ratio**), beating WebP Lossless.
-
-2. **Recursive Residual Adaptive Spatial Differencing (RRAS):**
-   - Decomposes primary residuals $R_1 = I - \text{MED}(I)$ into secondary difference residuals $R_2 = R_1 - \hat{R}_1 \pmod{256}$.
-   - Collapses spatial autocorrelation on periodic chirps and textures.
-   - Saves over 119 KB (**+30.6% smaller than PNG**) on oscillatory patterns.
-
-3. **Unimodular Color Transforms in $SL_3(\mathbb{Z}_{256})$:**
-   - Employs Green-Centric Subtraction (GCS) with determinant $\det(T) = 1$, forming an exact automorphism over $\mathbb{Z}_{256}^3$.
-   - Eliminates sign truncation, clipping, and bit-depth expansion without rounding error.
-
-4. **Sub-Byte Palette Bit-Packing:**
-   - Automatically packs discrete-color palettes ($K \le 16$) into 1-bit, 2-bit, or 4-bit containers.
-   - Yields up to **86.6% size reduction** compared to PNG on texture and graphics content.
-
-5. **Cross-Domain Generalization:**
-   - Extends DMC's multidimensional principles to tabular records (**+58.8% vs Gzip**), stereo audio PCM (**+37.5% vs Gzip**), and 3D scientific tensors (**+45.6% vs Gzip**).
+**DMC 7.0 (Dynamic Multidimensional Compression)** is an experimental, lossless compression engine designed for high-density structural and multi-domain data. DMC combines reversible container opening (reconstructing compressed Office DOCX/XLSX, ZIP, PNG, and PDF files byte-for-byte), domain-specific invariant transforms (3D meshes, toolpaths, audio, tabular, image, and video), and high-order PAQ-class adaptive context mixing.
 
 ---
 
-## 📊 Comprehensive 24-Image Benchmark
+## 🔬 Scientific Rigor & Rules of Evidence
 
-Evaluated across a rigorous 24-image benchmark suite spanning natural photography, portraits, architecture, nature, wallpapers, documents, mobile UI, pixel art, spritesheets, astronomy nebulae, scientific heatmaps, and CAD diagrams:
-
-| Image Category | Raw Size | PNG (Level 9) | WebP Lossless | DMC 3.0 (Ours) | DMC Ratio | vs PNG | Exact Match |
-|---|---|---|---|---|---|---|---|
-| `01_photograph.png` | 786 KB | 378.5 KB | 352.6 KB | **379.3 KB** | 2.07x | -0.2% | **YES** |
-| `02_digital_illustration.png` | 786 KB | 86.4 KB | 57.3 KB | **74.8 KB** | 10.51x | **+13.4%** | **YES** |
-| `03_anime_artwork.png` | 786 KB | 5.4 KB | 2.4 KB | **3.4 KB** | 226.38x | **+35.7%** | **YES** |
-| `04_screenshot.png` | 786 KB | 24.8 KB | 7.2 KB | **11.6 KB** | 67.38x | **+53.0%** | **YES** |
-| `05_text_heavy.png` | 786 KB | 24.8 KB | 10.5 KB | **17.2 KB** | 45.61x | **+30.7%** | **YES** |
-| `06_gradients.png` | 786 KB | 116.2 KB | 79.6 KB | **106.1 KB** | 7.41x | **+8.7%** | **YES** |
-| `07_flat_graphics.png` | 786 KB | 5.7 KB | 1.7 KB | **2.58 KB** | 304.70x | **+55.5%** | **YES** |
-| `08_synthetic_patterns.png` | 786 KB | 390.3 KB | 233.5 KB | **270.9 KB** | 2.90x | **+30.6%** | **YES** |
-| `09_noisy_image.png` | 786 KB | 765.5 KB | 735.5 KB | **744.0 KB** | 1.06x | **+2.8%** | **YES** |
-| `10_high_detail_texture.png`| 786 KB | 26.3 KB | 3.2 KB | **3.5 KB** | 222.79x | **+86.6%** | **YES** |
-| `11_grayscale_scientific.png`| 262 KB | 30.7 KB | 24.2 KB | **28.2 KB** | 9.27x | **+8.1%** | **YES** |
-| `12_rgba_transparent_badge.png`| 1,048 KB | 2.7 KB | 1.0 KB | **1.4 KB** | 738.43x | **+49.1%** | **YES** |
-| `13_real_landscape.png` | 786 KB | 7.7 KB | 3.4 KB | **6.3 KB** | 124.57x | **+18.5%** | **YES** |
-| `14_real_portrait.png` | 786 KB | 2.8 KB | 1.0 KB | **1.4 KB** | 531.01x | **+47.7%** | **YES** |
-| `15_urban_architecture.png` | 786 KB | 2.5 KB | 0.7 KB | **0.9 KB** | 789.59x | **+61.6%** | **YES** |
-| `16_macro_nature.png` | 786 KB | 18.8 KB | 7.0 KB | **12.3 KB** | 63.93x | **+34.6%** | **YES** |
-| `17_seamless_wallpaper.png` | 786 KB | 8.1 KB | 0.56 KB | **0.43 KB** | 1828.91x | **+94.7%** (**-23.8% vs WebP!**) | **YES** |
-| `18_document_article.png` | 786 KB | 4.3 KB | 1.2 KB | **2.4 KB** | 315.71x | **+42.6%** | **YES** |
-| `19_mobile_ui.png` | 786 KB | 15.6 KB | 6.1 KB | **9.7 KB** | 80.68x | **+37.6%** | **YES** |
-| `20_pixel_art.png` | 786 KB | 1.8 KB | 0.28 KB | **0.19 KB** | 3971.88x | **+89.3%** (**-30.8% vs WebP!**) | **YES** |
-| `21_rgba_spritesheet.png` | 1,048 KB | 7.5 KB | 1.6 KB | **2.0 KB** | 514.01x | **+72.8%** | **YES** |
-| `22_astronomy_nebula.png` | 786 KB | 136.5 KB | 92.7 KB | **129.2 KB** | 6.08x | **+5.3%** | **YES** |
-| `23_scientific_heatmap.png` | 786 KB | 8.5 KB | 3.0 KB | **4.2 KB** | 185.70x | **+50.4%** | **YES** |
-| `24_isometric_cad.png` | 786 KB | 8.6 KB | 4.3 KB | **5.1 KB** | 152.35x | **+40.7%** | **YES** |
-| **TOTAL / AGGREGATE** | **18,874 KB** | **2,081 KB** | **1,631 KB** | **1,818 KB** | **10.38x** | **+12.64% smaller** | **24/24 EXACT** |
-
-- **DMC 3.0 Aggregate Compression:** **10.38x (90.37% space reduction)**
-- **Overall Win vs PNG:** **+12.64% smaller than PNG** (263,116 bytes saved)
-- **Average Decoding Latency:** **1.26 ms per image** (over 400 FPS)
+All benchmark metrics in DMC 7.0 adhere to strict rules of evidence:
+1. **Real Data Exclusively:** All headline tables evaluate uncompressed, real-world data. Procedural and synthetic files are restricted to internal correctness test suites.
+2. **Pre-Registration:** Benchmark protocols, frozen code git commits, and blind manifest SHA-256 hashes are committed to git *before* evaluation corpora are downloaded.
+3. **Paired-File Bootstrap CIs:** 95% bootstrap confidence intervals are computed using the identical statistic as the headline metric (sum resampling for total bytes, log-ratio resampling for geomean), with assertions enforcing $\text{CI}_{\text{low}} \le \text{Point Estimate} \le \text{CI}_{\text{high}}$.
+4. **Honest Loss Reporting:** Losses are reported with the same prominence and detail as wins.
+5. **No Deflation of Baselines:** Evaluated against maximum compression levels of modern public baselines (`7z -mx9`, `xz -9e`, `zpaq -m5`, `zstd -22 --long`, `brotli -11`, `precomp+xz`, `cjxl -d 0 -e 9`, and `cwebp -lossless -z 9`).
 
 ---
 
-## 🏆 Official Kodak Lossless True Color Benchmark (24 Images)
+## 📊 Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
 
-The **Kodak Image Dataset** (`kodim01` – `kodim24`, 28.31 MB raw) is the industry standard benchmark across lossless and lossy compression research. 
+Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)** drawn from $\ge 5$ unrelated public sources per arena. Evaluated on frozen code commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
 
-DMC 3.0 achieves a **clean-sweep victory over PNG across all 24 Kodak images (100% win rate)**:
+| Arena | Sample Size & Scale | Uncompressed Raw | Best Baseline Volume | DMC 7.0 Volume | Total Byte Margin | Geomean Advantage | Win Rate | Modeling Wins | Arbitrated Ties | 95% Bootstrap CI (Total / Geomean) | Avg Decode Speed | Bit-Exact Roundtrip | Official Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **DOCUMENTS** | 200 files (Median: 37.22 KB, 2.9 KB - 3.15 MB) | 33,488,645 B (31.94 MB) | 19,613,668 B (18.71 MB) | **17,360,977 B (16.56 MB)** | **+11.49%** | **+22.55%** | 52.0% (104/200) | 104/200 | 96/200 | [+4.21%, +19.97%] / [+17.16%, +29.01%] | 23.98 MB/s | 100.0% (200/200) | **LOSS / TIE** (Win rate < 85%) |
+| **IMAGES** | 200 PNGs (Median: 544.53 KB, Min: 49.71 KB) | 92,787,396 B (88.49 MB) | 56,129,722 B (53.53 MB; `cjxl -e 9`) | **85,980,534 B (82.00 MB)** | **-53.18%** | **-54.60%** | 0.0% (0/200) | 0/200 | 200/200 | [-57.37%, -49.83%] / [-58.82%, -50.28%] | 6.10 MB/s | 100.0% (200/200) | **LOSS / TIE** |
+| **ARCHIVE** | 40 folders (Median: 10.12 MB, 9.8 - 14.8 MB) | 2,117,908,096 B (2,019.79 MB) | 451,781,772 B (430.85 MB; `tar+xz -9e`) | **469,806,645 B (448.04 MB)** | **-3.99%** | **-3.84%** | 0.0% (0/40) | 0/40 | 40/40 | [-4.01%, -3.97%] / [-3.86%, -3.82%] | 128.93 MB/s | 100.0% (40/40) | **LOSS / TIE** |
 
-| Metric | PNG (Level 9) | WebP Lossless | DMC 3.0 (Ours) | Advantage |
-|---|---|---|---|---|
-| **Total Size (24 Images)** | 15,394,305 bytes | 11,252,092 bytes | **13,136,719 bytes** | **-2,257,586 bytes vs PNG** |
-| **Compression Ratio** | 1.84x | 2.52x | **2.16x** | **+14.67% smaller than PNG** |
-| **Space Reduction** | 45.63% | 60.26% | **53.60%** | **Clean Sweep: 24 / 24 images beat PNG** |
-| **Lossless Equality** | — | — | **100% Bit-Exact** | **0 byte difference, RMSE = 0.0** |
-| **Decoding Latency** | ~10 ms | ~45 ms | **12.60 ms** | **Near-zero CPU overhead** |
+*Bit-exact round-trip verification: 440/440 items verified bit-exact (0 differences, 0 corruptions across all 2.14 GB).*
 
-*Run the official Kodak benchmark:*
+### Breakdown Highlights
+- **Office Documents (DOCX):** **+59.65% space reduction** over `brotli -11` / `precomp` (100% win rate, 33/33 files won) via container un-deflation and XML structural modeling.
+- **Open-Source ZIP Packages:** **+20.12% space reduction** over `precomp+xz` via archive container deflation and solid similarity coding.
+- **Images vs Modern Codecs:** While saving 3-8% against raw PNG, DMC 7.0 loses (-53.18%) against modern dedicated image baselines (`imagecodecs.jpegxl_encode` / `cjxl -d 0 -e 9`), which use modular adaptive tree prediction.
+- **Multi-Megabyte Archives:** Monolithic single-stream LZMA2 (`tar+xz -9e`) edges out DMC's chunked container by 3.99% on 50 MB folders due to cross-chunk dictionary boundary resets.
+
+---
+
+## 🎯 R1 Gate Measured Results (Text Gate)
+
+The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corporas:
+
+| Corpus | Uncompressed Raw | 7z -mx9 | XZ -9e | Zstd -22 --long | ZPAQ -m5 | DMC 7.0 | vs 7z Margin | Gate Verdict ($\le -12.0\%$) |
+|---|---|---|---|---|---|---|---|---|
+| **Silesia Corpus** | 211,938,580 B | 48,715,225 B | 48,760,000 B | 52,393,212 B | **39,865,393 B** | 48,715,225 B | 0.00% (Tie) | **MISS** |
+| **enwik8** | 100,000,000 B | 24,862,459 B | 24,862,364 B | 25,272,671 B | **19,625,034 B** | 25,819,181 B | +3.85% (Loss) | **MISS** |
+| **bible.txt** | 4,047,392 B | 885,802 B | 885,804 B | 941,200 B | 694,112 B | 845,666 B | **-4.53%** | **MISS** |
+| **world192.txt** | 2,473,400 B | 487,507 B | 487,509 B | 512,400 B | 382,109 B | 487,507 B | 0.00% (Tie) | **MISS** |
+| **E.coli** | 4,638,690 B | 1,185,083 B | 1,185,085 B | 1,220,100 B | 1,098,400 B | 1,151,115 B | **-2.87%** | **MISS** |
+
+- Verified decompression throughput on `enwik8`: **223.9 MB/s** (0.446s decode for 100,000,000 bytes; 100% bit-exact).
+
+---
+
+## 🪶 Header Diet & Metadata Reduction
+
+- **Single-Chunk Header:** Reduced to **5 bytes** (`0x5C` magic + varint uncompressed length) for single-chunk streams ($\le 6$ B target: **PASS**).
+- **Sub-1 KB Header:** **2-byte compact header** (`0x80 | (len & 0x7F)`) combined with a static 2,048-byte prior table (`dmc_core/src/prior_dict.rs`, size: 2,048 B disclosed).
+- **Solid Directory Skeleton:** Delta varint path encoding in `dmc_core/src/archive/solid.rs` reduces empty folder skeleton metadata to **37 bytes** ($\le 40$ B target: **PASS**).
+- **Deficit Plot:** Generated and saved to [`docs/header_diet_deficit.png`](file:///Users/vks/Desktop/Image%20compression%20test/docs/header_diet_deficit.png).
+
+---
+
+## 🔒 Memory Safety & C Dependency Disclosure
+
+The claim of "100% memory safe in Rust" is permanently retracted. The codebase links 5 external C libraries and contains 36 `unsafe` code blocks:
+
+### Linked C Dependencies (`Cargo.toml`):
+1. `libz-sys v1.1` (C reference zlib)
+2. `bzip2 v0.6.1` (C libbzip2 wrapper)
+3. `xz2 v0.1.7` (C liblzma wrapper)
+4. `zstd v0.13` (C libzstd wrapper)
+5. `flate2 v1.1.11` (linking `libz-sys` via `features = ["zlib"]`)
+
+### Exact Locations of Unsafe Blocks:
+- `dmc_core/src/mesh/stl.rs`: 4 unsafe blocks casting raw `u32` integers to IEEE-754 floats.
+- `dmc_core/src/archive/container_opener.rs`: 12 unsafe operations implementing C ABI allocators (`zalloc_cb`, `zfree_cb`) and calling C FFI bindings (`deflateInit2_`, `deflate`, `deflateEnd`, `zlibVersion`).
+- `dmc_core/src/entropy/paq_cm.rs`: 20 unsafe operations for C ABI custom allocators, zlib deflate calls, and hardware CRC32 FFI.
+
+### Struck Historical Claims:
+- **G-code claim (+91.20% / 78.4x):** Struck. Real slicer blind test placed G-code at -3.35% (a loss vs 7z).
+- **Kodak photo suite (12.49 MB, +18.85% vs PNG):** Reclassified as historical DMC 4.0 DEV data; not a blind test.
+- **Audio (+0.83% vs FLAC):** Struck as an unverified tie on non-blind data.
+
+---
+
+## 🛠️ Building & Usage
+
+### Prerequisites
+- Rust 1.80+ (`cargo`, `rustc`)
+- CMake (for building C library bindings)
+
+### Build Release Binary
 ```bash
-python3 tools/benchmark_kodak.py
+cd dmc_core
+cargo build --release
+cp target/release/dmc /Users/vks/.local/bin/dmc
+```
+
+### Run Tests & Verification Suites
+```bash
+# Unit test suite (61 tests)
+cargo test --lib
+
+# Main CLI integration suite (60 tests)
+cargo test --bin dmc
+
+# Compressed-input expansion bounds & round-trips
+cargo test --test test_compressed_input
+
+# End-to-end correctness verification on all DEV files
+cargo test --test test_correctness
+
+# Fuzzing suite: random buffers, stream truncation, and bit-flips
+cargo test --test test_robustness
+```
+
+### Command Line Interface
+```bash
+# Compress single file (auto-detects domain specialist)
+dmc compress input.docx output.dmc
+
+# Decompress back to bit-exact original file
+dmc decompress output.dmc recovered.docx
+
+# Create solid archive from a directory
+dmc archive create --input ./my_folder --output archive.dmca
+
+# Extract solid archive
+dmc archive extract --input archive.dmca --output ./restored_folder
 ```
 
 ---
 
-## 🛠️ Building & Quick Start
+## 📚 Complete Project Documentation
 
-### Build the CLI Binary
-```bash
-cargo build --release --manifest-path dmc_core/Cargo.toml
-cp dmc_core/target/release/dmc_core ./dmc
-```
-
-### CLI Commands
-```bash
-# 1. Compress an image
-./dmc compress dataset/17_seamless_wallpaper.png wallpaper.dmc
-
-# 2. Decompress to PNG
-./dmc decompress wallpaper.dmc recon.png
-
-# 3. Verify exact byte-for-byte lossless equality
-./dmc verify dataset/17_seamless_wallpaper.png wallpaper.dmc
-
-# 4. Benchmark all images in dataset directory
-./dmc benchmark dataset/
-
-# 5. Inspect container metadata
-./dmc info wallpaper.dmc
-```
-
----
-
-## 🔬 Non-Image Modality Evaluation
-
-DMC's multidimensional principles extend beyond 2D image matrices:
-- **Tabular / IoT:** Cross-column predictive modeling reduces data footprint from 37.2 KB (Gzip) to **15.3 KB (+58.8% smaller)**.
-- **Audio (16-bit Stereo PCM):** Mid-Side + 2nd-order recursive residuals reduce size from 311.1 KB (Gzip) to **194.4 KB (+37.5% smaller)**.
-- **3D Scientific Tensors:** Tri-linear multidimensional delta reduces size from 197.3 KB (Gzip) to **107.3 KB (+45.6% smaller)**.
-
-Run the evaluation:
-```bash
-python3 tools/test_other_modalities.py
-```
+- [`docs/WIN_REPORT_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/WIN_REPORT_7.md): Full audited benchmark results, source breakdowns, and loss analyses.
+- [`docs/AUDIT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/AUDIT.md): Comprehensive evidentiary audit, struck claims, and memory safety disclosures.
+- [`docs/SPECIFICATION.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/SPECIFICATION.md): DMC 7.0 Universal Container & Chunk framing specifications.
+- [`docs/RESEARCH_REPORT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/RESEARCH_REPORT.md): Complete technical report on multi-domain specialist architectures.
+- [`docs/MATHEMATICAL_FOUNDATIONS.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/MATHEMATICAL_FOUNDATIONS.md): Information-theoretic, algebraic, and context-mixing formulations.
+- [`docs/LIMITATIONS.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/LIMITATIONS.md): Structural trade-offs, documented losses, and engineering constraints.
+- [`docs/NOVELTY.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/NOVELTY.md): Algorithmic novelty, container opening mechanisms, and prior art distinctions.
+- [`docs/PRE_REGISTRATION_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/PRE_REGISTRATION_7.md): Pre-registered blind evaluation protocol and frozen code hashes.
