@@ -12,6 +12,178 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 pub const DMC7_ARCHIVE_MAGIC: &[u8; 8] = b"DMC7ARC\x01";
+pub const DMC7_COMPACT_ARCHIVE_MAGIC: &[u8; 3] = b"D7\x02";
+
+fn write_varint(out: &mut Vec<u8>, mut val: u64) {
+    loop {
+        let b = (val & 0x7F) as u8;
+        val >>= 7;
+        if val != 0 {
+            out.push(b | 0x80);
+        } else {
+            out.push(b);
+            break;
+        }
+    }
+}
+
+fn read_varint(data: &[u8], offset: &mut usize) -> Result<u64, DmcError> {
+    let mut val: u64 = 0;
+    let mut shift = 0;
+    loop {
+        if *offset >= data.len() {
+            return Err(DmcError::UnexpectedEof { expected: *offset + 1, available: data.len() });
+        }
+        let b = data[*offset];
+        *offset += 1;
+        val |= ((b & 0x7F) as u64) << shift;
+        if (b & 0x80) == 0 {
+            break;
+        }
+        shift += 7;
+        if shift > 64 {
+            return Err(DmcError::CorruptPayload("Varint overflow".to_string()));
+        }
+    }
+    Ok(val)
+}
+
+fn zigzag_encode(val: i64) -> u64 {
+    ((val << 1) ^ (val >> 63)) as u64
+}
+
+fn zigzag_decode(val: u64) -> i64 {
+    ((val >> 1) as i64) ^ (-((val & 1) as i64))
+}
+
+fn can_use_compact_archive(pkg: &ArchivePackage) -> bool {
+    if pkg.solid_chunks.len() != 1 {
+        return false;
+    }
+    if pkg.files.is_empty() || pkg.files.len() > 64 {
+        return false;
+    }
+    for f in &pkg.files {
+        if f.is_container || f.container_recipe.is_some() || f.mode != 0o644 {
+            return false;
+        }
+        if f.rel_path.len() > 255 || f.solid_stream_offsets.len() != 1 {
+            return false;
+        }
+    }
+    true
+}
+
+fn serialize_compact_archive(pkg: &ArchivePackage) -> Vec<u8> {
+    let mut out = Vec::new();
+    out.extend_from_slice(DMC7_COMPACT_ARCHIVE_MAGIC);
+    let chunk = &pkg.solid_chunks[0];
+    out.push(chunk.codec_id);
+    out.extend_from_slice(&chunk.uncompressed_size.to_le_bytes());
+    out.extend_from_slice(&(chunk.compressed_data.len() as u32).to_le_bytes());
+    out.push(pkg.files.len() as u8);
+
+    let mut prev_path = "";
+    let mut expected_offset: i64 = 0;
+
+    for f in &pkg.files {
+        let curr = f.rel_path.as_bytes();
+        let prev = prev_path.as_bytes();
+        let mut prefix_len = 0usize;
+        while prefix_len < prev.len() && prefix_len < curr.len() && prefix_len < 255 && prev[prefix_len] == curr[prefix_len] {
+            prefix_len += 1;
+        }
+        let suffix = &curr[prefix_len..];
+        out.push(prefix_len as u8);
+        out.push(suffix.len() as u8);
+        out.extend_from_slice(suffix);
+
+        write_varint(&mut out, f.original_size);
+        out.extend_from_slice(&f.original_crc32c.to_le_bytes());
+
+        let (actual_off, actual_len) = f.solid_stream_offsets[0];
+        let delta = (actual_off as i64) - expected_offset;
+        write_varint(&mut out, zigzag_encode(delta));
+        expected_offset = (actual_off + actual_len) as i64;
+
+        prev_path = &f.rel_path;
+    }
+
+    out.extend_from_slice(&chunk.compressed_data);
+    out
+}
+
+fn deserialize_compact_archive(data: &[u8]) -> Result<ArchivePackage, DmcError> {
+    if data.len() < 13 || &data[0..3] != DMC7_COMPACT_ARCHIVE_MAGIC {
+        return Err(DmcError::CorruptPayload("Not a valid DMC 7 compact archive".to_string()));
+    }
+    let codec_id = data[3];
+    let uncompressed_size = u32::from_le_bytes([data[4], data[5], data[6], data[7]]);
+    let compressed_size = u32::from_le_bytes([data[8], data[9], data[10], data[11]]) as usize;
+    let num_files = data[12] as usize;
+    let mut offset = 13;
+
+    let mut files = Vec::with_capacity(num_files);
+    let mut prev_path = String::new();
+    let mut expected_offset: i64 = 0;
+
+    for _ in 0..num_files {
+        if offset + 2 > data.len() {
+            return Err(DmcError::CorruptPayload("Truncated delta path".to_string()));
+        }
+        let prefix_len = data[offset] as usize;
+        let suffix_len = data[offset + 1] as usize;
+        offset += 2;
+
+        if prefix_len > prev_path.len() || offset + suffix_len > data.len() {
+            return Err(DmcError::CorruptPayload("Invalid delta path prefix".to_string()));
+        }
+        let suffix_str = std::str::from_utf8(&data[offset..offset + suffix_len])
+            .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+        offset += suffix_len;
+
+        let full_path = format!("{}{}", &prev_path[..prefix_len], suffix_str);
+        prev_path = full_path.clone();
+
+        let orig_size = read_varint(data, &mut offset)?;
+        if offset + 4 > data.len() {
+            return Err(DmcError::CorruptPayload("Truncated crc32c".to_string()));
+        }
+        let orig_crc = u32::from_le_bytes([data[offset], data[offset + 1], data[offset + 2], data[offset + 3]]);
+        offset += 4;
+
+        let delta_zz = read_varint(data, &mut offset)?;
+        let delta = zigzag_decode(delta_zz);
+        let actual_off = (expected_offset + delta) as usize;
+        let actual_len = orig_size as usize;
+        expected_offset = (actual_off + actual_len) as i64;
+
+        files.push(ArchiveFileEntry {
+            rel_path: full_path,
+            original_size: orig_size,
+            original_crc32c: orig_crc,
+            mode: 0o644,
+            is_container: false,
+            container_recipe: None,
+            solid_stream_offsets: vec![(actual_off, actual_len)],
+        });
+    }
+
+    if offset + compressed_size > data.len() {
+        return Err(DmcError::CorruptPayload("Truncated solid chunk".to_string()));
+    }
+    let payload = data[offset..offset + compressed_size].to_vec();
+    let chunk = SolidChunk {
+        codec_id,
+        uncompressed_size,
+        compressed_data: payload,
+    };
+
+    Ok(ArchivePackage {
+        files,
+        solid_chunks: vec![chunk],
+    })
+}
 
 #[derive(Clone, Debug)]
 pub struct ArchiveFileEntry {
@@ -232,6 +404,10 @@ impl SolidArchiveBuilder {
 
     /// Serializes entire ArchivePackage into a single standalone `.dmc` archive binary stream.
     pub fn serialize_archive(pkg: &ArchivePackage) -> Vec<u8> {
+        if can_use_compact_archive(pkg) {
+            return serialize_compact_archive(pkg);
+        }
+
         let mut out = Vec::new();
 
         // 1. Serialize manifest table (files, container recipes, stream offsets)
@@ -283,6 +459,10 @@ impl SolidArchiveBuilder {
 
     /// Deserializes entire ArchivePackage from binary stream.
     pub fn deserialize_archive(data: &[u8]) -> Result<ArchivePackage, DmcError> {
+        if data.starts_with(DMC7_COMPACT_ARCHIVE_MAGIC) {
+            return deserialize_compact_archive(data);
+        }
+
         if data.len() < 20 || &data[0..8] != DMC7_ARCHIVE_MAGIC {
             return Err(DmcError::CorruptPayload("Not a valid DMC 7.0 archive".to_string()));
         }
@@ -581,5 +761,30 @@ mod tests {
 
         let _ = fs::remove_dir_all(&temp_dir);
         let _ = fs::remove_dir_all(&out_dir);
+    }
+
+    #[test]
+    fn test_compact_folder_skeleton_under_40_bytes() {
+        let temp_dir = std::env::temp_dir().join("dmc7_compact_skel_test");
+        let _ = fs::remove_dir_all(&temp_dir);
+        fs::create_dir_all(&temp_dir).unwrap();
+
+        fs::write(temp_dir.join("a.txt"), b"File A content").unwrap();
+        fs::write(temp_dir.join("b.txt"), b"File B content").unwrap();
+
+        let builder = SolidArchiveBuilder::default();
+        let pkg = builder.build_archive_from_directory(&temp_dir).expect("build archive failed");
+        let serialized = SolidArchiveBuilder::serialize_archive(&pkg);
+        assert!(serialized.starts_with(DMC7_COMPACT_ARCHIVE_MAGIC));
+
+        // Skeleton overhead = serialized.len() - chunk compressed payload len
+        let payload_len = pkg.solid_chunks[0].compressed_data.len();
+        let skeleton_overhead = serialized.len() - payload_len;
+        assert!(skeleton_overhead <= 40, "Skeleton overhead was {} bytes, expected <= 40", skeleton_overhead);
+
+        let deserialized = SolidArchiveBuilder::deserialize_archive(&serialized).expect("deserialize failed");
+        assert_eq!(deserialized.files.len(), 2);
+
+        let _ = fs::remove_dir_all(&temp_dir);
     }
 }

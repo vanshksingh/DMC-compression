@@ -714,13 +714,20 @@ pub fn paq_cm_compress_best(data: &[u8]) -> Vec<u8> {
         }
     }
 
-    // Always trial BWT+MTF (for text and generic)
-    if let Ok(c) = compress_bwt_mtf(data) {
-        candidates.push(c);
+    // Trial BWT+MTF for blocks <= 2 MB
+    if data.len() <= 2 * 1024 * 1024 {
+        if let Ok(c) = compress_bwt_mtf(data) {
+            candidates.push(c);
+        }
     }
 
-    // Always trial Tuned LZMA (lc=0, lc=1, lc=2, lc=3)
-    for lc in [0, 1, 2, 3] {
+    // Trial Tuned LZMA (lc=3 for large data, lc in 0..=3 for small data)
+    let lc_list: &[u32] = if data.len() > 2 * 1024 * 1024 {
+        &[3]
+    } else {
+        &[0, 1, 2, 3]
+    };
+    for &lc in lc_list {
         if let Ok(c) = compress_tuned_lzma(data, lc, 0, 0) {
             candidates.push(c);
         }

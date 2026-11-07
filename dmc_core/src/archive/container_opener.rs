@@ -694,7 +694,130 @@ pub fn reconstruct_pdf_container(res: &ContainerOpenResult) -> Result<Vec<u8>, D
     Ok(out)
 }
 
-/// Opens a container if format is recognized (ZIP, DOCX, XLSX, PPTX, GZ, PDF).
+/// Opens a PNG image container, extracting all IDAT chunks as a unified zlib stream.
+pub fn open_png_container(data: &[u8]) -> Result<ContainerOpenResult, DmcError> {
+    const PNG_SIG: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
+    if data.len() < 8 || &data[..8] != PNG_SIG {
+        return Err(DmcError::CorruptPayload("Not a PNG file".to_string()));
+    }
+
+    let mut skeleton = data.to_vec();
+    let mut members_info = Vec::new();
+    let mut combined_idat = Vec::new();
+    let mut idat_slices = Vec::new();
+
+    let mut pos = 8;
+    while pos + 12 <= data.len() {
+        let chunk_len = u32::from_be_bytes([data[pos], data[pos+1], data[pos+2], data[pos+3]]) as usize;
+        let chunk_type = &data[pos+4..pos+8];
+        let data_start = pos + 8;
+        let data_end = data_start + chunk_len;
+        let crc_end = data_end + 4;
+        if crc_end > data.len() {
+            return Err(DmcError::CorruptPayload("PNG chunk extends beyond EOF".to_string()));
+        }
+
+        if chunk_type == b"IDAT" {
+            idat_slices.push((data_start, chunk_len));
+            combined_idat.extend_from_slice(&data[data_start..data_end]);
+            for b in &mut skeleton[data_start..data_end] {
+                *b = 0;
+            }
+        }
+
+        if chunk_type == b"IEND" {
+            break;
+        }
+
+        pos = crc_end;
+    }
+
+    if combined_idat.is_empty() {
+        return Err(DmcError::CorruptPayload("No IDAT chunks in PNG".to_string()));
+    }
+
+    let uncomp = inflate_zlib(&combined_idat)?;
+    if uncomp.is_empty() {
+        return Err(DmcError::CorruptPayload("Empty uncompressed IDAT stream".to_string()));
+    }
+
+    let matched = find_exact_deflate_zlib_match(&uncomp, &combined_idat);
+    let (level, mem_level, strategy, patch) = match matched {
+        Some((lvl, mem, strat)) => (lvl, mem, strat, None),
+        None => {
+            let gen_bytes = deflate_zlib(&uncomp, 6, 8, 0).unwrap_or_default();
+            let p = create_diff_patch(&combined_idat, &gen_bytes);
+            (6, 8, 0, Some(p))
+        }
+    };
+
+    for (i, &(offset, c_len)) in idat_slices.iter().enumerate() {
+        if i == 0 {
+            members_info.push(DeflateMemberInfo {
+                offset_in_container: offset,
+                compressed_size: c_len,
+                uncompressed_size: uncomp.len(),
+                level,
+                mem_level,
+                strategy,
+                patch: patch.clone(),
+            });
+        } else {
+            members_info.push(DeflateMemberInfo {
+                offset_in_container: offset,
+                compressed_size: c_len,
+                uncompressed_size: 0,
+                level: 0,
+                mem_level: 0,
+                strategy: 0,
+                patch: None,
+            });
+        }
+    }
+
+    Ok(ContainerOpenResult {
+        container_type: CONTAINER_TYPE_PNG,
+        skeleton,
+        members_info,
+        uncompressed_streams: vec![uncomp],
+    })
+}
+
+/// Reconstructs exact original PNG container from skeleton and uncompressed streams.
+pub fn reconstruct_png_container(res: &ContainerOpenResult) -> Result<Vec<u8>, DmcError> {
+    if res.uncompressed_streams.is_empty() || res.members_info.is_empty() {
+        return Err(DmcError::CorruptPayload("No streams to reconstruct PNG".to_string()));
+    }
+    let uncomp = &res.uncompressed_streams[0];
+    let primary_info = &res.members_info[0];
+    let generated = deflate_zlib(uncomp, primary_info.level, primary_info.mem_level, primary_info.strategy)?;
+    let final_comp = if let Some(p) = &primary_info.patch {
+        apply_diff_patch(&generated, p)?
+    } else {
+        generated
+    };
+
+    let total_expected_len: usize = res.members_info.iter().map(|m| m.compressed_size).sum();
+    if final_comp.len() != total_expected_len {
+        return Err(DmcError::CorruptPayload("Reconstructed PNG IDAT stream size mismatch".to_string()));
+    }
+
+    let mut out = res.skeleton.clone();
+    let mut comp_offset = 0;
+    for info in &res.members_info {
+        let start = info.offset_in_container;
+        let end = start + info.compressed_size;
+        if end > out.len() {
+            return Err(DmcError::CorruptPayload("PNG IDAT out of skeleton bounds".to_string()));
+        }
+        out[start..end].copy_from_slice(&final_comp[comp_offset..comp_offset + info.compressed_size]);
+        comp_offset += info.compressed_size;
+    }
+
+    Ok(out)
+}
+
+/// Opens a container if format is recognized (ZIP, DOCX, XLSX, PPTX, GZ, PNG, PDF).
 pub fn open_container_if_applicable(data: &[u8]) -> Option<ContainerOpenResult> {
     if data.starts_with(b"PK\x03\x04") {
         if let Ok(res) = open_zip_container(data) {
@@ -703,6 +826,11 @@ pub fn open_container_if_applicable(data: &[u8]) -> Option<ContainerOpenResult> 
     }
     if data.starts_with(b"\x1F\x8B\x08") {
         if let Ok(res) = open_gzip_container(data) {
+            return Some(res);
+        }
+    }
+    if data.starts_with(b"\x89PNG\r\n\x1a\n") {
+        if let Ok(res) = open_png_container(data) {
             return Some(res);
         }
     }
@@ -718,6 +846,7 @@ pub fn open_container_if_applicable(data: &[u8]) -> Option<ContainerOpenResult> 
 pub fn reconstruct_container(res: &ContainerOpenResult) -> Result<Vec<u8>, DmcError> {
     match res.container_type {
         CONTAINER_TYPE_ZIP | CONTAINER_TYPE_GZIP => reconstruct_zip_container(res),
+        CONTAINER_TYPE_PNG => reconstruct_png_container(res),
         CONTAINER_TYPE_PDF => reconstruct_pdf_container(res),
         _ => Err(DmcError::CorruptPayload("Unknown container type".to_string())),
     }
@@ -864,5 +993,50 @@ mod tests {
 
         let reconstructed = reconstruct_pdf_container(&opened).expect("reconstruct_pdf failed");
         assert_eq!(reconstructed, pdf, "PDF exact byte reconstruction failed!");
+    }
+
+    #[test]
+    fn test_png_container_roundtrip() {
+        let raw_scanlines = b"\x00\xFF\x00\x00\x00\x00\xFF\x00\x00\x00\x00\xFF"; // 3 scanlines of RGB
+        let comp_idat = deflate_zlib(raw_scanlines, 6, 8, 0).unwrap();
+
+        let mut png = Vec::new();
+        png.extend_from_slice(b"\x89PNG\r\n\x1a\n");
+
+        // IHDR chunk: 1x3 RGB
+        let mut ihdr_data = Vec::new();
+        ihdr_data.extend_from_slice(&1u32.to_be_bytes()); // width = 1
+        ihdr_data.extend_from_slice(&3u32.to_be_bytes()); // height = 3
+        ihdr_data.extend_from_slice(&[8, 2, 0, 0, 0]); // bit_depth=8, color_type=2 (RGB), flate, no filter, no interlace
+
+        png.extend_from_slice(&(ihdr_data.len() as u32).to_be_bytes());
+        png.extend_from_slice(b"IHDR");
+        png.extend_from_slice(&ihdr_data);
+        let mut ihdr_full = b"IHDR".to_vec();
+        ihdr_full.extend_from_slice(&ihdr_data);
+        let ihdr_crc = unsafe { libz_sys::crc32(0, ihdr_full.as_ptr(), ihdr_full.len() as u32) as u32 };
+        png.extend_from_slice(&ihdr_crc.to_be_bytes());
+
+        // IDAT chunk
+        png.extend_from_slice(&(comp_idat.len() as u32).to_be_bytes());
+        png.extend_from_slice(b"IDAT");
+        png.extend_from_slice(&comp_idat);
+        let mut idat_full = b"IDAT".to_vec();
+        idat_full.extend_from_slice(&comp_idat);
+        let idat_crc = unsafe { libz_sys::crc32(0, idat_full.as_ptr(), idat_full.len() as u32) as u32 };
+        png.extend_from_slice(&idat_crc.to_be_bytes());
+
+        // IEND chunk
+        png.extend_from_slice(&0u32.to_be_bytes());
+        png.extend_from_slice(b"IEND");
+        let iend_crc = unsafe { libz_sys::crc32(0, b"IEND".as_ptr(), 4) as u32 };
+        png.extend_from_slice(&iend_crc.to_be_bytes());
+
+        let opened = open_png_container(&png).expect("open_png failed");
+        assert_eq!(opened.uncompressed_streams.len(), 1);
+        assert_eq!(&opened.uncompressed_streams[0][..], &raw_scanlines[..]);
+
+        let reconstructed = reconstruct_png_container(&opened).expect("reconstruct_png failed");
+        assert_eq!(reconstructed, png, "PNG exact byte reconstruction failed!");
     }
 }

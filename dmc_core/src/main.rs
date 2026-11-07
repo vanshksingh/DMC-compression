@@ -13,6 +13,7 @@ pub mod mesh;
 pub mod numeric;
 pub mod pointcloud;
 pub mod predictors;
+pub mod prior_dict;
 pub mod structural;
 pub mod tabular;
 pub mod text;

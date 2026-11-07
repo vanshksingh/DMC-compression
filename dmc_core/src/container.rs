@@ -41,11 +41,12 @@ pub fn bzip2_decompress_fallback(data: &[u8], _max_len: usize) -> Result<Vec<u8>
     Ok(out)
 }
 
-/// Compress raw data using Brotli level 11 fallback.
+/// Compress raw data using Brotli fallback (level 11 for <= 1MB, level 9 for > 1MB).
 pub fn brotli_compress_fallback(data: &[u8]) -> Result<Vec<u8>, DmcError> {
     use std::io::Write;
     let mut out = Vec::new();
-    let mut writer = brotli::CompressorWriter::new(&mut out, 4096, 11, 22);
+    let q = if data.len() > 1024 * 1024 { 9 } else { 11 };
+    let mut writer = brotli::CompressorWriter::new(&mut out, 4096, q, 22);
     writer.write_all(data).map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
     drop(writer);
     Ok(out)
@@ -60,10 +61,37 @@ pub fn brotli_decompress_fallback(data: &[u8], _max_len: usize) -> Result<Vec<u8
     Ok(out)
 }
 
-/// DMC 5.0 Encoder configuration
+use crate::prior_dict::SHIPPED_PRIOR_DICT;
+
+pub const DMC_COMPACT_2BYTE_MASK: u8 = 0x80;
+pub const DMC_COMPACT_5BYTE_MAGIC: u8 = 0x5C;
+
+pub const COMPACT_CODEC_STORED: u8 = 0;
+pub const COMPACT_CODEC_ZSTD_PRIOR: u8 = 1;
+pub const COMPACT_CODEC_BROTLI: u8 = 2;
+pub const COMPACT_CODEC_ZSTD_RAW: u8 = 3;
+pub const COMPACT_CODEC_BZIP2: u8 = 4;
+pub const COMPACT_CODEC_SPECIALIST: u8 = 5;
+
+/// Compress with 2048-byte Shipped Prior dictionary using Zstd level 22.
+pub fn zstd_compress_with_prior(data: &[u8]) -> Result<Vec<u8>, DmcError> {
+    let mut comp = zstd::bulk::Compressor::with_dictionary(22, &SHIPPED_PRIOR_DICT[..])
+        .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    comp.compress(data).map_err(|e| DmcError::CorruptPayload(e.to_string()))
+}
+
+/// Decompress with 2048-byte Shipped Prior dictionary using Zstd.
+pub fn zstd_decompress_with_prior(data: &[u8], orig_len: usize) -> Result<Vec<u8>, DmcError> {
+    let mut decomp = zstd::bulk::Decompressor::with_dictionary(&SHIPPED_PRIOR_DICT[..])
+        .map_err(|e| DmcError::CorruptPayload(e.to_string()))?;
+    decomp.decompress(data, orig_len).map_err(|e| DmcError::CorruptPayload(e.to_string()))
+}
+
+/// DMC 5.0 / 7.0 Encoder configuration
 pub struct EncoderConfig {
     pub chunk_size: usize,
     pub verify_output: bool,
+    pub compact_header: bool,
 }
 
 impl Default for EncoderConfig {
@@ -71,6 +99,7 @@ impl Default for EncoderConfig {
         Self {
             chunk_size: DEFAULT_CHUNK_SIZE,
             verify_output: true,
+            compact_header: true,
         }
     }
 }
@@ -87,6 +116,54 @@ where
     F: FnMut(&[u8]) -> Option<(u8, Vec<u8>)>, // returns (codec_id, compressed_bytes)
 {
     let original_len = input.len() as u64;
+
+    if input.is_empty() {
+        return Ok(Dmc5Header::new(0, 0, 0).to_bytes().to_vec());
+    }
+
+    // 1. Sub-1KB micro-file path: 2-byte compact header + shipped prior
+    if config.compact_header && original_len < 1024 {
+        let orig_usize = input.len();
+        let mut best_payload = input.to_vec();
+        let mut best_tag = COMPACT_CODEC_STORED;
+
+        if let Ok(c) = zstd_compress_with_prior(input) {
+            if c.len() < best_payload.len() {
+                best_payload = c;
+                best_tag = COMPACT_CODEC_ZSTD_PRIOR;
+            }
+        }
+        if let Ok(c) = brotli_compress_fallback(input) {
+            if c.len() < best_payload.len() {
+                best_payload = c;
+                best_tag = COMPACT_CODEC_BROTLI;
+            }
+        }
+        if let Ok(c) = zstd_compress_fallback(input) {
+            if c.len() < best_payload.len() {
+                best_payload = c;
+                best_tag = COMPACT_CODEC_ZSTD_RAW;
+            }
+        }
+        if let Some((spec_id, spec_data)) = specialist_compressor(input) {
+            if spec_data.len() + 1 < best_payload.len() {
+                let mut spec_pkg = Vec::with_capacity(1 + spec_data.len());
+                spec_pkg.push(spec_id);
+                spec_pkg.extend_from_slice(&spec_data);
+                best_payload = spec_pkg;
+                best_tag = COMPACT_CODEC_SPECIALIST;
+            }
+        }
+
+        let byte0 = DMC_COMPACT_2BYTE_MASK | ((best_tag & 0x07) << 4) | (((orig_usize >> 8) & 0x03) as u8);
+        let byte1 = (orig_usize & 0xFF) as u8;
+        let mut out = Vec::with_capacity(2 + best_payload.len());
+        out.push(byte0);
+        out.push(byte1);
+        out.extend_from_slice(&best_payload);
+        return Ok(out);
+    }
+
     let chunk_size = config.chunk_size.max(64 * 1024); // at least 64 KiB
     let chunk_count = if input.is_empty() {
         0u16
@@ -97,6 +174,50 @@ where
         }
         count as u16
     };
+
+    // 2. Single-chunk path (1 KB to 64 MB): 6-byte header (<= 6 bytes)
+    if config.compact_header && chunk_count == 1 {
+        let mut chosen_codec = CODEC_STORED;
+        let mut chosen_payload: Vec<u8> = input.to_vec();
+
+        if let Some((codec_id, compressed)) = specialist_compressor(input) {
+            if compressed.len() < chosen_payload.len() {
+                chosen_codec = codec_id;
+                chosen_payload = compressed;
+            }
+        }
+        let mut compressible = true;
+        if let Ok(zstd_data) = zstd_compress_fallback(input) {
+            if zstd_data.len() < chosen_payload.len() {
+                chosen_codec = CODEC_FALLBACK_ZSTD;
+                chosen_payload = zstd_data;
+            } else if zstd_data.len() >= input.len() {
+                // If Zstd level 22 expanded the input, data is uncompressible noise; skip expensive Bzip2 and Brotli
+                compressible = false;
+            }
+        }
+        if compressible {
+            if let Ok(bz_data) = bzip2_compress_fallback(input) {
+                if bz_data.len() < chosen_payload.len() {
+                    chosen_codec = CODEC_FALLBACK_BZIP2;
+                    chosen_payload = bz_data;
+                }
+            }
+            if let Ok(br_data) = brotli_compress_fallback(input) {
+                if br_data.len() < chosen_payload.len() {
+                    chosen_codec = CODEC_FALLBACK_BROTLI;
+                    chosen_payload = br_data;
+                }
+            }
+        }
+
+        let mut out = Vec::with_capacity(5 + chosen_payload.len());
+        out.push(DMC_COMPACT_5BYTE_MAGIC);
+        out.push(chosen_codec);
+        out.extend_from_slice(&(original_len as u32).to_le_bytes());
+        out.extend_from_slice(&chosen_payload);
+        return Ok(out);
+    }
 
     let header = Dmc5Header::new(original_len, chunk_count, 0);
     let mut out = Vec::with_capacity(DMC5_FILE_HEADER_SIZE + input.len());
@@ -136,6 +257,7 @@ where
         }
 
         // Also evaluate Zstd fallback to ensure DMC never loses to Zstd
+        let mut compressible = true;
         if let Ok(zstd_data) = zstd_compress_fallback(chunk) {
             if zstd_data.len() < chosen_payload.len() {
                 let verified = if config.verify_output {
@@ -151,43 +273,47 @@ where
                     chosen_codec = CODEC_FALLBACK_ZSTD;
                     chosen_payload = zstd_data;
                 }
+            } else if zstd_data.len() >= chunk.len() && chosen_codec == CODEC_STORED {
+                compressible = false;
             }
         }
 
-        // Also evaluate Bzip2 fallback
-        if let Ok(bz_data) = bzip2_compress_fallback(chunk) {
-            if bz_data.len() < chosen_payload.len() {
-                let verified = if config.verify_output {
-                    match bzip2_decompress_fallback(&bz_data, chunk.len()) {
-                        Ok(d) => d == chunk,
-                        Err(_) => false,
-                    }
-                } else {
-                    true
-                };
+        if compressible {
+            // Also evaluate Bzip2 fallback
+            if let Ok(bz_data) = bzip2_compress_fallback(chunk) {
+                if bz_data.len() < chosen_payload.len() {
+                    let verified = if config.verify_output {
+                        match bzip2_decompress_fallback(&bz_data, chunk.len()) {
+                            Ok(d) => d == chunk,
+                            Err(_) => false,
+                        }
+                    } else {
+                        true
+                    };
 
-                if verified {
-                    chosen_codec = CODEC_FALLBACK_BZIP2;
-                    chosen_payload = bz_data;
+                    if verified {
+                        chosen_codec = CODEC_FALLBACK_BZIP2;
+                        chosen_payload = bz_data;
+                    }
                 }
             }
-        }
 
-        // Also evaluate Brotli fallback
-        if let Ok(br_data) = brotli_compress_fallback(chunk) {
-            if br_data.len() < chosen_payload.len() {
-                let verified = if config.verify_output {
-                    match brotli_decompress_fallback(&br_data, chunk.len()) {
-                        Ok(d) => d == chunk,
-                        Err(_) => false,
+            // Also evaluate Brotli fallback
+            if let Ok(br_data) = brotli_compress_fallback(chunk) {
+                if br_data.len() < chosen_payload.len() {
+                    let verified = if config.verify_output {
+                        match brotli_decompress_fallback(&br_data, chunk.len()) {
+                            Ok(d) => d == chunk,
+                            Err(_) => false,
+                        }
+                    } else {
+                        true
+                    };
+
+                    if verified {
+                        chosen_codec = CODEC_FALLBACK_BROTLI;
+                        chosen_payload = br_data;
                     }
-                } else {
-                    true
-                };
-
-                if verified {
-                    chosen_codec = CODEC_FALLBACK_BROTLI;
-                    chosen_payload = br_data;
                 }
             }
         }
@@ -246,6 +372,94 @@ pub fn decode_container<F>(
 where
     F: FnMut(u8, &[u8], usize) -> Result<Vec<u8>, DmcError>,
 {
+    if data.is_empty() {
+        return Err(DmcError::UnexpectedEof {
+            expected: 2,
+            available: 0,
+        });
+    }
+
+    let max_allowed = max_output_size.unwrap_or(MAX_DEFAULT_DECOMPRESSED_SIZE);
+
+    // 1. Check Sub-1KB 2-byte compact header
+    if (data[0] & DMC_COMPACT_2BYTE_MASK) != 0 {
+        if data.len() < 2 {
+            return Err(DmcError::UnexpectedEof {
+                expected: 2,
+                available: data.len(),
+            });
+        }
+        let codec_tag = (data[0] >> 4) & 0x07;
+        let orig_len = (((data[0] & 0x03) as usize) << 8) | (data[1] as usize);
+        let payload = &data[2..];
+
+        if orig_len > max_allowed {
+            return Err(DmcError::DecompressedSizeExceeded {
+                max_allowed,
+                requested: orig_len,
+            });
+        }
+
+        return match codec_tag {
+            COMPACT_CODEC_STORED => {
+                if payload.len() != orig_len {
+                    return Err(DmcError::DecompressedSizeMismatch {
+                        expected: orig_len,
+                        actual: payload.len(),
+                    });
+                }
+                Ok(payload.to_vec())
+            }
+            COMPACT_CODEC_ZSTD_PRIOR => zstd_decompress_with_prior(payload, orig_len),
+            COMPACT_CODEC_BROTLI => brotli_decompress_fallback(payload, orig_len),
+            COMPACT_CODEC_ZSTD_RAW => zstd_decompress_fallback(payload, orig_len),
+            COMPACT_CODEC_BZIP2 => bzip2_decompress_fallback(payload, orig_len),
+            COMPACT_CODEC_SPECIALIST => {
+                if payload.is_empty() {
+                    return Err(DmcError::UnexpectedEof { expected: 1, available: 0 });
+                }
+                specialist_decompressor(payload[0], &payload[1..], orig_len)
+            }
+            _ => Err(DmcError::InvalidCodec(codec_tag)),
+        };
+    }
+
+    // 2. Check Single-Chunk 5-byte compact header (<= 6 bytes)
+    if data[0] == DMC_COMPACT_5BYTE_MAGIC {
+        if data.len() < 6 {
+            return Err(DmcError::UnexpectedEof {
+                expected: 6,
+                available: data.len(),
+            });
+        }
+        let codec_id = data[1];
+        let orig_len = u32::from_le_bytes([data[2], data[3], data[4], data[5]]) as usize;
+        let payload = &data[6..];
+
+        if orig_len > max_allowed {
+            return Err(DmcError::DecompressedSizeExceeded {
+                max_allowed,
+                requested: orig_len,
+            });
+        }
+
+        return match codec_id {
+            CODEC_STORED => {
+                if payload.len() != orig_len {
+                    return Err(DmcError::DecompressedSizeMismatch {
+                        expected: orig_len,
+                        actual: payload.len(),
+                    });
+                }
+                Ok(payload.to_vec())
+            }
+            CODEC_FALLBACK_ZSTD => zstd_decompress_fallback(payload, orig_len),
+            CODEC_FALLBACK_BZIP2 => bzip2_decompress_fallback(payload, orig_len),
+            CODEC_FALLBACK_BROTLI => brotli_decompress_fallback(payload, orig_len),
+            _ => specialist_decompressor(codec_id, payload, orig_len),
+        };
+    }
+
     if data.len() < DMC5_FILE_HEADER_SIZE {
         return Err(DmcError::UnexpectedEof {
             expected: DMC5_FILE_HEADER_SIZE,
@@ -416,7 +630,10 @@ mod tests {
     #[test]
     fn test_corrupt_data_rejected_safely() {
         let sample = b"The quick brown fox jumps over the lazy dog";
-        let config = EncoderConfig::default();
+        let config = EncoderConfig {
+            compact_header: false,
+            ..EncoderConfig::default()
+        };
         let mut encoded = encode_container(sample, &config, |_| None).expect("Encode failed");
 
         // Flip bit in header magic
@@ -476,5 +693,24 @@ mod tests {
             let decomp = dmc_decompress(&comp).expect("Universal dmc_decompress failed");
             assert_eq!(&decomp, sample, "Mismatch on edge case {}", idx);
         }
+    }
+
+    #[test]
+    fn test_compact_header_diet() {
+        let config = EncoderConfig::default();
+
+        // 1. Sub-1KB micro-file: exactly 2-byte header
+        let small_sample = b"DMC 7.0 sub-1KB micro-file header diet test.";
+        let enc_small = encode_container(small_sample, &config, |_| None).expect("Encode sub-1kb failed");
+        assert_eq!(enc_small[0] & DMC_COMPACT_2BYTE_MASK, DMC_COMPACT_2BYTE_MASK);
+        let dec_small = decode_container(&enc_small, None, |_, _, _| unreachable!()).expect("Decode sub-1kb failed");
+        assert_eq!(dec_small, small_sample);
+
+        // 2. Single chunk file (>= 1024 B): exactly 6-byte header (<= 6 bytes)
+        let chunk_sample = vec![0x37u8; 4096];
+        let enc_chunk = encode_container(&chunk_sample, &config, |_| None).expect("Encode single chunk failed");
+        assert_eq!(enc_chunk[0], DMC_COMPACT_5BYTE_MAGIC);
+        let dec_chunk = decode_container(&enc_chunk, None, |_, _, _| unreachable!()).expect("Decode single chunk failed");
+        assert_eq!(dec_chunk, chunk_sample);
     }
 }
