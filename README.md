@@ -10,7 +10,7 @@
 
 ---
 
-## 🔬 Scientific Rigor & Rules of Evidence
+## Scientific Rigor & Rules of Evidence
 
 All benchmark metrics in DMC 7.0 adhere to strict rules of evidence:
 1. **Real Data Exclusively:** All headline tables evaluate uncompressed, real-world data. Procedural and synthetic files are restricted to internal correctness test suites.
@@ -21,7 +21,7 @@ All benchmark metrics in DMC 7.0 adhere to strict rules of evidence:
 
 ---
 
-## 📊 Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
+## Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
 
 Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)** drawn from $\ge 5$ unrelated public sources per arena. Evaluated on frozen code commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
 
@@ -41,7 +41,7 @@ Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)**
 
 ---
 
-## 🎯 R1 Gate Measured Results (Text Gate)
+## R1 Gate Measured Results (Text Gate)
 
 The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corporas:
 
@@ -57,7 +57,7 @@ The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corporas
 
 ---
 
-## 🪶 Header Diet & Metadata Reduction
+## Header Diet & Metadata Reduction
 
 - **Single-Chunk Header:** Reduced to **5 bytes** (`0x5C` magic + varint uncompressed length) for single-chunk streams ($\le 6$ B target: **PASS**).
 - **Sub-1 KB Header:** **2-byte compact header** (`0x80 | (len & 0x7F)`) combined with a static 2,048-byte prior table (`dmc_core/src/prior_dict.rs`, size: 2,048 B disclosed).
@@ -66,7 +66,7 @@ The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corporas
 
 ---
 
-## 🔒 Memory Safety & C Dependency Disclosure
+## Memory Safety & C Dependency Disclosure
 
 The claim of "100% memory safe in Rust" is permanently retracted. The codebase links 5 external C libraries and contains 36 `unsafe` code blocks:
 
@@ -89,7 +89,7 @@ The claim of "100% memory safe in Rust" is permanently retracted. The codebase l
 
 ---
 
-## 🛠️ Building & Usage
+## Building & Usage
 
 ### Prerequisites
 - Rust 1.80+ (`cargo`, `rustc`)
@@ -137,7 +137,7 @@ dmc archive extract --input archive.dmca --output ./restored_folder
 
 ---
 
-## 📚 Complete Project Documentation
+## Complete Project Documentation
 
 - [`docs/WIN_REPORT_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/WIN_REPORT_7.md): Full audited benchmark results, source breakdowns, and loss analyses.
 - [`docs/AUDIT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/AUDIT.md): Comprehensive evidentiary audit, struck claims, and memory safety disclosures.
