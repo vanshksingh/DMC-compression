@@ -1,12 +1,6 @@
-# DMC 7.0 — Dynamic Multidimensional Compression
+# DMC 7.0: Dynamic Multidimensional Compression
 
-[![License: MIT / Apache-2.0](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
-[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg)]()
-[![Lossless Guarantee](https://img.shields.io/badge/lossless-100%25%20bit--exact-success.svg)]()
-[![Branch](https://img.shields.io/badge/branch-dmc--v7--research-purple.svg)]()
-
-**DMC 7.0 (Dynamic Multidimensional Compression)** is an experimental, lossless compression engine designed for high-density structural and multi-domain data. DMC combines reversible container opening (reconstructing compressed Office DOCX/XLSX, ZIP, PNG, and PDF files byte-for-byte), domain-specific invariant transforms (3D meshes, toolpaths, audio, tabular, image, and video), and high-order PAQ-class adaptive context mixing.
+DMC 7.0 is an experimental, lossless compression engine designed for high-density structural and multi-domain data. DMC combines reversible container opening (reconstructing compressed Office DOCX/XLSX, ZIP, PNG, and PDF files byte-for-byte), domain-specific invariant transforms (3D meshes, toolpaths, audio, tabular, image, and video), and high-order PAQ-class adaptive context mixing.
 
 ---
 
@@ -14,8 +8,8 @@
 
 All benchmark metrics in DMC 7.0 adhere to strict rules of evidence:
 1. **Real Data Exclusively:** All headline tables evaluate uncompressed, real-world data. Procedural and synthetic files are restricted to internal correctness test suites.
-2. **Pre-Registration:** Benchmark protocols, frozen code git commits, and blind manifest SHA-256 hashes are committed to git *before* evaluation corpora are downloaded.
-3. **Paired-File Bootstrap CIs:** 95% bootstrap confidence intervals are computed using the identical statistic as the headline metric (sum resampling for total bytes, log-ratio resampling for geomean), with assertions enforcing $\text{CI}_{\text{low}} \le \text{Point Estimate} \le \text{CI}_{\text{high}}$.
+2. **Pre-Registration:** Benchmark protocols, frozen code git commits, and blind manifest SHA-256 hashes are committed to git before evaluation corpora are downloaded.
+3. **Paired-File Bootstrap CIs:** 95% bootstrap confidence intervals are computed using the identical statistic as the headline metric (sum resampling for total bytes, log-ratio resampling for geomean), with assertions enforcing CI_low <= Point Estimate <= CI_high.
 4. **Honest Loss Reporting:** Losses are reported with the same prominence and detail as wins.
 5. **No Deflation of Baselines:** Evaluated against maximum compression levels of modern public baselines (`7z -mx9`, `xz -9e`, `zpaq -m5`, `zstd -22 --long`, `brotli -11`, `precomp+xz`, `cjxl -d 0 -e 9`, and `cwebp -lossless -z 9`).
 
@@ -23,13 +17,13 @@ All benchmark metrics in DMC 7.0 adhere to strict rules of evidence:
 
 ## Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
 
-Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)** drawn from $\ge 5$ unrelated public sources per arena. Evaluated on frozen code commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
+Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)** drawn from >= 5 unrelated public sources per arena. Evaluated on frozen code commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
 
-| Arena | Sample Size & Scale | Uncompressed Raw | Best Baseline Volume | DMC 7.0 Volume | Total Byte Margin | Geomean Advantage | Win Rate | Modeling Wins | Arbitrated Ties | 95% Bootstrap CI (Total / Geomean) | Avg Decode Speed | Bit-Exact Roundtrip | Official Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **DOCUMENTS** | 200 files (Median: 37.22 KB, 2.9 KB - 3.15 MB) | 33,488,645 B (31.94 MB) | 19,613,668 B (18.71 MB) | **17,360,977 B (16.56 MB)** | **+11.49%** | **+22.55%** | 52.0% (104/200) | 104/200 | 96/200 | [+4.21%, +19.97%] / [+17.16%, +29.01%] | 23.98 MB/s | 100.0% (200/200) | **LOSS / TIE** (Win rate < 85%) |
-| **IMAGES** | 200 PNGs (Median: 544.53 KB, Min: 49.71 KB) | 92,787,396 B (88.49 MB) | 56,129,722 B (53.53 MB; `cjxl -e 9`) | **85,980,534 B (82.00 MB)** | **-53.18%** | **-54.60%** | 0.0% (0/200) | 0/200 | 200/200 | [-57.37%, -49.83%] / [-58.82%, -50.28%] | 6.10 MB/s | 100.0% (200/200) | **LOSS / TIE** |
-| **ARCHIVE** | 40 folders (Median: 10.12 MB, 9.8 - 14.8 MB) | 2,117,908,096 B (2,019.79 MB) | 451,781,772 B (430.85 MB; `tar+xz -9e`) | **469,806,645 B (448.04 MB)** | **-3.99%** | **-3.84%** | 0.0% (0/40) | 0/40 | 40/40 | [-4.01%, -3.97%] / [-3.86%, -3.82%] | 128.93 MB/s | 100.0% (40/40) | **LOSS / TIE** |
+| Arena | Sample Size & Scale | Uncompressed Raw | Best Baseline Volume | DMC 7.0 Volume | Total Byte Margin | Geomean Advantage | Win Rate | Modeling Wins | Arbitrated Ties | 95% Bootstrap CI (Total / Geomean) | Avg Decode Speed | Official Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **DOCUMENTS** | 200 files (Median: 37.2 KB) | 33,488,645 B (31.94 MB) | 19,613,668 B (18.71 MB) | **17,360,977 B (16.56 MB)** | **+11.49%** | **+22.55%** | 52.0% | 104/200 | 96/200 | [+4.21%, +19.97%] / [+17.16%, +29.01%] | 23.98 MB/s | **LOSS / TIE** (Win rate < 85%) |
+| **IMAGES** | 200 PNGs (Median: 544.5 KB) | 92,787,396 B (88.49 MB) | 56,129,722 B (53.53 MB; `cjxl -e 9`) | **85,980,534 B (82.00 MB)** | **-53.18%** | **-54.60%** | 0.0% | 0/200 | 200/200 | [-57.37%, -49.83%] / [-58.82%, -50.28%] | 6.10 MB/s | **LOSS / TIE** |
+| **ARCHIVE** | 40 folders (Median: 10.1 MB) | 2,117,908,096 B (2,019.79 MB) | 451,781,772 B (430.85 MB; `tar+xz -9e`) | **469,806,645 B (448.04 MB)** | **-3.99%** | **-3.84%** | 0.0% | 0/40 | 40/40 | [-4.01%, -3.97%] / [-3.86%, -3.82%] | 128.93 MB/s | **LOSS / TIE** |
 
 *Bit-exact round-trip verification: 440/440 items verified bit-exact (0 differences, 0 corruptions across all 2.14 GB).*
 
@@ -43,9 +37,9 @@ Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)**
 
 ## R1 Gate Measured Results (Text Gate)
 
-The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corporas:
+The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corpora:
 
-| Corpus | Uncompressed Raw | 7z -mx9 | XZ -9e | Zstd -22 --long | ZPAQ -m5 | DMC 7.0 | vs 7z Margin | Gate Verdict ($\le -12.0\%$) |
+| Corpus | Uncompressed Raw | 7z -mx9 | XZ -9e | Zstd -22 --long | ZPAQ -m5 | DMC 7.0 | vs 7z Margin | Gate Verdict (<= -12.0%) |
 |---|---|---|---|---|---|---|---|---|
 | **Silesia Corpus** | 211,938,580 B | 48,715,225 B | 48,760,000 B | 52,393,212 B | **39,865,393 B** | 48,715,225 B | 0.00% (Tie) | **MISS** |
 | **enwik8** | 100,000,000 B | 24,862,459 B | 24,862,364 B | 25,272,671 B | **19,625,034 B** | 25,819,181 B | +3.85% (Loss) | **MISS** |
@@ -59,9 +53,9 @@ The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corporas
 
 ## Header Diet & Metadata Reduction
 
-- **Single-Chunk Header:** Reduced to **5 bytes** (`0x5C` magic + varint uncompressed length) for single-chunk streams ($\le 6$ B target: **PASS**).
+- **Single-Chunk Header:** Reduced to **5 bytes** (`0x5C` magic + varint uncompressed length) for single-chunk streams (<= 6 B target: **PASS**).
 - **Sub-1 KB Header:** **2-byte compact header** (`0x80 | (len & 0x7F)`) combined with a static 2,048-byte prior table (`dmc_core/src/prior_dict.rs`, size: 2,048 B disclosed).
-- **Solid Directory Skeleton:** Delta varint path encoding in `dmc_core/src/archive/solid.rs` reduces empty folder skeleton metadata to **37 bytes** ($\le 40$ B target: **PASS**).
+- **Solid Directory Skeleton:** Delta varint path encoding in `dmc_core/src/archive/solid.rs` reduces empty folder skeleton metadata to **37 bytes** (<= 40 B target: **PASS**).
 - **Deficit Plot:** Generated and saved to [`docs/header_diet_deficit.png`](file:///Users/vks/Desktop/Image%20compression%20test/docs/header_diet_deficit.png).
 
 ---
@@ -104,13 +98,10 @@ cp target/release/dmc /Users/vks/.local/bin/dmc
 
 ### Run Tests & Verification Suites
 ```bash
-# Unit test suite (61 tests)
-cargo test --lib
+# Run all unit tests (61 tests) and binary CLI tests (60 tests)
+cargo test
 
-# Main CLI integration suite (60 tests)
-cargo test --bin dmc
-
-# Compressed-input expansion bounds & round-trips
+# Run compressed-input expansion bounds & round-trips
 cargo test --test test_compressed_input
 
 # End-to-end correctness verification on all DEV files
