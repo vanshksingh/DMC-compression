@@ -1,7 +1,5 @@
 # `dmc_core` — Dynamic Multidimensional Compression Engine
 
-**Author / Lead Researcher:** vanshksingh  
-
 `dmc_core` is the core library implementation of DMC 7.0, an experimental multi-domain lossless compression system implemented in Rust.
 
 ---

@@ -1,6 +1,5 @@
 # DMC 7.0 Architectural Limitations & Engineering Trade-Offs
 
-**Author / Lead Researcher:** vanshksingh  
 **Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
 **Status:** Frozen Production Benchmark (`dmc-v7-research` branch)  
 **Date:** November 2026  

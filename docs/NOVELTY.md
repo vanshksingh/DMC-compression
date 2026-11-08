@@ -1,6 +1,5 @@
 # DMC 7.0: Algorithmic Novelty & Prior Art Analysis
 
-**Author / Lead Researcher:** vanshksingh  
 **Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
 **Research Branch:** `dmc-v7-research`  
 **Date:** November 2026  

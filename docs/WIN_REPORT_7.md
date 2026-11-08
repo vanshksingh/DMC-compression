@@ -1,6 +1,5 @@
 # DMC 7.0 Official Frozen Blind Benchmark & Arena Report
 
-**Author / Lead Researcher:** vanshksingh  
 **Date:** November 2026  
 **Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
 **Research Branch:** `dmc-v7-research`  

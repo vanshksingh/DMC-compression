@@ -3,7 +3,6 @@
 **Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
 **Research Branch:** `dmc-v7-research`  
 **Date:** November 2026  
-**Auditor:** vanshksingh  
 **Scope:** Evidentiary verification, claim retractions, memory safety audits, dependency disclosures, and bootstrap statistical validation.  
 
 ---

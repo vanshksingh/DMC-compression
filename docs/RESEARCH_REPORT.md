@@ -1,7 +1,6 @@
 # DMC 7.0: Dynamic Multidimensional Compression
 ## Comprehensive Research Report: Reversible Container Opening, Multi-Domain Invariant Transforms, and Adaptive Context Mixing
 
-**Author:** vanshksingh  
 **Date:** November 2026  
 **Status:** Completed Frozen Blind Benchmark & Empirical Analysis (`dmc-v7-research` branch)  
 
