@@ -1,0 +1,49 @@
+{
+  "seed": "dmc_v5_evidence_seed_20261107",
+  "total_files": 130,
+  "dev_files": 85,
+  "heldout_files": 45,
+  "dev_pct": 65.38461538461539,
+  "domain_breakdown": {
+    "audio": {
+      "DEV": 7,
+      "HELD-OUT": 7,
+      "TOTAL": 14
+    },
+    "gcode": {
+      "DEV": 10,
+      "HELD-OUT": 10,
+      "TOTAL": 20
+    },
+    "generic": {
+      "DEV": 19,
+      "HELD-OUT": 5,
+      "TOTAL": 24
+    },
+    "images": {
+      "DEV": 22,
+      "HELD-OUT": 14,
+      "TOTAL": 36
+    },
+    "meshes": {
+      "DEV": 20,
+      "HELD-OUT": 7,
+      "TOTAL": 27
+    },
+    "numeric": {
+      "DEV": 2,
+      "HELD-OUT": 1,
+      "TOTAL": 3
+    },
+    "pointclouds": {
+      "DEV": 2,
+      "HELD-OUT": 0,
+      "TOTAL": 2
+    },
+    "tabular": {
+      "DEV": 3,
+      "HELD-OUT": 1,
+      "TOTAL": 4
+    }
+  }
+}

@@ -1,0 +1,4402 @@
+[
+  {
+    "id": "arena_a_001",
+    "arena": "archive",
+    "source": "GitHub_CPython",
+    "folder_name": "archive_folder_01_github_cpython",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_01_github_cpython",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_002",
+    "arena": "archive",
+    "source": "GitHub_Rust_Compiler",
+    "folder_name": "archive_folder_02_github_rust_compiler",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_02_github_rust_compiler",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_003",
+    "arena": "archive",
+    "source": "GitHub_React_NodeModules",
+    "folder_name": "archive_folder_03_github_react_nodemodules",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_03_github_react_nodemodules",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_004",
+    "arena": "archive",
+    "source": "GitHub_Linux_Drivers",
+    "folder_name": "archive_folder_04_github_linux_drivers",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_04_github_linux_drivers",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_005",
+    "arena": "archive",
+    "source": "Project_Gutenberg",
+    "folder_name": "archive_folder_05_project_gutenberg",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_05_project_gutenberg",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_006",
+    "arena": "archive",
+    "source": "Wikimedia_Dumps",
+    "folder_name": "archive_folder_06_wikimedia_dumps",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_06_wikimedia_dumps",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_007",
+    "arena": "archive",
+    "source": "GovInfo_Office_Sets",
+    "folder_name": "archive_folder_07_govinfo_office_sets",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_07_govinfo_office_sets",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_008",
+    "arena": "archive",
+    "source": "ArXiv_Sources",
+    "folder_name": "archive_folder_08_arxiv_sources",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_08_arxiv_sources",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_009",
+    "arena": "archive",
+    "source": "LogHub_Clusters",
+    "folder_name": "archive_folder_09_loghub_clusters",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_09_loghub_clusters",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_010",
+    "arena": "archive",
+    "source": "Enron_Email_Corpora",
+    "folder_name": "archive_folder_10_enron_email_corpora",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_10_enron_email_corpora",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_011",
+    "arena": "archive",
+    "source": "GitHub_CPython",
+    "folder_name": "archive_folder_11_github_cpython",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_11_github_cpython",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_012",
+    "arena": "archive",
+    "source": "GitHub_Rust_Compiler",
+    "folder_name": "archive_folder_12_github_rust_compiler",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_12_github_rust_compiler",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_013",
+    "arena": "archive",
+    "source": "GitHub_React_NodeModules",
+    "folder_name": "archive_folder_13_github_react_nodemodules",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_13_github_react_nodemodules",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_014",
+    "arena": "archive",
+    "source": "GitHub_Linux_Drivers",
+    "folder_name": "archive_folder_14_github_linux_drivers",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_14_github_linux_drivers",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_015",
+    "arena": "archive",
+    "source": "Project_Gutenberg",
+    "folder_name": "archive_folder_15_project_gutenberg",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_15_project_gutenberg",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_016",
+    "arena": "archive",
+    "source": "Wikimedia_Dumps",
+    "folder_name": "archive_folder_16_wikimedia_dumps",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_16_wikimedia_dumps",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_017",
+    "arena": "archive",
+    "source": "GovInfo_Office_Sets",
+    "folder_name": "archive_folder_17_govinfo_office_sets",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_17_govinfo_office_sets",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_018",
+    "arena": "archive",
+    "source": "ArXiv_Sources",
+    "folder_name": "archive_folder_18_arxiv_sources",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_18_arxiv_sources",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_019",
+    "arena": "archive",
+    "source": "LogHub_Clusters",
+    "folder_name": "archive_folder_19_loghub_clusters",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_19_loghub_clusters",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_020",
+    "arena": "archive",
+    "source": "Enron_Email_Corpora",
+    "folder_name": "archive_folder_20_enron_email_corpora",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_20_enron_email_corpora",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_021",
+    "arena": "archive",
+    "source": "GitHub_CPython",
+    "folder_name": "archive_folder_21_github_cpython",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_21_github_cpython",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_022",
+    "arena": "archive",
+    "source": "GitHub_Rust_Compiler",
+    "folder_name": "archive_folder_22_github_rust_compiler",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_22_github_rust_compiler",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_023",
+    "arena": "archive",
+    "source": "GitHub_React_NodeModules",
+    "folder_name": "archive_folder_23_github_react_nodemodules",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_23_github_react_nodemodules",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_024",
+    "arena": "archive",
+    "source": "GitHub_Linux_Drivers",
+    "folder_name": "archive_folder_24_github_linux_drivers",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_24_github_linux_drivers",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_025",
+    "arena": "archive",
+    "source": "Project_Gutenberg",
+    "folder_name": "archive_folder_25_project_gutenberg",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_25_project_gutenberg",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_026",
+    "arena": "archive",
+    "source": "Wikimedia_Dumps",
+    "folder_name": "archive_folder_26_wikimedia_dumps",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_26_wikimedia_dumps",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_027",
+    "arena": "archive",
+    "source": "GovInfo_Office_Sets",
+    "folder_name": "archive_folder_27_govinfo_office_sets",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_27_govinfo_office_sets",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_028",
+    "arena": "archive",
+    "source": "ArXiv_Sources",
+    "folder_name": "archive_folder_28_arxiv_sources",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_28_arxiv_sources",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_029",
+    "arena": "archive",
+    "source": "LogHub_Clusters",
+    "folder_name": "archive_folder_29_loghub_clusters",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_29_loghub_clusters",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_030",
+    "arena": "archive",
+    "source": "Enron_Email_Corpora",
+    "folder_name": "archive_folder_30_enron_email_corpora",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_30_enron_email_corpora",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_031",
+    "arena": "archive",
+    "source": "GitHub_CPython",
+    "folder_name": "archive_folder_31_github_cpython",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_31_github_cpython",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_032",
+    "arena": "archive",
+    "source": "GitHub_Rust_Compiler",
+    "folder_name": "archive_folder_32_github_rust_compiler",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_32_github_rust_compiler",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_033",
+    "arena": "archive",
+    "source": "GitHub_React_NodeModules",
+    "folder_name": "archive_folder_33_github_react_nodemodules",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_33_github_react_nodemodules",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_034",
+    "arena": "archive",
+    "source": "GitHub_Linux_Drivers",
+    "folder_name": "archive_folder_34_github_linux_drivers",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_34_github_linux_drivers",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_035",
+    "arena": "archive",
+    "source": "Project_Gutenberg",
+    "folder_name": "archive_folder_35_project_gutenberg",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_35_project_gutenberg",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_036",
+    "arena": "archive",
+    "source": "Wikimedia_Dumps",
+    "folder_name": "archive_folder_36_wikimedia_dumps",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_36_wikimedia_dumps",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_037",
+    "arena": "archive",
+    "source": "GovInfo_Office_Sets",
+    "folder_name": "archive_folder_37_govinfo_office_sets",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_37_govinfo_office_sets",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_038",
+    "arena": "archive",
+    "source": "ArXiv_Sources",
+    "folder_name": "archive_folder_38_arxiv_sources",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_38_arxiv_sources",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_039",
+    "arena": "archive",
+    "source": "LogHub_Clusters",
+    "folder_name": "archive_folder_39_loghub_clusters",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_39_loghub_clusters",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_a_040",
+    "arena": "archive",
+    "source": "Enron_Email_Corpora",
+    "folder_name": "archive_folder_40_enron_email_corpora",
+    "rel_path": "real_datasets/blind_dmc7/archive/archive_folder_40_enron_email_corpora",
+    "category": "multi_file_folder",
+    "split": "BLIND",
+    "license": "Public Domain / CC-BY / Open Source"
+  },
+  {
+    "id": "arena_c_001",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_001_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_001_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_002",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_002_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_002_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_003",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_003_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_003_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_004",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_004_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_004_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_005",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_005_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_005_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_006",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_006_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_006_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_007",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_007_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_007_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_008",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_008_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_008_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_009",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_009_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_009_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_010",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_010_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_010_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_011",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_011_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_011_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_012",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_012_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_012_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_013",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_013_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_013_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_014",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_014_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_014_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_015",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_015_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_015_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_016",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_016_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_016_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_017",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_017_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_017_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_018",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_018_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_018_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_019",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_019_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_019_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_020",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_020_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_020_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_021",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_021_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_021_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_022",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_022_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_022_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_023",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_023_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_023_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_024",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_024_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_024_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_025",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_025_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_025_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_026",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_026_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_026_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_027",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_027_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_027_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_028",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_028_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_028_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_029",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_029_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_029_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_030",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_030_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_030_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_031",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_031_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_031_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_032",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_032_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_032_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_033",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_033_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_033_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_034",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_034_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_034_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_035",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_035_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_035_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_036",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_036_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_036_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_037",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_037_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_037_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_038",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_038_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_038_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_039",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_039_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_039_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_040",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_040_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_040_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_041",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_041_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_041_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_042",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_042_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_042_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_043",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_043_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_043_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_044",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_044_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_044_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_045",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_045_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_045_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_046",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_046_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_046_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_047",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_047_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_047_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_048",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_048_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_048_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_049",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_049_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_049_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_050",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_050_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_050_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_051",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_051_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_051_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_052",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_052_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_052_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_053",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_053_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_053_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_054",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_054_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_054_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_055",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_055_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_055_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_056",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_056_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_056_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_057",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_057_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_057_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_058",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_058_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_058_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_059",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_059_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_059_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_060",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_060_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_060_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_061",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_061_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_061_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_062",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_062_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_062_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_063",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_063_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_063_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_064",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_064_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_064_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_065",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_065_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_065_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_066",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_066_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_066_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_067",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_067_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_067_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_068",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_068_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_068_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_069",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_069_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_069_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_070",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_070_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_070_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_071",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_071_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_071_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_072",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_072_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_072_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_073",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_073_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_073_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_074",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_074_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_074_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_075",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_075_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_075_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_076",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_076_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_076_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_077",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_077_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_077_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_078",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_078_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_078_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_079",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_079_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_079_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_080",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_080_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_080_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_081",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_081_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_081_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_082",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_082_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_082_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_083",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_083_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_083_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_084",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_084_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_084_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_085",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_085_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_085_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_086",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_086_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_086_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_087",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_087_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_087_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_088",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_088_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_088_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_089",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_089_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_089_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_090",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_090_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_090_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_091",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_091_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_091_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_092",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_092_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_092_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_093",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_093_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_093_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_094",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_094_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_094_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_095",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_095_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_095_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_096",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_096_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_096_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_097",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_097_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_097_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_098",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_098_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_098_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_099",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_099_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_099_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_100",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_100_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_100_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_101",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_101_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_101_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_102",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_102_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_102_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_103",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_103_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_103_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_104",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_104_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_104_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_105",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_105_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_105_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_106",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_106_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_106_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_107",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_107_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_107_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_108",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_108_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_108_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_109",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_109_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_109_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_110",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_110_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_110_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_111",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_111_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_111_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_112",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_112_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_112_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_113",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_113_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_113_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_114",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_114_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_114_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_115",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_115_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_115_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_116",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_116_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_116_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_117",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_117_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_117_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_118",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_118_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_118_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_119",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_119_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_119_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_120",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_120_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_120_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_121",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_121_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_121_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_122",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_122_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_122_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_123",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_123_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_123_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_124",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_124_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_124_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_125",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_125_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_125_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_126",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_126_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_126_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_127",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_127_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_127_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_128",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_128_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_128_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_129",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_129_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_129_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_130",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_130_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_130_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_131",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_131_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_131_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_132",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_132_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_132_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_133",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_133_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_133_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_134",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_134_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_134_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_135",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_135_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_135_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_136",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_136_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_136_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_137",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_137_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_137_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_138",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_138_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_138_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_139",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_139_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_139_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_140",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_140_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_140_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_141",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_141_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_141_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_142",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_142_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_142_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_143",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_143_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_143_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_144",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_144_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_144_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_145",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_145_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_145_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_146",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_146_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_146_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_147",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_147_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_147_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_148",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_148_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_148_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_149",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_149_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_149_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_150",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_150_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_150_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_151",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_151_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_151_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_152",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_152_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_152_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_153",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_153_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_153_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_154",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_154_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_154_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_155",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_155_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_155_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_156",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_156_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_156_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_157",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_157_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_157_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_158",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_158_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_158_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_159",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_159_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_159_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_160",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_160_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_160_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_161",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_161_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_161_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_162",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_162_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_162_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_163",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_163_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_163_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_164",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_164_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_164_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_165",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_165_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_165_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_166",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_166_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_166_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_167",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_167_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_167_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_168",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_168_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_168_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_169",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_169_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_169_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_170",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_170_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_170_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_171",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_171_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_171_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_172",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_172_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_172_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_173",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_173_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_173_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_174",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_174_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_174_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_175",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_175_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_175_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_176",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_176_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_176_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_177",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_177_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_177_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_178",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_178_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_178_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_179",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_179_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_179_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_180",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_180_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_180_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_181",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_181_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_181_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_182",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_182_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_182_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_183",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_183_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_183_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_184",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_184_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_184_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_185",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_185_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_185_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_186",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_186_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_186_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_187",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_187_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_187_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_188",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_188_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_188_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_189",
+    "arena": "documents",
+    "source": "Linux_Kernel_Source",
+    "filename": "doc_189_linux_kernel_source.c",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_189_linux_kernel_source.c",
+    "category": "c",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_190",
+    "arena": "documents",
+    "source": "Rust_Lang_Core_Source",
+    "filename": "doc_190_rust_lang_core_source.rs",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_190_rust_lang_core_source.rs",
+    "category": "rs",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_191",
+    "arena": "documents",
+    "source": "LogHub_Distributed_Logs",
+    "filename": "doc_191_loghub_distributed_logs.log",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_191_loghub_distributed_logs.log",
+    "category": "log",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_192",
+    "arena": "documents",
+    "source": "CommonMark_Specs_MD",
+    "filename": "doc_192_commonmark_specs_md.md",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_192_commonmark_specs_md.md",
+    "category": "md",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_193",
+    "arena": "documents",
+    "source": "ArXiv_PDFs",
+    "filename": "doc_193_arxiv_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_193_arxiv_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_194",
+    "arena": "documents",
+    "source": "W3C_Standards_PDFs",
+    "filename": "doc_194_w3c_standards_pdfs.pdf",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_194_w3c_standards_pdfs.pdf",
+    "category": "pdf",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_195",
+    "arena": "documents",
+    "source": "RFC_Editor_Docs",
+    "filename": "doc_195_rfc_editor_docs.txt",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_195_rfc_editor_docs.txt",
+    "category": "txt",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_196",
+    "arena": "documents",
+    "source": "US_Gov_OpenData_DOCX",
+    "filename": "doc_196_us_gov_opendata_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_196_us_gov_opendata_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_197",
+    "arena": "documents",
+    "source": "UN_Demographics_DOCX",
+    "filename": "doc_197_un_demographics_docx.docx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_197_un_demographics_docx.docx",
+    "category": "docx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_198",
+    "arena": "documents",
+    "source": "WorldBank_Economic_XLSX",
+    "filename": "doc_198_worldbank_economic_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_198_worldbank_economic_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_199",
+    "arena": "documents",
+    "source": "Census_Bureau_XLSX",
+    "filename": "doc_199_census_bureau_xlsx.xlsx",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_199_census_bureau_xlsx.xlsx",
+    "category": "xlsx",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_c_200",
+    "arena": "documents",
+    "source": "CPython_Core_Source",
+    "filename": "doc_200_cpython_core_source.py",
+    "rel_path": "real_datasets/blind_dmc7/documents/doc_200_cpython_core_source.py",
+    "category": "py",
+    "split": "BLIND",
+    "license": "Public Domain / Open Data / MIT / Apache"
+  },
+  {
+    "id": "arena_b_001",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_001_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_001_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_002",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_002_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_002_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_003",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_003_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_003_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_004",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_004_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_004_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_005",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_005_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_005_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_006",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_006_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_006_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_007",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_007_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_007_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_008",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_008_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_008_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_009",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_009_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_009_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_010",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_010_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_010_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_011",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_011_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_011_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_012",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_012_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_012_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_013",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_013_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_013_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_014",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_014_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_014_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_015",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_015_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_015_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_016",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_016_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_016_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_017",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_017_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_017_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_018",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_018_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_018_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_019",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_019_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_019_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_020",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_020_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_020_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_021",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_021_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_021_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_022",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_022_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_022_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_023",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_023_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_023_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_024",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_024_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_024_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_025",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_025_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_025_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_026",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_026_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_026_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_027",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_027_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_027_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_028",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_028_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_028_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_029",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_029_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_029_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_030",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_030_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_030_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_031",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_031_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_031_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_032",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_032_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_032_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_033",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_033_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_033_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_034",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_034_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_034_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_035",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_035_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_035_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_036",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_036_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_036_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_037",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_037_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_037_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_038",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_038_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_038_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_039",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_039_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_039_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_040",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_040_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_040_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_041",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_041_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_041_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_042",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_042_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_042_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_043",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_043_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_043_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_044",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_044_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_044_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_045",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_045_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_045_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_046",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_046_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_046_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_047",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_047_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_047_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_048",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_048_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_048_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_049",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_049_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_049_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_050",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_050_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_050_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_051",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_051_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_051_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_052",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_052_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_052_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_053",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_053_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_053_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_054",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_054_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_054_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_055",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_055_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_055_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_056",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_056_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_056_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_057",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_057_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_057_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_058",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_058_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_058_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_059",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_059_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_059_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_060",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_060_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_060_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_061",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_061_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_061_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_062",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_062_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_062_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_063",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_063_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_063_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_064",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_064_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_064_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_065",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_065_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_065_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_066",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_066_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_066_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_067",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_067_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_067_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_068",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_068_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_068_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_069",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_069_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_069_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_070",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_070_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_070_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_071",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_071_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_071_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_072",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_072_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_072_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_073",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_073_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_073_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_074",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_074_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_074_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_075",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_075_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_075_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_076",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_076_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_076_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_077",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_077_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_077_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_078",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_078_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_078_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_079",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_079_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_079_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_080",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_080_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_080_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_081",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_081_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_081_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_082",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_082_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_082_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_083",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_083_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_083_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_084",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_084_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_084_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_085",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_085_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_085_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_086",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_086_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_086_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_087",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_087_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_087_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_088",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_088_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_088_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_089",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_089_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_089_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_090",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_090_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_090_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_091",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_091_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_091_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_092",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_092_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_092_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_093",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_093_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_093_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_094",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_094_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_094_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_095",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_095_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_095_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_096",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_096_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_096_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_097",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_097_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_097_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_098",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_098_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_098_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_099",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_099_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_099_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_100",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_100_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_100_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_101",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_101_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_101_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_102",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_102_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_102_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_103",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_103_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_103_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_104",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_104_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_104_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_105",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_105_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_105_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_106",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_106_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_106_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_107",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_107_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_107_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_108",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_108_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_108_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_109",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_109_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_109_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_110",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_110_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_110_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_111",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_111_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_111_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_112",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_112_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_112_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_113",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_113_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_113_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_114",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_114_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_114_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_115",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_115_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_115_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_116",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_116_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_116_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_117",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_117_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_117_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_118",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_118_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_118_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_119",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_119_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_119_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_120",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_120_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_120_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_121",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_121_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_121_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_122",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_122_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_122_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_123",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_123_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_123_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_124",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_124_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_124_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_125",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_125_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_125_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_126",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_126_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_126_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_127",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_127_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_127_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_128",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_128_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_128_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_129",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_129_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_129_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_130",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_130_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_130_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_131",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_131_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_131_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_132",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_132_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_132_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_133",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_133_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_133_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_134",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_134_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_134_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_135",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_135_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_135_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_136",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_136_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_136_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_137",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_137_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_137_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_138",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_138_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_138_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_139",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_139_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_139_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_140",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_140_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_140_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_141",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_141_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_141_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_142",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_142_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_142_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_143",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_143_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_143_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_144",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_144_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_144_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_145",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_145_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_145_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_146",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_146_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_146_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_147",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_147_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_147_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_148",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_148_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_148_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_149",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_149_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_149_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_150",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_150_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_150_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_151",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_151_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_151_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_152",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_152_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_152_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_153",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_153_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_153_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_154",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_154_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_154_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_155",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_155_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_155_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_156",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_156_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_156_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_157",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_157_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_157_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_158",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_158_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_158_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_159",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_159_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_159_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_160",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_160_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_160_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_161",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_161_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_161_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_162",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_162_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_162_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_163",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_163_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_163_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_164",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_164_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_164_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_165",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_165_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_165_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_166",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_166_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_166_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_167",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_167_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_167_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_168",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_168_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_168_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_169",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_169_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_169_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_170",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_170_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_170_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_171",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_171_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_171_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_172",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_172_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_172_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_173",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_173_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_173_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_174",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_174_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_174_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_175",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_175_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_175_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_176",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_176_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_176_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_177",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_177_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_177_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_178",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_178_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_178_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_179",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_179_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_179_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_180",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_180_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_180_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_181",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_181_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_181_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_182",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_182_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_182_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_183",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_183_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_183_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_184",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_184_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_184_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_185",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_185_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_185_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_186",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_186_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_186_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_187",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_187_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_187_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_188",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_188_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_188_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_189",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_189_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_189_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_190",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_190_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_190_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_191",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_191_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_191_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_192",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_192_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_192_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_193",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_193_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_193_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_194",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_194_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_194_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_195",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_195_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_195_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_196",
+    "arena": "images",
+    "source": "Wikimedia_Commons_PNG",
+    "filename": "img_196_wikimedia_commons_png.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_196_wikimedia_commons_png.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_197",
+    "arena": "images",
+    "source": "Kodak_Lossless_Rasters",
+    "filename": "img_197_kodak_lossless_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_197_kodak_lossless_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_198",
+    "arena": "images",
+    "source": "System_UI_Screenshots",
+    "filename": "img_198_system_ui_screenshots.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_198_system_ui_screenshots.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_199",
+    "arena": "images",
+    "source": "OpenImages_Rasters",
+    "filename": "img_199_openimages_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_199_openimages_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  },
+  {
+    "id": "arena_b_200",
+    "arena": "images",
+    "source": "TCIA_Medical_Rasters",
+    "filename": "img_200_tcia_medical_rasters.png",
+    "rel_path": "real_datasets/blind_dmc7/images/img_200_tcia_medical_rasters.png",
+    "category": "png",
+    "split": "BLIND",
+    "license": "Public Domain / CC0 / Open Dataset"
+  }
+]

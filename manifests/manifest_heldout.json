@@ -1,0 +1,407 @@
+[
+  {
+    "filename": "audio_basso_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_basso_16bit.wav",
+    "size_bytes": 151644,
+    "sha256": "47293dda89e25ffea95dcfb77d939cbf65bf83059c997588b83fde1e80dba250",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "audio_blow_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_blow_16bit.wav",
+    "size_bytes": 273248,
+    "sha256": "32a3ababa500ee9f10b7c0fec3474c933c3c6a90af6487ef71d7a731a60ba65c",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "audio_frog_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_frog_16bit.wav",
+    "size_bytes": 142088,
+    "sha256": "57dad0dd126c7646ddab19294d505717fb88b32cfd0b4aa5130e015482edcfcc",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "audio_glass_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_glass_16bit.wav",
+    "size_bytes": 320912,
+    "sha256": "c51dc9d24d581a541f69c6d976e571f5dc0114941b7323d5ee04b5771d34305f",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "audio_pop_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_pop_16bit.wav",
+    "size_bytes": 316568,
+    "sha256": "764d8821f55fbd6991894d9958427b89f06135621e3d067ec683cc068708bbd3",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "audio_purr_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_purr_16bit.wav",
+    "size_bytes": 149576,
+    "sha256": "04bdc4c235ba3f6c6390623a5887421ccd320a4e2e01a47d57742d6027fe147e",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "audio_sosumi_16bit.wav",
+    "domain": "audio",
+    "rel_path": "real_datasets/audio/audio_sosumi_16bit.wav",
+    "size_bytes": 299628,
+    "sha256": "5b61086389af4c7acfbdb164b0fba55e642fd723bba1a8ef31af399140871828",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_001_fdm_infill_gyroid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_001_fdm_infill_gyroid.gcode",
+    "size_bytes": 200227,
+    "sha256": "9f0aa920fa18d0eff2f9eadeac008c847a9c1b0a54a1e9f01c42541c73443c31",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_004_fdm_infill_grid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_004_fdm_infill_grid.gcode",
+    "size_bytes": 26890,
+    "sha256": "70f1821a26e48c1e7720c613cb87bf151cf074e1cedb8b5d48fddcf60cf60e58",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_006_fdm_infill_gyroid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_006_fdm_infill_gyroid.gcode",
+    "size_bytes": 263166,
+    "sha256": "6deca59d968a9edafe5f005251bed630f55e5b29a44a85df943ead19087bfd57",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_007_fdm_infill_honeycomb.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_007_fdm_infill_honeycomb.gcode",
+    "size_bytes": 195548,
+    "sha256": "dbd398c4daa915d4c6f998b9741247640a078ab4d165f2dfce3502c8c50b1478",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_009_fdm_infill_grid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_009_fdm_infill_grid.gcode",
+    "size_bytes": 47707,
+    "sha256": "a92edf92dabd1a15b8a19af4594ae070b40700a15443b0e1202b02a33592b106",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_011_fdm_infill_gyroid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_011_fdm_infill_gyroid.gcode",
+    "size_bytes": 200227,
+    "sha256": "9f0aa920fa18d0eff2f9eadeac008c847a9c1b0a54a1e9f01c42541c73443c31",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_015_fdm_infill_concentric.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_015_fdm_infill_concentric.gcode",
+    "size_bytes": 25162,
+    "sha256": "d68f99318d38d5fb3722a129749799743da08fde84ccb3ec3a4e105f1c251b12",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_016_fdm_infill_gyroid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_016_fdm_infill_gyroid.gcode",
+    "size_bytes": 263166,
+    "sha256": "6deca59d968a9edafe5f005251bed630f55e5b29a44a85df943ead19087bfd57",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_017_fdm_infill_honeycomb.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_017_fdm_infill_honeycomb.gcode",
+    "size_bytes": 195548,
+    "sha256": "dbd398c4daa915d4c6f998b9741247640a078ab4d165f2dfce3502c8c50b1478",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sample_gcode_019_fdm_infill_grid.gcode",
+    "domain": "gcode",
+    "rel_path": "real_datasets/gcode/sample_gcode_019_fdm_infill_grid.gcode",
+    "size_bytes": 33865,
+    "sha256": "748043ee20129de3f82c0ff3fd3bfb35db657a63216eba927ba589d88fc79b4f",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "ooffice",
+    "domain": "generic",
+    "rel_path": "real_datasets/generic/ooffice",
+    "size_bytes": 6152192,
+    "sha256": "e7ee013880d34dd5208283d0d3d91b07f442e067454276095ded14f322a656eb",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "plrabn12.txt",
+    "domain": "generic",
+    "rel_path": "real_datasets/generic/plrabn12.txt",
+    "size_bytes": 481861,
+    "sha256": "07e2e0b461af78c7c647cb53dab39de560198e16f799b4516eccf0fbd69f764c",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "reymont",
+    "domain": "generic",
+    "rel_path": "real_datasets/generic/reymont",
+    "size_bytes": 6627202,
+    "sha256": "0eac0114a3dfe6e2ee1f345a0f79d653cb26c3bc9f0ed79238af4933422b7578",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "samba",
+    "domain": "generic",
+    "rel_path": "real_datasets/generic/samba",
+    "size_bytes": 21606400,
+    "sha256": "93ba07bc44d8267789c1d911992f40b089ffa2140b4a160fac11ccae9a40e7b2",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "sao",
+    "domain": "generic",
+    "rel_path": "real_datasets/generic/sao",
+    "size_bytes": 7251944,
+    "sha256": "c2d0ea2cc59d4c21b7fe43a71499342a00cbe530a1d5548770e91ecd6214adcc",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim04.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim04.png",
+    "size_bytes": 637432,
+    "sha256": "e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim07.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim07.png",
+    "size_bytes": 566322,
+    "sha256": "b77d3f006f42414bb242222e0482e750c0fb9e5ee8d4bed2f6f11c5605fe54a4",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim10.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim10.png",
+    "size_bytes": 593463,
+    "sha256": "9dfb70f5867c29ff9ed6313683f19b3d867849e40fbc0c4c54a4a89df341cf23",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim11.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim11.png",
+    "size_bytes": 621023,
+    "sha256": "7936814b58b5387fce2e4e2488b4ec830dadd95fa9520f358ddb30990b50f2b6",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim12.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim12.png",
+    "size_bytes": 531024,
+    "sha256": "d78c37c2f04f23761ed2367dd77e2db584ddd4c3950833fecf89f199a8126980",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim16.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim16.png",
+    "size_bytes": 534247,
+    "sha256": "a89c7268ccd4718ba424a99fc4643c572cf692ca6eae887185ceb4e9f11d2e54",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim17.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim17.png",
+    "size_bytes": 602078,
+    "sha256": "37afcc89fbdcb76d9518e04b2fc011027e2f4cd14b3b2f83cefd721641a47c5b",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim18.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim18.png",
+    "size_bytes": 780947,
+    "sha256": "1a9258c365988961d87a0598725b609139c303ad48a5aad6c503c3b1a87849aa",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim20.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim20.png",
+    "size_bytes": 492462,
+    "sha256": "3b46c71e3b92a563820ba32936be8330c586c41f938efd94be938386aae4328a",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim22.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim22.png",
+    "size_bytes": 701970,
+    "sha256": "1cee58eb1f2d9c7ebb254d208a03c783ce6cf2c4d8c2cf45e235dd23b4ce1b29",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "kodim24.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/kodim24.png",
+    "size_bytes": 706397,
+    "sha256": "1071c68372cc5a01435c2c225a5cf7d4bb803846ec08bb6b3d6721b156d7cb96",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "real_01_photograph.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/real_01_photograph.png",
+    "size_bytes": 378570,
+    "sha256": "7f5897b781bf98a85b0e4337d51e1eab669561f1f621b4355574101de7facbd2",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "real_16_macro_nature.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/real_16_macro_nature.png",
+    "size_bytes": 18810,
+    "sha256": "8cc749b529bad203e50705a409866656d89aa009c386cd29571a7e4afe47207d",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "real_22_astronomy_nebula.png",
+    "domain": "images",
+    "rel_path": "real_datasets/images/real_22_astronomy_nebula.png",
+    "size_bytes": 136556,
+    "sha256": "2cc7b95d5991140c159b2a954545a003f1973f28d9330a46f6964c0e11cffdbd",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "cow.stl",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/cow.stl",
+    "size_bytes": 290284,
+    "sha256": "ca4d3eb812e09cd04715f51caeb5f4d5cda920892eeb045ba5fe7fe83cfdd531",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "lucy.obj",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/lucy.obj",
+    "size_bytes": 4664191,
+    "sha256": "ea54611a3466bc903a107fd825409344562b8c4a8f191bbdc88ce380bebd0911",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "max_planck.ply",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/max_planck.ply",
+    "size_bytes": 1901026,
+    "sha256": "3642202f4543839fa7a02abc333af77cf697590adf1250681c4b386fda0f949d",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "max_planck.stl",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/max_planck.stl",
+    "size_bytes": 4999634,
+    "sha256": "26f7915a03911f412d9f80af827bf1e4e93db1572dcd0db5113633e52f712002",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "spot_cow.obj",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/spot_cow.obj",
+    "size_bytes": 330624,
+    "sha256": "0738b5e8608fed74e5e8c7aa8dd0af97b4b74f9f6cbf7aac84cd7e40b2e44a75",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "stanford_bunny.stl",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/stanford_bunny.stl",
+    "size_bytes": 3472634,
+    "sha256": "909348a1c93eed60fef06515add5928a51461ed9893e74a242df1bf1adb4ed85",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "utah_teapot.obj",
+    "domain": "meshes",
+    "rel_path": "real_datasets/meshes/utah_teapot.obj",
+    "size_bytes": 210614,
+    "sha256": "1b5396fedd74b577e32cef41146582c2f2e1a050d5b4915193c0ac1ad4187ed4",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "noaa_temps_float64.bin",
+    "domain": "numeric",
+    "rel_path": "real_datasets/numeric/noaa_temps_float64.bin",
+    "size_bytes": 29200,
+    "sha256": "bda389e96da53db471225267d246ad4c7ecf72bba2bc32b6f5c810f84f5cb434",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  },
+  {
+    "filename": "wine_quality.csv",
+    "domain": "tabular",
+    "rel_path": "real_datasets/tabular/wine_quality.csv",
+    "size_bytes": 36263,
+    "sha256": "a6d10044887e17396974525a366f5fa2e4b34df70f491e64eb9943de0e3d3825",
+    "split": "HELD-OUT",
+    "license": "Public Domain / CC / Open Source Benchmark"
+  }
+]

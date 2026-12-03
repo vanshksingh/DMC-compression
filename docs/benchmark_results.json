@@ -1,159 +1,250 @@
 {
-  "aggregate": {
-    "raw_size": 9175040,
-    "png_size": 1858023,
-    "webp_size": 1509374,
-    "dmc_size": 1842910,
-    "dmc_ratio": 4.978561080031038,
-    "gain_vs_png": 0.8133914381038341,
-    "all_exact": true,
-    "total_enc_time_ms": 1302.6220833417028,
-    "total_dec_time_ms": 75.53928985726088
-  },
+  "total_raw": 18874368,
+  "total_png": 2081292,
+  "total_webp": 1631886,
+  "total_dmc": 1818176,
+  "overall_gain_vs_png": 12.641955093278598,
+  "dmc_overall_ratio": 10.38093561899398,
   "per_image": [
     {
       "name": "01_photograph.png",
       "raw_size": 786432,
       "png_size": 378570,
       "webp_size": 352676,
-      "dmc_size": 423750,
-      "dmc_ratio": 1.8558867256637168,
-      "gain_vs_png": -11.934384658055313,
-      "exact": true,
-      "enc_ms": 116.16291699465364,
-      "dec_ms": 7.807792047969997
+      "dmc_size": 379385,
+      "dmc_ratio": 2.0729127403561027,
+      "gain_vs_png": -0.2152838312597406,
+      "match": true
     },
     {
       "name": "02_digital_illustration.png",
       "raw_size": 786432,
       "png_size": 86454,
       "webp_size": 57368,
-      "dmc_size": 81201,
-      "dmc_ratio": 9.68500387926257,
-      "gain_vs_png": 6.076063571379,
-      "exact": true,
-      "enc_ms": 184.47170802392066,
-      "dec_ms": 6.733332993462682
+      "dmc_size": 74848,
+      "dmc_ratio": 10.507054296707995,
+      "gain_vs_png": 13.424480070326418,
+      "match": true
     },
     {
       "name": "03_anime_artwork.png",
       "raw_size": 786432,
       "png_size": 5405,
       "webp_size": 2444,
-      "dmc_size": 4490,
-      "dmc_ratio": 175.15189309576837,
-      "gain_vs_png": 16.92876965772433,
-      "exact": true,
-      "enc_ms": 39.32737500872463,
-      "dec_ms": 4.474332905374467
+      "dmc_size": 3474,
+      "dmc_ratio": 226.37651122625215,
+      "gain_vs_png": 35.726179463459765,
+      "match": true
     },
     {
       "name": "04_screenshot.png",
       "raw_size": 786432,
       "png_size": 24855,
       "webp_size": 7228,
-      "dmc_size": 21581,
-      "dmc_ratio": 36.440943422454936,
-      "gain_vs_png": 13.172399919533293,
-      "exact": true,
-      "enc_ms": 33.69437507353723,
-      "dec_ms": 5.342707969248295
+      "dmc_size": 11672,
+      "dmc_ratio": 67.3776559287183,
+      "gain_vs_png": 53.03962985314826,
+      "match": true
     },
     {
       "name": "05_text_heavy.png",
       "raw_size": 786432,
       "png_size": 24880,
       "webp_size": 10550,
-      "dmc_size": 21741,
-      "dmc_ratio": 36.17276114254174,
-      "gain_vs_png": 12.616559485530546,
-      "exact": true,
-      "enc_ms": 37.42170799523592,
-      "dec_ms": 5.679540918208659
+      "dmc_size": 17241,
+      "dmc_ratio": 45.61405950930921,
+      "gain_vs_png": 30.70337620578778,
+      "match": true
     },
     {
       "name": "06_gradients.png",
       "raw_size": 786432,
       "png_size": 116274,
       "webp_size": 79688,
-      "dmc_size": 114202,
-      "dmc_ratio": 6.886324232500306,
-      "gain_vs_png": 1.7819976950995062,
-      "exact": true,
-      "enc_ms": 459.93591600563377,
-      "dec_ms": 8.31991690210998
+      "dmc_size": 106109,
+      "dmc_ratio": 7.4115485020120815,
+      "gain_vs_png": 8.742281163458728,
+      "match": true
     },
     {
       "name": "07_flat_graphics.png",
       "raw_size": 786432,
       "png_size": 5798,
       "webp_size": 1764,
-      "dmc_size": 4779,
-      "dmc_ratio": 164.55994978028878,
-      "gain_vs_png": 17.575025870989997,
-      "exact": true,
-      "enc_ms": 37.689374992623925,
-      "dec_ms": 4.578625084832311
+      "dmc_size": 2581,
+      "dmc_ratio": 304.7005036807439,
+      "gain_vs_png": 55.48464987926871,
+      "match": true
     },
     {
       "name": "08_synthetic_patterns.png",
       "raw_size": 786432,
       "png_size": 390385,
       "webp_size": 233538,
-      "dmc_size": 355075,
-      "dmc_ratio": 2.214833485883264,
-      "gain_vs_png": 9.044917197125914,
-      "exact": true,
-      "enc_ms": 90.65333299804479,
-      "dec_ms": 8.215583045966923
+      "dmc_size": 270903,
+      "dmc_ratio": 2.903002181592673,
+      "gain_vs_png": 30.606196447097094,
+      "match": true
     },
     {
       "name": "09_noisy_image.png",
       "raw_size": 786432,
       "png_size": 765510,
       "webp_size": 735572,
-      "dmc_size": 765782,
-      "dmc_ratio": 1.0269658989111783,
-      "gain_vs_png": -0.03553186764379303,
-      "exact": true,
-      "enc_ms": 62.53645906690508,
-      "dec_ms": 7.7795409597456455
+      "dmc_size": 744045,
+      "dmc_ratio": 1.0569683285285165,
+      "gain_vs_png": 2.804013010933887,
+      "match": true
     },
     {
       "name": "10_high_detail_texture.png",
       "raw_size": 786432,
       "png_size": 26332,
       "webp_size": 3246,
-      "dmc_size": 17552,
-      "dmc_ratio": 44.80583409298086,
-      "gain_vs_png": 33.34346042837612,
-      "exact": true,
-      "enc_ms": 104.47454208042473,
-      "dec_ms": 6.189250038005412
+      "dmc_size": 3530,
+      "dmc_ratio": 222.78526912181303,
+      "gain_vs_png": 86.59425793711074,
+      "match": true
     },
     {
       "name": "11_grayscale_scientific.png",
       "raw_size": 262144,
       "png_size": 30768,
       "webp_size": 24258,
-      "dmc_size": 30660,
-      "dmc_ratio": 8.55003261578604,
-      "gain_vs_png": 0.3510140405616225,
-      "exact": true,
-      "enc_ms": 98.7410000525415,
-      "dec_ms": 5.14854199718684
+      "dmc_size": 28284,
+      "dmc_ratio": 9.268278885589025,
+      "gain_vs_png": 8.073322932917316,
+      "match": true
     },
     {
       "name": "12_rgba_transparent_badge.png",
       "raw_size": 1048576,
       "png_size": 2792,
       "webp_size": 1042,
-      "dmc_size": 2097,
-      "dmc_ratio": 500.0362422508345,
-      "gain_vs_png": 24.892550143266476,
-      "exact": true,
-      "enc_ms": 37.513375049456954,
-      "dec_ms": 5.270124995149672
+      "dmc_size": 1420,
+      "dmc_ratio": 738.4338028169014,
+      "gain_vs_png": 49.14040114613181,
+      "match": true
+    },
+    {
+      "name": "13_real_landscape.png",
+      "raw_size": 786432,
+      "png_size": 7747,
+      "webp_size": 3416,
+      "dmc_size": 6313,
+      "dmc_ratio": 124.57341992713448,
+      "gain_vs_png": 18.510391119142895,
+      "match": true
+    },
+    {
+      "name": "14_real_portrait.png",
+      "raw_size": 786432,
+      "png_size": 2831,
+      "webp_size": 1090,
+      "dmc_size": 1481,
+      "dmc_ratio": 531.0141796083727,
+      "gain_vs_png": 47.68632991875663,
+      "match": true
+    },
+    {
+      "name": "15_urban_architecture.png",
+      "raw_size": 786432,
+      "png_size": 2592,
+      "webp_size": 744,
+      "dmc_size": 996,
+      "dmc_ratio": 789.5903614457832,
+      "gain_vs_png": 61.57407407407407,
+      "match": true
+    },
+    {
+      "name": "16_macro_nature.png",
+      "raw_size": 786432,
+      "png_size": 18810,
+      "webp_size": 7062,
+      "dmc_size": 12302,
+      "dmc_ratio": 63.92716631442042,
+      "gain_vs_png": 34.598617756512496,
+      "match": true
+    },
+    {
+      "name": "17_seamless_wallpaper.png",
+      "raw_size": 786432,
+      "png_size": 8178,
+      "webp_size": 564,
+      "dmc_size": 430,
+      "dmc_ratio": 1828.9116279069767,
+      "gain_vs_png": 94.74199070677427,
+      "match": true
+    },
+    {
+      "name": "18_document_article.png",
+      "raw_size": 786432,
+      "png_size": 4336,
+      "webp_size": 1296,
+      "dmc_size": 2491,
+      "dmc_ratio": 315.70935367322363,
+      "gain_vs_png": 42.550738007380076,
+      "match": true
+    },
+    {
+      "name": "19_mobile_ui.png",
+      "raw_size": 786432,
+      "png_size": 15627,
+      "webp_size": 6184,
+      "dmc_size": 9747,
+      "dmc_ratio": 80.68451831332717,
+      "gain_vs_png": 37.62718372048378,
+      "match": true
+    },
+    {
+      "name": "20_pixel_art.png",
+      "raw_size": 786432,
+      "png_size": 1848,
+      "webp_size": 286,
+      "dmc_size": 198,
+      "dmc_ratio": 3971.878787878788,
+      "gain_vs_png": 89.28571428571429,
+      "match": true
+    },
+    {
+      "name": "21_rgba_spritesheet.png",
+      "raw_size": 1048576,
+      "png_size": 7503,
+      "webp_size": 1696,
+      "dmc_size": 2040,
+      "dmc_ratio": 514.0078431372549,
+      "gain_vs_png": 72.8108756497401,
+      "match": true
+    },
+    {
+      "name": "22_astronomy_nebula.png",
+      "raw_size": 786432,
+      "png_size": 136556,
+      "webp_size": 92708,
+      "dmc_size": 129289,
+      "dmc_ratio": 6.082744858417962,
+      "gain_vs_png": 5.321626292510032,
+      "match": true
+    },
+    {
+      "name": "23_scientific_heatmap.png",
+      "raw_size": 786432,
+      "png_size": 8543,
+      "webp_size": 3092,
+      "dmc_size": 4235,
+      "dmc_ratio": 185.6982290436836,
+      "gain_vs_png": 50.427250380428426,
+      "match": true
+    },
+    {
+      "name": "24_isometric_cad.png",
+      "raw_size": 786432,
+      "png_size": 8698,
+      "webp_size": 4374,
+      "dmc_size": 5162,
+      "dmc_ratio": 152.35025184037195,
+      "gain_vs_png": 40.653023683605426,
+      "match": true
     }
   ]
 }

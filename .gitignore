@@ -14,6 +14,12 @@ __pycache__/
 .AppleDouble
 .LSOverride
 
+# Datasets
+real_datasets/
+blind_datasets/
+
 # Temp files
 *.dmc
+!test_vectors/*.dmc
 /tmp/
+

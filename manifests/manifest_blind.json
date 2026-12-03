@@ -1,0 +1,6402 @@
+[
+  {
+    "id": 1,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Bottom_Corner_Front_x1.STL",
+    "filename": "voron0_2mm_Bottom_Corner_Front_x1.STL",
+    "raw_size": 14784
+  },
+  {
+    "id": 2,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Bottom_Corner_Rear_mirror_x1.STL",
+    "filename": "voron0_2mm_Bottom_Corner_Rear_mirror_x1.STL",
+    "raw_size": 41084
+  },
+  {
+    "id": 3,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Bottom_Corner_Rear_x1.STL",
+    "filename": "voron0_2mm_Bottom_Corner_Rear_x1.STL",
+    "raw_size": 41084
+  },
+  {
+    "id": 4,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Bottom_Corner_Side_mirror_x1.STL",
+    "filename": "voron0_2mm_Bottom_Corner_Side_mirror_x1.STL",
+    "raw_size": 67084
+  },
+  {
+    "id": 5,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Bottom_Corner_Side_x2.STL",
+    "filename": "voron0_2mm_Bottom_Corner_Side_x2.STL",
+    "raw_size": 67084
+  },
+  {
+    "id": 6,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Hinge_Bottom_A_x1.STL",
+    "filename": "voron0_2mm_Hinge_Bottom_A_x1.STL",
+    "raw_size": 34184
+  },
+  {
+    "id": 7,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Hinge_Bottom_B_x1.STL",
+    "filename": "voron0_2mm_Hinge_Bottom_B_x1.STL",
+    "raw_size": 89284
+  },
+  {
+    "id": 8,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Hinge_Top_A_x1.STL",
+    "filename": "voron0_2mm_Hinge_Top_A_x1.STL",
+    "raw_size": 43384
+  },
+  {
+    "id": 9,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Hinge_Top_B_x1.STL",
+    "filename": "voron0_2mm_Hinge_Top_B_x1.STL",
+    "raw_size": 99784
+  },
+  {
+    "id": 10,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Middle_Clip_x9.STL",
+    "filename": "voron0_2mm_Middle_Clip_x9.STL",
+    "raw_size": 39984
+  },
+  {
+    "id": 11,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Top_Corner_Front_x1.STL",
+    "filename": "voron0_2mm_Top_Corner_Front_x1.STL",
+    "raw_size": 20384
+  },
+  {
+    "id": 12,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Top_Corner_Rear_mirror_x1.STL",
+    "filename": "voron0_2mm_Top_Corner_Rear_mirror_x1.STL",
+    "raw_size": 77984
+  },
+  {
+    "id": 13,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Top_Corner_Rear_x1.STL",
+    "filename": "voron0_2mm_Top_Corner_Rear_x1.STL",
+    "raw_size": 77984
+  },
+  {
+    "id": 14,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Top_Corner_Side_mirror_x1.STL",
+    "filename": "voron0_2mm_Top_Corner_Side_mirror_x1.STL",
+    "raw_size": 77284
+  },
+  {
+    "id": 15,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2mm_Top_Corner_Side_x2.STL",
+    "filename": "voron0_2mm_Top_Corner_Side_x2.STL",
+    "raw_size": 77284
+  },
+  {
+    "id": 16,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Bottom_Corner_Front_x1.STL",
+    "filename": "voron0_2point5mm_Bottom_Corner_Front_x1.STL",
+    "raw_size": 14784
+  },
+  {
+    "id": 17,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_2point5mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "raw_size": 41084
+  },
+  {
+    "id": 18,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Bottom_Corner_Rear_x1.STL",
+    "filename": "voron0_2point5mm_Bottom_Corner_Rear_x1.STL",
+    "raw_size": 41084
+  },
+  {
+    "id": 19,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Bottom_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_2point5mm_Bottom_Corner_Side_mirror_x1.stl",
+    "raw_size": 67784
+  },
+  {
+    "id": 20,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Bottom_Corner_Side_x2.STL",
+    "filename": "voron0_2point5mm_Bottom_Corner_Side_x2.STL",
+    "raw_size": 67784
+  },
+  {
+    "id": 21,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Hinge_Bottom_A_x1.STL",
+    "filename": "voron0_2point5mm_Hinge_Bottom_A_x1.STL",
+    "raw_size": 34184
+  },
+  {
+    "id": 22,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Hinge_Bottom_B_x1.STL",
+    "filename": "voron0_2point5mm_Hinge_Bottom_B_x1.STL",
+    "raw_size": 89284
+  },
+  {
+    "id": 23,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Hinge_Top_A_x1.STL",
+    "filename": "voron0_2point5mm_Hinge_Top_A_x1.STL",
+    "raw_size": 43384
+  },
+  {
+    "id": 24,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Hinge_Top_B_x1.STL",
+    "filename": "voron0_2point5mm_Hinge_Top_B_x1.STL",
+    "raw_size": 99784
+  },
+  {
+    "id": 25,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Middle_Clip_x9.STL",
+    "filename": "voron0_2point5mm_Middle_Clip_x9.STL",
+    "raw_size": 39984
+  },
+  {
+    "id": 26,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Top_Corner_Front_x1.STL",
+    "filename": "voron0_2point5mm_Top_Corner_Front_x1.STL",
+    "raw_size": 9684
+  },
+  {
+    "id": 27,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Top_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_2point5mm_Top_Corner_Rear_mirror_x1.stl",
+    "raw_size": 77984
+  },
+  {
+    "id": 28,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Top_Corner_Rear_x1.stl",
+    "filename": "voron0_2point5mm_Top_Corner_Rear_x1.stl",
+    "raw_size": 77984
+  },
+  {
+    "id": 29,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Top_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_2point5mm_Top_Corner_Side_mirror_x1.stl",
+    "raw_size": 77284
+  },
+  {
+    "id": 30,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_2point5mm_Top_Corner_Side_x2.STL",
+    "filename": "voron0_2point5mm_Top_Corner_Side_x2.STL",
+    "raw_size": 77284
+  },
+  {
+    "id": 31,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Bottom_Corner_Front_x1.stl",
+    "filename": "voron0_3mm_Bottom_Corner_Front_x1.stl",
+    "raw_size": 14784
+  },
+  {
+    "id": 32,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_3mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "raw_size": 41084
+  },
+  {
+    "id": 33,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Bottom_Corner_Rear_x1.stl",
+    "filename": "voron0_3mm_Bottom_Corner_Rear_x1.stl",
+    "raw_size": 41084
+  },
+  {
+    "id": 34,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Bottom_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_3mm_Bottom_Corner_Side_mirror_x1.stl",
+    "raw_size": 67784
+  },
+  {
+    "id": 35,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Bottom_Corner_Side_x2.stl",
+    "filename": "voron0_3mm_Bottom_Corner_Side_x2.stl",
+    "raw_size": 67784
+  },
+  {
+    "id": 36,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Hinge_Bottom_A_x1.stl",
+    "filename": "voron0_3mm_Hinge_Bottom_A_x1.stl",
+    "raw_size": 34184
+  },
+  {
+    "id": 37,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Hinge_Bottom_B_x1.stl",
+    "filename": "voron0_3mm_Hinge_Bottom_B_x1.stl",
+    "raw_size": 88584
+  },
+  {
+    "id": 38,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Hinge_Top_A_x1.stl",
+    "filename": "voron0_3mm_Hinge_Top_A_x1.stl",
+    "raw_size": 43384
+  },
+  {
+    "id": 39,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Hinge_Top_B_x1.stl",
+    "filename": "voron0_3mm_Hinge_Top_B_x1.stl",
+    "raw_size": 99784
+  },
+  {
+    "id": 40,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Middle_Clip_x9.stl",
+    "filename": "voron0_3mm_Middle_Clip_x9.stl",
+    "raw_size": 39984
+  },
+  {
+    "id": 41,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Top_Corner_Front_x1.stl",
+    "filename": "voron0_3mm_Top_Corner_Front_x1.stl",
+    "raw_size": 21084
+  },
+  {
+    "id": 42,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Top_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_3mm_Top_Corner_Rear_mirror_x1.stl",
+    "raw_size": 41684
+  },
+  {
+    "id": 43,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Top_Corner_Rear_x1.stl",
+    "filename": "voron0_3mm_Top_Corner_Rear_x1.stl",
+    "raw_size": 41684
+  },
+  {
+    "id": 44,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Top_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_3mm_Top_Corner_Side_mirror_x1.stl",
+    "raw_size": 77284
+  },
+  {
+    "id": 45,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_3mm_Top_Corner_Side_x2.stl",
+    "filename": "voron0_3mm_Top_Corner_Side_x2.stl",
+    "raw_size": 77284
+  },
+  {
+    "id": 46,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_AB_pulley_jig_x1.stl",
+    "filename": "voron0_AB_pulley_jig_x1.stl",
+    "raw_size": 73684
+  },
+  {
+    "id": 47,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_A_Drive_Frame_Lower_x1.stl",
+    "filename": "voron0_A_Drive_Frame_Lower_x1.stl",
+    "raw_size": 987184
+  },
+  {
+    "id": 48,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_A_Drive_Frame_Upper_x1.stl",
+    "filename": "voron0_A_Drive_Frame_Upper_x1.stl",
+    "raw_size": 2885684
+  },
+  {
+    "id": 49,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_A_Idler_Lower_x1.stl",
+    "filename": "voron0_A_Idler_Lower_x1.stl",
+    "raw_size": 456784
+  },
+  {
+    "id": 50,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_A_Idler_Upper_x1.stl",
+    "filename": "voron0_A_Idler_Upper_x1.stl",
+    "raw_size": 660784
+  },
+  {
+    "id": 51,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_BMG_Shaft_Mod_Spacer_x1.STL",
+    "filename": "voron0_BMG_Shaft_Mod_Spacer_x1.STL",
+    "raw_size": 87784
+  },
+  {
+    "id": 52,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_B_Drive_Frame_Lower_x1.stl",
+    "filename": "voron0_B_Drive_Frame_Lower_x1.stl",
+    "raw_size": 970684
+  },
+  {
+    "id": 53,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_B_Drive_Frame_Upper_x1.stl",
+    "filename": "voron0_B_Drive_Frame_Upper_x1.stl",
+    "raw_size": 2890184
+  },
+  {
+    "id": 54,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_B_Idler_Lower_x1.stl",
+    "filename": "voron0_B_Idler_Lower_x1.stl",
+    "raw_size": 463884
+  },
+  {
+    "id": 55,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_B_Idler_Upper_x1.stl",
+    "filename": "voron0_B_Idler_Upper_x1.stl",
+    "raw_size": 685884
+  },
+  {
+    "id": 56,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Cowling_LOGO_ONLY_x1.STL",
+    "filename": "voron0_Cowling_LOGO_ONLY_x1.STL",
+    "raw_size": 37284
+  },
+  {
+    "id": 57,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Door_Handle_x1.STL",
+    "filename": "voron0_Door_Handle_x1.STL",
+    "raw_size": 178584
+  },
+  {
+    "id": 58,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Door_Latch_x2.STL",
+    "filename": "voron0_Door_Latch_x2.STL",
+    "raw_size": 775484
+  },
+  {
+    "id": 59,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Front_Bed_Mount_x1.stl",
+    "filename": "voron0_Front_Bed_Mount_x1.stl",
+    "raw_size": 243584
+  },
+  {
+    "id": 60,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Front_and_Rear_Midclip_x2.STL",
+    "filename": "voron0_Front_and_Rear_Midclip_x2.STL",
+    "raw_size": 40184
+  },
+  {
+    "id": 61,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Guidler_DD_x1.stl",
+    "filename": "voron0_Guidler_DD_x1.stl",
+    "raw_size": 1233884
+  },
+  {
+    "id": 62,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Latch_DD_x1.stl",
+    "filename": "voron0_Latch_DD_x1.stl",
+    "raw_size": 799384
+  },
+  {
+    "id": 63,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Latch_Shuttle_DD_x1.stl",
+    "filename": "voron0_Latch_Shuttle_DD_x1.stl",
+    "raw_size": 149584
+  },
+  {
+    "id": 64,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Left_and_Right_Midclip_x2.STL",
+    "filename": "voron0_Left_and_Right_Midclip_x2.STL",
+    "raw_size": 31084
+  },
+  {
+    "id": 65,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Lower_Corner_1_and_3_Clip_x2.stl",
+    "filename": "voron0_Lower_Corner_1_and_3_Clip_x2.stl",
+    "raw_size": 232884
+  },
+  {
+    "id": 66,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Lower_Corner_2_and_4_Clip_x2.STL",
+    "filename": "voron0_Lower_Corner_2_and_4_Clip_x2.STL",
+    "raw_size": 232884
+  },
+  {
+    "id": 67,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_M2_Nut_Adapter_Rotated_x5.stl",
+    "filename": "voron0_M2_Nut_Adapter_Rotated_x5.stl",
+    "raw_size": 97884
+  },
+  {
+    "id": 68,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_MGN7_Rail_Guide_x2.STL",
+    "filename": "voron0_MGN7_Rail_Guide_x2.STL",
+    "raw_size": 16684
+  },
+  {
+    "id": 69,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Motor_Frame_x1.stl",
+    "filename": "voron0_Motor_Frame_x1.stl",
+    "raw_size": 596284
+  },
+  {
+    "id": 70,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_PSU_Cover_x1.STL",
+    "filename": "voron0_PSU_Cover_x1.STL",
+    "raw_size": 50287
+  },
+  {
+    "id": 71,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Power_Inlet_x1.stl",
+    "filename": "voron0_Power_Inlet_x1.stl",
+    "raw_size": 1097610
+  },
+  {
+    "id": 72,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Raspberry_Pi_0_Mount_x1.stl",
+    "filename": "voron0_Raspberry_Pi_0_Mount_x1.stl",
+    "raw_size": 3137476
+  },
+  {
+    "id": 73,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Raspberry_Pi_3b_Mount_x1.stl",
+    "filename": "voron0_Raspberry_Pi_3b_Mount_x1.stl",
+    "raw_size": 2745252
+  },
+  {
+    "id": 74,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Rear_Bed_Mount_Left_x1.stl",
+    "filename": "voron0_Rear_Bed_Mount_Left_x1.stl",
+    "raw_size": 2095031
+  },
+  {
+    "id": 75,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_Rear_Bed_Mount_Right_x1.stl",
+    "filename": "voron0_Rear_Bed_Mount_Right_x1.stl",
+    "raw_size": 4967287
+  },
+  {
+    "id": 76,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_A_Drive_Frame_Lower_x1.stl",
+    "filename": "voron0_STLs_A_Drive_Frame_Lower_x1.stl",
+    "raw_size": 987184
+  },
+  {
+    "id": 77,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_A_Drive_Frame_Upper_x1.stl",
+    "filename": "voron0_STLs_A_Drive_Frame_Upper_x1.stl",
+    "raw_size": 2885684
+  },
+  {
+    "id": 78,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_A_Idler_Lower_x1.stl",
+    "filename": "voron0_STLs_A_Idler_Lower_x1.stl",
+    "raw_size": 456784
+  },
+  {
+    "id": 79,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_A_Idler_Upper_x1.stl",
+    "filename": "voron0_STLs_A_Idler_Upper_x1.stl",
+    "raw_size": 660784
+  },
+  {
+    "id": 80,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_B_Drive_Frame_Lower_x1.stl",
+    "filename": "voron0_STLs_B_Drive_Frame_Lower_x1.stl",
+    "raw_size": 970684
+  },
+  {
+    "id": 81,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_B_Drive_Frame_Upper_x1.stl",
+    "filename": "voron0_STLs_B_Drive_Frame_Upper_x1.stl",
+    "raw_size": 2890184
+  },
+  {
+    "id": 82,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_B_Idler_Lower_x1.stl",
+    "filename": "voron0_STLs_B_Idler_Lower_x1.stl",
+    "raw_size": 463884
+  },
+  {
+    "id": 83,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_B_Idler_Upper_x1.stl",
+    "filename": "voron0_STLs_B_Idler_Upper_x1.stl",
+    "raw_size": 685884
+  },
+  {
+    "id": 84,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Front_Bed_Mount_x1.stl",
+    "filename": "voron0_STLs_Front_Bed_Mount_x1.stl",
+    "raw_size": 243584
+  },
+  {
+    "id": 85,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_M2_Nut_Adapter_Rotated_x5.stl",
+    "filename": "voron0_STLs_M2_Nut_Adapter_Rotated_x5.stl",
+    "raw_size": 97884
+  },
+  {
+    "id": 86,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_MGN7_Rail_Guide_x2.STL",
+    "filename": "voron0_STLs_MGN7_Rail_Guide_x2.STL",
+    "raw_size": 16684
+  },
+  {
+    "id": 87,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_PSU_Cover_x1.STL",
+    "filename": "voron0_STLs_PSU_Cover_x1.STL",
+    "raw_size": 50287
+  },
+  {
+    "id": 88,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_Door_Handle_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_Door_Handle_x1.STL",
+    "raw_size": 178584
+  },
+  {
+    "id": 89,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_Door_Latch_x2.STL",
+    "filename": "voron0_STLs_Panel_Mounting_Door_Latch_x2.STL",
+    "raw_size": 775484
+  },
+  {
+    "id": 90,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Front_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Front_x1.STL",
+    "raw_size": 14784
+  },
+  {
+    "id": 91,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "raw_size": 41084
+  },
+  {
+    "id": 92,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Rear_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Rear_x1.STL",
+    "raw_size": 41084
+  },
+  {
+    "id": 93,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Side_mirror_x1.stl",
+    "raw_size": 67784
+  },
+  {
+    "id": 94,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Side_x2.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Bottom_Corner_Side_x2.STL",
+    "raw_size": 67784
+  },
+  {
+    "id": 95,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Bottom_A_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Bottom_A_x1.STL",
+    "raw_size": 34184
+  },
+  {
+    "id": 96,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Bottom_B_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Bottom_B_x1.STL",
+    "raw_size": 89284
+  },
+  {
+    "id": 97,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Top_A_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Top_A_x1.STL",
+    "raw_size": 43384
+  },
+  {
+    "id": 98,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Top_B_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Hinge_Top_B_x1.STL",
+    "raw_size": 99784
+  },
+  {
+    "id": 99,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Middle_Clip_x9.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Middle_Clip_x9.STL",
+    "raw_size": 39984
+  },
+  {
+    "id": 100,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Front_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Front_x1.STL",
+    "raw_size": 9684
+  },
+  {
+    "id": 101,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Rear_mirror_x1.stl",
+    "raw_size": 77984
+  },
+  {
+    "id": 102,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Rear_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Rear_x1.stl",
+    "raw_size": 77984
+  },
+  {
+    "id": 103,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Side_mirror_x1.stl",
+    "raw_size": 77284
+  },
+  {
+    "id": 104,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Side_x2.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2.5mm_Panels_2point5mm_Top_Corner_Side_x2.STL",
+    "raw_size": 77284
+  },
+  {
+    "id": 105,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Front_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Front_x1.STL",
+    "raw_size": 14784
+  },
+  {
+    "id": 106,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Rear_mirror_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Rear_mirror_x1.STL",
+    "raw_size": 41084
+  },
+  {
+    "id": 107,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Rear_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Rear_x1.STL",
+    "raw_size": 41084
+  },
+  {
+    "id": 108,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Side_mirror_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Side_mirror_x1.STL",
+    "raw_size": 67084
+  },
+  {
+    "id": 109,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Side_x2.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Bottom_Corner_Side_x2.STL",
+    "raw_size": 67084
+  },
+  {
+    "id": 110,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Bottom_A_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Bottom_A_x1.STL",
+    "raw_size": 34184
+  },
+  {
+    "id": 111,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Bottom_B_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Bottom_B_x1.STL",
+    "raw_size": 89284
+  },
+  {
+    "id": 112,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Top_A_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Top_A_x1.STL",
+    "raw_size": 43384
+  },
+  {
+    "id": 113,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Top_B_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Hinge_Top_B_x1.STL",
+    "raw_size": 99784
+  },
+  {
+    "id": 114,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Middle_Clip_x9.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Middle_Clip_x9.STL",
+    "raw_size": 39984
+  },
+  {
+    "id": 115,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Front_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Front_x1.STL",
+    "raw_size": 20384
+  },
+  {
+    "id": 116,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Rear_mirror_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Rear_mirror_x1.STL",
+    "raw_size": 77984
+  },
+  {
+    "id": 117,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Rear_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Rear_x1.STL",
+    "raw_size": 77984
+  },
+  {
+    "id": 118,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Side_mirror_x1.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Side_mirror_x1.STL",
+    "raw_size": 77284
+  },
+  {
+    "id": 119,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Side_x2.STL",
+    "filename": "voron0_STLs_Panel_Mounting_For_2mm_Panels_2mm_Top_Corner_Side_x2.STL",
+    "raw_size": 77284
+  },
+  {
+    "id": 120,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Front_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Front_x1.stl",
+    "raw_size": 14784
+  },
+  {
+    "id": 121,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Rear_mirror_x1.stl",
+    "raw_size": 41084
+  },
+  {
+    "id": 122,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Rear_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Rear_x1.stl",
+    "raw_size": 41084
+  },
+  {
+    "id": 123,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Side_mirror_x1.stl",
+    "raw_size": 67784
+  },
+  {
+    "id": 124,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Side_x2.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Bottom_Corner_Side_x2.stl",
+    "raw_size": 67784
+  },
+  {
+    "id": 125,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Bottom_A_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Bottom_A_x1.stl",
+    "raw_size": 34184
+  },
+  {
+    "id": 126,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Bottom_B_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Bottom_B_x1.stl",
+    "raw_size": 88584
+  },
+  {
+    "id": 127,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Top_A_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Top_A_x1.stl",
+    "raw_size": 43384
+  },
+  {
+    "id": 128,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Top_B_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Hinge_Top_B_x1.stl",
+    "raw_size": 99784
+  },
+  {
+    "id": 129,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Middle_Clip_x9.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Middle_Clip_x9.stl",
+    "raw_size": 39984
+  },
+  {
+    "id": 130,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Front_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Front_x1.stl",
+    "raw_size": 21084
+  },
+  {
+    "id": 131,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Rear_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Rear_mirror_x1.stl",
+    "raw_size": 41684
+  },
+  {
+    "id": 132,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Rear_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Rear_x1.stl",
+    "raw_size": 41684
+  },
+  {
+    "id": 133,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Side_mirror_x1.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Side_mirror_x1.stl",
+    "raw_size": 77284
+  },
+  {
+    "id": 134,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Side_x2.stl",
+    "filename": "voron0_STLs_Panel_Mounting_For_3mm_Panels_3mm_Top_Corner_Side_x2.stl",
+    "raw_size": 77284
+  },
+  {
+    "id": 135,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Power_Inlet_x1.stl",
+    "filename": "voron0_STLs_Power_Inlet_x1.stl",
+    "raw_size": 1097610
+  },
+  {
+    "id": 136,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Raspberry_Pi_0_Mount_x1.stl",
+    "filename": "voron0_STLs_Raspberry_Pi_0_Mount_x1.stl",
+    "raw_size": 3137476
+  },
+  {
+    "id": 137,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Raspberry_Pi_3b_Mount_x1.stl",
+    "filename": "voron0_STLs_Raspberry_Pi_3b_Mount_x1.stl",
+    "raw_size": 2745252
+  },
+  {
+    "id": 138,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Rear_Bed_Mount_Left_x1.stl",
+    "filename": "voron0_STLs_Rear_Bed_Mount_Left_x1.stl",
+    "raw_size": 2095031
+  },
+  {
+    "id": 139,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Rear_Bed_Mount_Right_x1.stl",
+    "filename": "voron0_STLs_Rear_Bed_Mount_Right_x1.stl",
+    "raw_size": 4967287
+  },
+  {
+    "id": 140,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Skirt_mirror_x3.STL",
+    "filename": "voron0_STLs_Skirt_mirror_x3.STL",
+    "raw_size": 565584
+  },
+  {
+    "id": 141,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Skirt_x3.STL",
+    "filename": "voron0_STLs_Skirt_x3.STL",
+    "raw_size": 565584
+  },
+  {
+    "id": 142,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Skr_E3_Mounting_Bracket_x1.stl",
+    "filename": "voron0_STLs_Skr_E3_Mounting_Bracket_x1.stl",
+    "raw_size": 663984
+  },
+  {
+    "id": 143,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Spool_Holder_V0_x1.STL",
+    "filename": "voron0_STLs_Spool_Holder_V0_x1.STL",
+    "raw_size": 533584
+  },
+  {
+    "id": 144,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_T8_Nut_Block_16mmx22mmOD_x1.STL",
+    "filename": "voron0_STLs_T8_Nut_Block_16mmx22mmOD_x1.STL",
+    "raw_size": 399784
+  },
+  {
+    "id": 145,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_T8_Nut_Block_18mmx24mmOD_x1.STL",
+    "filename": "voron0_STLs_T8_Nut_Block_18mmx24mmOD_x1.STL",
+    "raw_size": 401484
+  },
+  {
+    "id": 146,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_Toolhead_Left_Dragon_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_Toolhead_Left_Dragon_x1.STL",
+    "raw_size": 761884
+  },
+  {
+    "id": 147,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_Toolhead_Right_Dragon_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_Toolhead_Right_Dragon_x1.STL",
+    "raw_size": 763284
+  },
+  {
+    "id": 148,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_[a]_Toolhead_Blower_Duct_Left_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_[a]_Toolhead_Blower_Duct_Left_x1.STL",
+    "raw_size": 6686984
+  },
+  {
+    "id": 149,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_[a]_Toolhead_Blower_Duct_Right_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Dragon_Toolhead_[a]_Toolhead_Blower_Duct_Right_x1.STL",
+    "raw_size": 6137884
+  },
+  {
+    "id": 150,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_Toolhead_Left_Mosquito_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_Toolhead_Left_Mosquito_x1.STL",
+    "raw_size": 769784
+  },
+  {
+    "id": 151,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_Toolhead_Right_Mosquito_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_Toolhead_Right_Mosquito_x1.STL",
+    "raw_size": 766584
+  },
+  {
+    "id": 152,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_[a]_Toolhead_Blower_Duct_Left_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_[a]_Toolhead_Blower_Duct_Left_x1.STL",
+    "raw_size": 6686984
+  },
+  {
+    "id": 153,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_[a]_Toolhead_Blower_Duct_Right_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Mosquito_Toolhead_[a]_Toolhead_Blower_Duct_Right_x1.STL",
+    "raw_size": 6137884
+  },
+  {
+    "id": 154,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_Toolhead_Left_Threaded_V6_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_Toolhead_Left_Threaded_V6_x1.STL",
+    "raw_size": 692384
+  },
+  {
+    "id": 155,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_Toolhead_Right_Threaded_V6_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_Toolhead_Right_Threaded_V6_x1.STL",
+    "raw_size": 737084
+  },
+  {
+    "id": 156,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_[a]_Toolhead_Blower_Duct_Left_TV6_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_[a]_Toolhead_Blower_Duct_Left_TV6_x1.STL",
+    "raw_size": 2185084
+  },
+  {
+    "id": 157,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_[a]_Toolhead_Blower_Duct_Right_TV6_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_Threaded_V6_Toolhead_[a]_Toolhead_Blower_Duct_Right_TV6_x1.STL",
+    "raw_size": 1976484
+  },
+  {
+    "id": 158,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_[a]_Belt_Retension_Block_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Bowden_[a]_Belt_Retension_Block_x1.stl",
+    "raw_size": 526084
+  },
+  {
+    "id": 159,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Bowden_[a]_Endstop_Strike_Block_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Bowden_[a]_Endstop_Strike_Block_x1.STL",
+    "raw_size": 60084
+  },
+  {
+    "id": 160,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Cowling_LOGO_ONLY_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Cowling_LOGO_ONLY_x1.STL",
+    "raw_size": 37284
+  },
+  {
+    "id": 161,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Dragon_Toolhead_DD_[a]_Cowling_dragon_MULTIBODY_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Dragon_Toolhead_DD_[a]_Cowling_dragon_MULTIBODY_x1.STL",
+    "raw_size": 2829384
+  },
+  {
+    "id": 162,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Dragon_Toolhead_DD_[a]_Cowling_dragon_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Dragon_Toolhead_DD_[a]_Cowling_dragon_x1.stl",
+    "raw_size": 7943784
+  },
+  {
+    "id": 163,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Dragon_Toolhead_DD_[a]_Mid_Body_Dragon_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Dragon_Toolhead_DD_[a]_Mid_Body_Dragon_x1.stl",
+    "raw_size": 3144684
+  },
+  {
+    "id": 164,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Dragonfly_BMO_Toolhead_DD_[a]_Cowling_BMO_MULTIBODY_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Dragonfly_BMO_Toolhead_DD_[a]_Cowling_BMO_MULTIBODY_x1.STL",
+    "raw_size": 2864484
+  },
+  {
+    "id": 165,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Dragonfly_BMO_Toolhead_DD_[a]_Cowling_BMO_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Dragonfly_BMO_Toolhead_DD_[a]_Cowling_BMO_x1.STL",
+    "raw_size": 2827284
+  },
+  {
+    "id": 166,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Dragonfly_BMO_Toolhead_DD_[a]_Mid_Body_BMO_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Dragonfly_BMO_Toolhead_DD_[a]_Mid_Body_BMO_x1.stl",
+    "raw_size": 4359184
+  },
+  {
+    "id": 167,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Guidler_DD_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Guidler_DD_x1.stl",
+    "raw_size": 1233884
+  },
+  {
+    "id": 168,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Latch_DD_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Latch_DD_x1.stl",
+    "raw_size": 799384
+  },
+  {
+    "id": 169,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Latch_Shuttle_DD_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Latch_Shuttle_DD_x1.stl",
+    "raw_size": 149584
+  },
+  {
+    "id": 170,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Mosquito_Toolhead_DD_[a]_Cowling_Mosquito_MULTIBODY_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Mosquito_Toolhead_DD_[a]_Cowling_Mosquito_MULTIBODY_x1.STL",
+    "raw_size": 2949684
+  },
+  {
+    "id": 171,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Mosquito_Toolhead_DD_[a]_Cowling_Mosquito_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Mosquito_Toolhead_DD_[a]_Cowling_Mosquito_x1.STL",
+    "raw_size": 2912484
+  },
+  {
+    "id": 172,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Mosquito_Toolhead_DD_[a]_Mid_Body_Mosquito_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Mosquito_Toolhead_DD_[a]_Mid_Body_Mosquito_x1.stl",
+    "raw_size": 3144684
+  },
+  {
+    "id": 173,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Motor_Frame_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Motor_Frame_x1.stl",
+    "raw_size": 596284
+  },
+  {
+    "id": 174,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Revo_Voron_Toolhead_DD_[a]_Cowling_Revo_Voron_MULTIBODY_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Revo_Voron_Toolhead_DD_[a]_Cowling_Revo_Voron_MULTIBODY_x1.STL",
+    "raw_size": 3549984
+  },
+  {
+    "id": 175,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Revo_Voron_Toolhead_DD_[a]_Cowling_Revo_Voron_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Revo_Voron_Toolhead_DD_[a]_Cowling_Revo_Voron_x1.STL",
+    "raw_size": 3505584
+  },
+  {
+    "id": 176,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Revo_Voron_Toolhead_DD_[a]_Mid_Body_Revo_Voron_x1.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Revo_Voron_Toolhead_DD_[a]_Mid_Body_Revo_Voron_x1.stl",
+    "raw_size": 4359184
+  },
+  {
+    "id": 177,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Strain_Relief_Body_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Strain_Relief_Body_x1.STL",
+    "raw_size": 872584
+  },
+  {
+    "id": 178,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Strain_Relief_Spacers_LDO_x2.stl",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Strain_Relief_Spacers_LDO_x2.stl",
+    "raw_size": 33684
+  },
+  {
+    "id": 179,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_Strain_Relief_Spacers_x2.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_Strain_Relief_Spacers_x2.STL",
+    "raw_size": 94584
+  },
+  {
+    "id": 180,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Toolheads_Mini_Afterburner_X_Carriage_90_x1.STL",
+    "filename": "voron0_STLs_Toolheads_Mini_Afterburner_X_Carriage_90_x1.STL",
+    "raw_size": 2395784
+  },
+  {
+    "id": 181,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tools_AB_pulley_jig_x1.stl",
+    "filename": "voron0_STLs_Tools_AB_pulley_jig_x1.stl",
+    "raw_size": 73684
+  },
+  {
+    "id": 182,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tools_BMG_Shaft_Mod_Spacer_x1.STL",
+    "filename": "voron0_STLs_Tools_BMG_Shaft_Mod_Spacer_x1.STL",
+    "raw_size": 87784
+  },
+  {
+    "id": 183,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tools_T-Nut_Mod_Tool_x1.STL",
+    "filename": "voron0_STLs_Tools_T-Nut_Mod_Tool_x1.STL",
+    "raw_size": 505784
+  },
+  {
+    "id": 184,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tools_V0_Extrusion_Drilling_Guide_x1.STL",
+    "filename": "voron0_STLs_Tools_V0_Extrusion_Drilling_Guide_x1.STL",
+    "raw_size": 472484
+  },
+  {
+    "id": 185,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Front_and_Rear_Midclip_x2.STL",
+    "filename": "voron0_STLs_Tophat_Front_and_Rear_Midclip_x2.STL",
+    "raw_size": 40184
+  },
+  {
+    "id": 186,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Left_and_Right_Midclip_x2.STL",
+    "filename": "voron0_STLs_Tophat_Left_and_Right_Midclip_x2.STL",
+    "raw_size": 31084
+  },
+  {
+    "id": 187,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Lower_Corner_1_and_3_Clip_x2.stl",
+    "filename": "voron0_STLs_Tophat_Lower_Corner_1_and_3_Clip_x2.stl",
+    "raw_size": 232884
+  },
+  {
+    "id": 188,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Lower_Corner_2_and_4_Clip_x2.STL",
+    "filename": "voron0_STLs_Tophat_Lower_Corner_2_and_4_Clip_x2.STL",
+    "raw_size": 232884
+  },
+  {
+    "id": 189,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Tophat_Part1_x1.STL",
+    "filename": "voron0_STLs_Tophat_Tophat_Part1_x1.STL",
+    "raw_size": 91184
+  },
+  {
+    "id": 190,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Tophat_Part2_x2.STL",
+    "filename": "voron0_STLs_Tophat_Tophat_Part2_x2.STL",
+    "raw_size": 60384
+  },
+  {
+    "id": 191,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Tophat_Part3_x1.STL",
+    "filename": "voron0_STLs_Tophat_Tophat_Part3_x1.STL",
+    "raw_size": 60384
+  },
+  {
+    "id": 192,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Unibody_Tophat_x1.STL",
+    "filename": "voron0_STLs_Tophat_Unibody_Tophat_x1.STL",
+    "raw_size": 260584
+  },
+  {
+    "id": 193,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Upper_Corner_1_and_3_Clip_x2.STL",
+    "filename": "voron0_STLs_Tophat_Upper_Corner_1_and_3_Clip_x2.STL",
+    "raw_size": 74684
+  },
+  {
+    "id": 194,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_Tophat_Upper_Corner_2_and_4_Clip_x2.STL",
+    "filename": "voron0_STLs_Tophat_Upper_Corner_2_and_4_Clip_x2.STL",
+    "raw_size": 74584
+  },
+  {
+    "id": 195,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_XY_Joint_Left_Lower_x1.stl",
+    "filename": "voron0_STLs_XY_Joint_Left_Lower_x1.stl",
+    "raw_size": 1115384
+  },
+  {
+    "id": 196,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_XY_Joint_Left_Upper_x1.stl",
+    "filename": "voron0_STLs_XY_Joint_Left_Upper_x1.stl",
+    "raw_size": 787384
+  },
+  {
+    "id": 197,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_XY_Joint_Right_Lower_x1.stl",
+    "filename": "voron0_STLs_XY_Joint_Right_Lower_x1.stl",
+    "raw_size": 1071584
+  },
+  {
+    "id": 198,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_XY_Joint_Right_Upper_x1.stl",
+    "filename": "voron0_STLs_XY_Joint_Right_Upper_x1.stl",
+    "raw_size": 756884
+  },
+  {
+    "id": 199,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_[a]_9mm_Spacer_x6.stl",
+    "filename": "voron0_STLs_[a]_9mm_Spacer_x6.stl",
+    "raw_size": 176584
+  },
+  {
+    "id": 200,
+    "arena": "meshes",
+    "domain": "mesh",
+    "rel_path": "blind_datasets/meshes/voron0_STLs_[a]_A_Drive_Tensioner_x1.stl",
+    "filename": "voron0_STLs_[a]_A_Drive_Tensioner_x1.stl",
+    "raw_size": 1206284
+  },
+  {
+    "id": 201,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-100032-A-0.wav",
+    "filename": "1-100032-A-0.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 202,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-100038-A-14.wav",
+    "filename": "1-100038-A-14.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 203,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-100210-A-36.wav",
+    "filename": "1-100210-A-36.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 204,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-100210-B-36.wav",
+    "filename": "1-100210-B-36.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 205,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-101296-A-19.wav",
+    "filename": "1-101296-A-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 206,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-101296-B-19.wav",
+    "filename": "1-101296-B-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 207,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-101336-A-30.wav",
+    "filename": "1-101336-A-30.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 208,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-101404-A-34.wav",
+    "filename": "1-101404-A-34.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 209,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-103298-A-9.wav",
+    "filename": "1-103298-A-9.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 210,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-103995-A-30.wav",
+    "filename": "1-103995-A-30.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 211,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-103999-A-30.wav",
+    "filename": "1-103999-A-30.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 212,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-104089-A-22.wav",
+    "filename": "1-104089-A-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 213,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-104089-B-22.wav",
+    "filename": "1-104089-B-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 214,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-105224-A-22.wav",
+    "filename": "1-105224-A-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 215,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-110389-A-0.wav",
+    "filename": "1-110389-A-0.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 216,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-110537-A-22.wav",
+    "filename": "1-110537-A-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 217,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115521-A-19.wav",
+    "filename": "1-115521-A-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 218,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115545-A-48.wav",
+    "filename": "1-115545-A-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 219,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115545-B-48.wav",
+    "filename": "1-115545-B-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 220,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115545-C-48.wav",
+    "filename": "1-115545-C-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 221,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115546-A-48.wav",
+    "filename": "1-115546-A-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 222,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115920-A-22.wav",
+    "filename": "1-115920-A-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 223,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115920-B-22.wav",
+    "filename": "1-115920-B-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 224,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-115921-A-22.wav",
+    "filename": "1-115921-A-22.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 225,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-116765-A-41.wav",
+    "filename": "1-116765-A-41.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 226,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-11687-A-47.wav",
+    "filename": "1-11687-A-47.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 227,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-118206-A-31.wav",
+    "filename": "1-118206-A-31.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 228,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-118559-A-17.wav",
+    "filename": "1-118559-A-17.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 229,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-119125-A-45.wav",
+    "filename": "1-119125-A-45.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 230,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-121951-A-8.wav",
+    "filename": "1-121951-A-8.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 231,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-12653-A-15.wav",
+    "filename": "1-12653-A-15.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 232,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-12654-A-15.wav",
+    "filename": "1-12654-A-15.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 233,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-12654-B-15.wav",
+    "filename": "1-12654-B-15.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 234,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-13571-A-46.wav",
+    "filename": "1-13571-A-46.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 235,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-13572-A-46.wav",
+    "filename": "1-13572-A-46.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 236,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-13613-A-37.wav",
+    "filename": "1-13613-A-37.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 237,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-137-A-32.wav",
+    "filename": "1-137-A-32.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 238,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-137296-A-16.wav",
+    "filename": "1-137296-A-16.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 239,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-14262-A-37.wav",
+    "filename": "1-14262-A-37.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 240,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-155858-A-25.wav",
+    "filename": "1-155858-A-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 241,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-155858-B-25.wav",
+    "filename": "1-155858-B-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 242,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-155858-C-25.wav",
+    "filename": "1-155858-C-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 243,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-155858-D-25.wav",
+    "filename": "1-155858-D-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 244,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-155858-E-25.wav",
+    "filename": "1-155858-E-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 245,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-155858-F-25.wav",
+    "filename": "1-155858-F-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 246,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-15689-A-4.wav",
+    "filename": "1-15689-A-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 247,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-15689-B-4.wav",
+    "filename": "1-15689-B-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 248,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-160563-A-48.wav",
+    "filename": "1-160563-A-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 249,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-160563-B-48.wav",
+    "filename": "1-160563-B-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 250,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-16568-A-3.wav",
+    "filename": "1-16568-A-3.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 251,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-16746-A-15.wav",
+    "filename": "1-16746-A-15.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 252,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17092-A-27.wav",
+    "filename": "1-17092-A-27.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 253,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17092-B-27.wav",
+    "filename": "1-17092-B-27.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 254,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17124-A-43.wav",
+    "filename": "1-17124-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 255,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17150-A-12.wav",
+    "filename": "1-17150-A-12.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 256,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-172649-A-40.wav",
+    "filename": "1-172649-A-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 257,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-172649-B-40.wav",
+    "filename": "1-172649-B-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 258,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-172649-C-40.wav",
+    "filename": "1-172649-C-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 259,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-172649-D-40.wav",
+    "filename": "1-172649-D-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 260,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-172649-E-40.wav",
+    "filename": "1-172649-E-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 261,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-172649-F-40.wav",
+    "filename": "1-172649-F-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 262,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17295-A-29.wav",
+    "filename": "1-17295-A-29.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 263,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17367-A-10.wav",
+    "filename": "1-17367-A-10.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 264,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17565-A-12.wav",
+    "filename": "1-17565-A-12.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 265,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17585-A-7.wav",
+    "filename": "1-17585-A-7.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 266,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17742-A-12.wav",
+    "filename": "1-17742-A-12.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 267,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17808-A-12.wav",
+    "filename": "1-17808-A-12.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 268,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17808-B-12.wav",
+    "filename": "1-17808-B-12.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 269,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-1791-A-26.wav",
+    "filename": "1-1791-A-26.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 270,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-17970-A-4.wav",
+    "filename": "1-17970-A-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 271,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18074-A-6.wav",
+    "filename": "1-18074-A-6.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 272,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18074-B-6.wav",
+    "filename": "1-18074-B-6.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 273,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-181071-A-40.wav",
+    "filename": "1-181071-A-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 274,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-181071-B-40.wav",
+    "filename": "1-181071-B-40.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 275,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18527-A-44.wav",
+    "filename": "1-18527-A-44.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 276,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18527-B-44.wav",
+    "filename": "1-18527-B-44.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 277,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18631-A-23.wav",
+    "filename": "1-18631-A-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 278,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18655-A-31.wav",
+    "filename": "1-18655-A-31.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 279,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-187207-A-20.wav",
+    "filename": "1-187207-A-20.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 280,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18755-A-4.wav",
+    "filename": "1-18755-A-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 281,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18755-B-4.wav",
+    "filename": "1-18755-B-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 282,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18757-A-4.wav",
+    "filename": "1-18757-A-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 283,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-18810-A-49.wav",
+    "filename": "1-18810-A-49.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 284,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19026-A-43.wav",
+    "filename": "1-19026-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 285,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19111-A-24.wav",
+    "filename": "1-19111-A-24.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 286,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19118-A-24.wav",
+    "filename": "1-19118-A-24.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 287,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19501-A-7.wav",
+    "filename": "1-19501-A-7.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 288,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-196660-A-8.wav",
+    "filename": "1-196660-A-8.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 289,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-196660-B-8.wav",
+    "filename": "1-196660-B-8.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 290,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19840-A-36.wav",
+    "filename": "1-19840-A-36.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 291,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19872-A-36.wav",
+    "filename": "1-19872-A-36.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 292,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19872-B-36.wav",
+    "filename": "1-19872-B-36.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 293,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19898-A-41.wav",
+    "filename": "1-19898-A-41.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 294,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19898-B-41.wav",
+    "filename": "1-19898-B-41.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 295,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-19898-C-41.wav",
+    "filename": "1-19898-C-41.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 296,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-20133-A-39.wav",
+    "filename": "1-20133-A-39.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 297,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-202111-A-3.wav",
+    "filename": "1-202111-A-3.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 298,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-20545-A-28.wav",
+    "filename": "1-20545-A-28.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 299,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-20736-A-18.wav",
+    "filename": "1-20736-A-18.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 300,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-208757-A-2.wav",
+    "filename": "1-208757-A-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 301,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-208757-B-2.wav",
+    "filename": "1-208757-B-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 302,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-208757-C-2.wav",
+    "filename": "1-208757-C-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 303,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-208757-D-2.wav",
+    "filename": "1-208757-D-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 304,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-208757-E-2.wav",
+    "filename": "1-208757-E-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 305,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-211527-A-20.wav",
+    "filename": "1-211527-A-20.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 306,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-211527-B-20.wav",
+    "filename": "1-211527-B-20.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 307,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-211527-C-20.wav",
+    "filename": "1-211527-C-20.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 308,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-21189-A-10.wav",
+    "filename": "1-21189-A-10.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 309,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-21421-A-46.wav",
+    "filename": "1-21421-A-46.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 310,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-21896-A-35.wav",
+    "filename": "1-21896-A-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 311,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-21934-A-38.wav",
+    "filename": "1-21934-A-38.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 312,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-21935-A-38.wav",
+    "filename": "1-21935-A-38.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 313,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-223162-A-25.wav",
+    "filename": "1-223162-A-25.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 314,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-22694-A-20.wav",
+    "filename": "1-22694-A-20.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 315,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-22694-B-20.wav",
+    "filename": "1-22694-B-20.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 316,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-22804-A-46.wav",
+    "filename": "1-22804-A-46.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 317,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-22882-A-44.wav",
+    "filename": "1-22882-A-44.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 318,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23094-A-15.wav",
+    "filename": "1-23094-A-15.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 319,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23094-B-15.wav",
+    "filename": "1-23094-B-15.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 320,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23222-A-19.wav",
+    "filename": "1-23222-A-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 321,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23222-B-19.wav",
+    "filename": "1-23222-B-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 322,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23706-A-49.wav",
+    "filename": "1-23706-A-49.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 323,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23996-A-35.wav",
+    "filename": "1-23996-A-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 324,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-23996-B-35.wav",
+    "filename": "1-23996-B-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 325,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-24074-A-43.wav",
+    "filename": "1-24074-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 326,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-24076-A-43.wav",
+    "filename": "1-24076-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 327,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-24524-A-19.wav",
+    "filename": "1-24524-A-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 328,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-24524-B-19.wav",
+    "filename": "1-24524-B-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 329,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-24524-C-19.wav",
+    "filename": "1-24524-C-19.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 330,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-24796-A-47.wav",
+    "filename": "1-24796-A-47.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 331,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-254507-A-43.wav",
+    "filename": "1-254507-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 332,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-25777-A-48.wav",
+    "filename": "1-25777-A-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 333,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-25781-A-48.wav",
+    "filename": "1-25781-A-48.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 334,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-260640-A-2.wav",
+    "filename": "1-260640-A-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 335,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-260640-B-2.wav",
+    "filename": "1-260640-B-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 336,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-260640-C-2.wav",
+    "filename": "1-260640-C-2.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 337,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-26143-A-21.wav",
+    "filename": "1-26143-A-21.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 338,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-26176-A-43.wav",
+    "filename": "1-26176-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 339,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-26177-A-43.wav",
+    "filename": "1-26177-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 340,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-26188-A-30.wav",
+    "filename": "1-26188-A-30.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 341,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-26222-A-10.wav",
+    "filename": "1-26222-A-10.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 342,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-26806-A-1.wav",
+    "filename": "1-26806-A-1.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 343,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-27165-A-35.wav",
+    "filename": "1-27165-A-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 344,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-27166-A-35.wav",
+    "filename": "1-27166-A-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 345,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-27403-A-28.wav",
+    "filename": "1-27403-A-28.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 346,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-27405-A-28.wav",
+    "filename": "1-27405-A-28.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 347,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-27724-A-1.wav",
+    "filename": "1-27724-A-1.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 348,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-28005-A-18.wav",
+    "filename": "1-28005-A-18.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 349,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-28135-A-11.wav",
+    "filename": "1-28135-A-11.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 350,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-28135-B-11.wav",
+    "filename": "1-28135-B-11.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 351,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-28808-A-43.wav",
+    "filename": "1-28808-A-43.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 352,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-29532-A-16.wav",
+    "filename": "1-29532-A-16.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 353,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-29561-A-10.wav",
+    "filename": "1-29561-A-10.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 354,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-29680-A-21.wav",
+    "filename": "1-29680-A-21.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 355,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30039-A-26.wav",
+    "filename": "1-30039-A-26.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 356,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30043-A-26.wav",
+    "filename": "1-30043-A-26.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 357,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30214-A-18.wav",
+    "filename": "1-30214-A-18.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 358,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30226-A-0.wav",
+    "filename": "1-30226-A-0.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 359,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30344-A-0.wav",
+    "filename": "1-30344-A-0.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 360,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30709-A-23.wav",
+    "filename": "1-30709-A-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 361,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30709-B-23.wav",
+    "filename": "1-30709-B-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 362,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30709-C-23.wav",
+    "filename": "1-30709-C-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 363,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-30830-A-24.wav",
+    "filename": "1-30830-A-24.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 364,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31251-A-6.wav",
+    "filename": "1-31251-A-6.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 365,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31251-B-6.wav",
+    "filename": "1-31251-B-6.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 366,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31482-A-42.wav",
+    "filename": "1-31482-A-42.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 367,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31482-B-42.wav",
+    "filename": "1-31482-B-42.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 368,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31748-A-21.wav",
+    "filename": "1-31748-A-21.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 369,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31836-A-4.wav",
+    "filename": "1-31836-A-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 370,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-31836-B-4.wav",
+    "filename": "1-31836-B-4.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 371,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-32318-A-0.wav",
+    "filename": "1-32318-A-0.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 372,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-32373-A-35.wav",
+    "filename": "1-32373-A-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 373,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-32373-B-35.wav",
+    "filename": "1-32373-B-35.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 374,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-32579-A-29.wav",
+    "filename": "1-32579-A-29.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 375,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-33658-A-26.wav",
+    "filename": "1-33658-A-26.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 376,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34094-A-5.wav",
+    "filename": "1-34094-A-5.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 377,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34094-B-5.wav",
+    "filename": "1-34094-B-5.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 378,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34119-A-1.wav",
+    "filename": "1-34119-A-1.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 379,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34119-B-1.wav",
+    "filename": "1-34119-B-1.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 380,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34495-A-14.wav",
+    "filename": "1-34495-A-14.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 381,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34497-A-14.wav",
+    "filename": "1-34497-A-14.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 382,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-34853-A-37.wav",
+    "filename": "1-34853-A-37.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 383,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-35687-A-38.wav",
+    "filename": "1-35687-A-38.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 384,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36164-A-26.wav",
+    "filename": "1-36164-A-26.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 385,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36164-B-26.wav",
+    "filename": "1-36164-B-26.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 386,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36393-A-23.wav",
+    "filename": "1-36393-A-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 387,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36397-A-23.wav",
+    "filename": "1-36397-A-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 388,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36400-A-23.wav",
+    "filename": "1-36400-A-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 389,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36402-A-23.wav",
+    "filename": "1-36402-A-23.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 390,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-36929-A-47.wav",
+    "filename": "1-36929-A-47.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 391,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-37226-A-29.wav",
+    "filename": "1-37226-A-29.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 392,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-38559-A-14.wav",
+    "filename": "1-38559-A-14.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 393,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-38560-A-14.wav",
+    "filename": "1-38560-A-14.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 394,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-39835-A-9.wav",
+    "filename": "1-39835-A-9.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 395,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-39835-B-9.wav",
+    "filename": "1-39835-B-9.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 396,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-39901-A-11.wav",
+    "filename": "1-39901-A-11.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 397,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-39901-B-11.wav",
+    "filename": "1-39901-B-11.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 398,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-39923-A-1.wav",
+    "filename": "1-39923-A-1.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 399,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-39937-A-28.wav",
+    "filename": "1-39937-A-28.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 400,
+    "arena": "audio",
+    "domain": "audio",
+    "rel_path": "blind_datasets/audio/1-40154-A-46.wav",
+    "filename": "1-40154-A-46.wav",
+    "raw_size": 441044
+  },
+  {
+    "id": 401,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Affairs.csv",
+    "filename": "AER_Affairs.csv",
+    "raw_size": 18928
+  },
+  {
+    "id": 402,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_BankWages.csv",
+    "filename": "AER_BankWages.csv",
+    "raw_size": 10560
+  },
+  {
+    "id": 403,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CASchools.csv",
+    "filename": "AER_CASchools.csv",
+    "raw_size": 79073
+  },
+  {
+    "id": 404,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPS1985.csv",
+    "filename": "AER_CPS1985.csv",
+    "raw_size": 30478
+  },
+  {
+    "id": 405,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPS1988.csv",
+    "filename": "AER_CPS1988.csv",
+    "raw_size": 1048570
+  },
+  {
+    "id": 406,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPSSW04.csv",
+    "filename": "AER_CPSSW04.csv",
+    "raw_size": 258788
+  },
+  {
+    "id": 407,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPSSW3.csv",
+    "filename": "AER_CPSSW3.csv",
+    "raw_size": 593611
+  },
+  {
+    "id": 408,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPSSW8.csv",
+    "filename": "AER_CPSSW8.csv",
+    "raw_size": 2210631
+  },
+  {
+    "id": 409,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPSSW9204.csv",
+    "filename": "AER_CPSSW9204.csv",
+    "raw_size": 591640
+  },
+  {
+    "id": 410,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPSSW9298.csv",
+    "filename": "AER_CPSSW9298.csv",
+    "raw_size": 626068
+  },
+  {
+    "id": 411,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CPSSWEducation.csv",
+    "filename": "AER_CPSSWEducation.csv",
+    "raw_size": 81725
+  },
+  {
+    "id": 412,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CartelStability.csv",
+    "filename": "AER_CartelStability.csv",
+    "raw_size": 12274
+  },
+  {
+    "id": 413,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CigarettesSW.csv",
+    "filename": "AER_CigarettesSW.csv",
+    "raw_size": 10090
+  },
+  {
+    "id": 414,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CollegeDistance.csv",
+    "filename": "AER_CollegeDistance.csv",
+    "raw_size": 589996
+  },
+  {
+    "id": 415,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_ConsumerGood.csv",
+    "filename": "AER_ConsumerGood.csv",
+    "raw_size": 2923
+  },
+  {
+    "id": 416,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_CreditCard.csv",
+    "filename": "AER_CreditCard.csv",
+    "raw_size": 73091
+  },
+  {
+    "id": 417,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_DJFranses.csv",
+    "filename": "AER_DJFranses.csv",
+    "raw_size": 21412
+  },
+  {
+    "id": 418,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_DJIA8012.csv",
+    "filename": "AER_DJIA8012.csv",
+    "raw_size": 164632
+  },
+  {
+    "id": 419,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_DoctorVisits.csv",
+    "filename": "AER_DoctorVisits.csv",
+    "raw_size": 232590
+  },
+  {
+    "id": 420,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_DutchAdvert.csv",
+    "filename": "AER_DutchAdvert.csv",
+    "raw_size": 6045
+  },
+  {
+    "id": 421,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_DutchSales.csv",
+    "filename": "AER_DutchSales.csv",
+    "raw_size": 8762
+  },
+  {
+    "id": 422,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Electricity1955.csv",
+    "filename": "AER_Electricity1955.csv",
+    "raw_size": 7774
+  },
+  {
+    "id": 423,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Electricity1970.csv",
+    "filename": "AER_Electricity1970.csv",
+    "raw_size": 9392
+  },
+  {
+    "id": 424,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_EquationCitations.csv",
+    "filename": "AER_EquationCitations.csv",
+    "raw_size": 36131
+  },
+  {
+    "id": 425,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Fatalities.csv",
+    "filename": "AER_Fatalities.csv",
+    "raw_size": 115717
+  },
+  {
+    "id": 426,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Fertility.csv",
+    "filename": "AER_Fertility.csv",
+    "raw_size": 9306747
+  },
+  {
+    "id": 427,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Fertility2.csv",
+    "filename": "AER_Fertility2.csv",
+    "raw_size": 1068880
+  },
+  {
+    "id": 428,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_FrozenJuice.csv",
+    "filename": "AER_FrozenJuice.csv",
+    "raw_size": 12575
+  },
+  {
+    "id": 429,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_GSOEP9402.csv",
+    "filename": "AER_GSOEP9402.csv",
+    "raw_size": 60524
+  },
+  {
+    "id": 430,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_GSS7402.csv",
+    "filename": "AER_GSS7402.csv",
+    "raw_size": 332885
+  },
+  {
+    "id": 431,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_GoldSilver.csv",
+    "filename": "AER_GoldSilver.csv",
+    "raw_size": 226692
+  },
+  {
+    "id": 432,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_GrowthDJ.csv",
+    "filename": "AER_GrowthDJ.csv",
+    "raw_size": 4995
+  },
+  {
+    "id": 433,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_GrowthSW.csv",
+    "filename": "AER_GrowthSW.csv",
+    "raw_size": 7217
+  },
+  {
+    "id": 434,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Grunfeld.csv",
+    "filename": "AER_Grunfeld.csv",
+    "raw_size": 8410
+  },
+  {
+    "id": 435,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Guns.csv",
+    "filename": "AER_Guns.csv",
+    "raw_size": 114585
+  },
+  {
+    "id": 436,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_HMDA.csv",
+    "filename": "AER_HMDA.csv",
+    "raw_size": 204841
+  },
+  {
+    "id": 437,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_HealthInsurance.csv",
+    "filename": "AER_HealthInsurance.csv",
+    "raw_size": 478327
+  },
+  {
+    "id": 438,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_HousePrices.csv",
+    "filename": "AER_HousePrices.csv",
+    "raw_size": 23552
+  },
+  {
+    "id": 439,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Journals.csv",
+    "filename": "AER_Journals.csv",
+    "raw_size": 15658
+  },
+  {
+    "id": 440,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_MASchools.csv",
+    "filename": "AER_MASchools.csv",
+    "raw_size": 32878
+  },
+  {
+    "id": 441,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_MSCISwitzerland.csv",
+    "filename": "AER_MSCISwitzerland.csv",
+    "raw_size": 89354
+  },
+  {
+    "id": 442,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_MarkDollar.csv",
+    "filename": "AER_MarkDollar.csv",
+    "raw_size": 9930
+  },
+  {
+    "id": 443,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_MarkPound.csv",
+    "filename": "AER_MarkPound.csv",
+    "raw_size": 40522
+  },
+  {
+    "id": 444,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Medicaid1986.csv",
+    "filename": "AER_Medicaid1986.csv",
+    "raw_size": 61245
+  },
+  {
+    "id": 445,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Mortgage.csv",
+    "filename": "AER_Mortgage.csv",
+    "raw_size": 5662
+  },
+  {
+    "id": 446,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Municipalities.csv",
+    "filename": "AER_Municipalities.csv",
+    "raw_size": 105039
+  },
+  {
+    "id": 447,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_NMES1988.csv",
+    "filename": "AER_NMES1988.csv",
+    "raw_size": 339929
+  },
+  {
+    "id": 448,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_NYSESW.csv",
+    "filename": "AER_NYSESW.csv",
+    "raw_size": 75585
+  },
+  {
+    "id": 449,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_NaturalGas.csv",
+    "filename": "AER_NaturalGas.csv",
+    "raw_size": 7592
+  },
+  {
+    "id": 450,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_OECDGas.csv",
+    "filename": "AER_OECDGas.csv",
+    "raw_size": 23020
+  },
+  {
+    "id": 451,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_PSID1976.csv",
+    "filename": "AER_PSID1976.csv",
+    "raw_size": 60163
+  },
+  {
+    "id": 452,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_PSID1982.csv",
+    "filename": "AER_PSID1982.csv",
+    "raw_size": 30666
+  },
+  {
+    "id": 453,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_PSID7682.csv",
+    "filename": "AER_PSID7682.csv",
+    "raw_size": 252833
+  },
+  {
+    "id": 454,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_Parade2005.csv",
+    "filename": "AER_Parade2005.csv",
+    "raw_size": 3233
+  },
+  {
+    "id": 455,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_PepperPrice.csv",
+    "filename": "AER_PepperPrice.csv",
+    "raw_size": 4325
+  },
+  {
+    "id": 456,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_PhDPublications.csv",
+    "filename": "AER_PhDPublications.csv",
+    "raw_size": 33996
+  },
+  {
+    "id": 457,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_RecreationDemand.csv",
+    "filename": "AER_RecreationDemand.csv",
+    "raw_size": 23167
+  },
+  {
+    "id": 458,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_ResumeNames.csv",
+    "filename": "AER_ResumeNames.csv",
+    "raw_size": 636709
+  },
+  {
+    "id": 459,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_STAR.csv",
+    "filename": "AER_STAR.csv",
+    "raw_size": 2124167
+  },
+  {
+    "id": 460,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_SmokeBan.csv",
+    "filename": "AER_SmokeBan.csv",
+    "raw_size": 350927
+  },
+  {
+    "id": 461,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_SportsCards.csv",
+    "filename": "AER_SportsCards.csv",
+    "raw_size": 7380
+  },
+  {
+    "id": 462,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_SwissLabor.csv",
+    "filename": "AER_SwissLabor.csv",
+    "raw_size": 26870
+  },
+  {
+    "id": 463,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_TeachingRatings.csv",
+    "filename": "AER_TeachingRatings.csv",
+    "raw_size": 26846
+  },
+  {
+    "id": 464,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_TravelMode.csv",
+    "filename": "AER_TravelMode.csv",
+    "raw_size": 27984
+  },
+  {
+    "id": 465,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_UKNonDurables.csv",
+    "filename": "AER_UKNonDurables.csv",
+    "raw_size": 2224
+  },
+  {
+    "id": 466,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USAirlines.csv",
+    "filename": "AER_USAirlines.csv",
+    "raw_size": 3813
+  },
+  {
+    "id": 467,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USGasG.csv",
+    "filename": "AER_USGasG.csv",
+    "raw_size": 2261
+  },
+  {
+    "id": 468,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USMacroB.csv",
+    "filename": "AER_USMacroB.csv",
+    "raw_size": 3465
+  },
+  {
+    "id": 469,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USMacroG.csv",
+    "filename": "AER_USMacroG.csv",
+    "raw_size": 16059
+  },
+  {
+    "id": 470,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USMacroSW.csv",
+    "filename": "AER_USMacroSW.csv",
+    "raw_size": 22753
+  },
+  {
+    "id": 471,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USMacroSWM.csv",
+    "filename": "AER_USMacroSWM.csv",
+    "raw_size": 15882
+  },
+  {
+    "id": 472,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USMacroSWQ.csv",
+    "filename": "AER_USMacroSWQ.csv",
+    "raw_size": 4030
+  },
+  {
+    "id": 473,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USMoney.csv",
+    "filename": "AER_USMoney.csv",
+    "raw_size": 3040
+  },
+  {
+    "id": 474,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USSeatBelts.csv",
+    "filename": "AER_USSeatBelts.csv",
+    "raw_size": 74400
+  },
+  {
+    "id": 475,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_USStocksSW.csv",
+    "filename": "AER_USStocksSW.csv",
+    "raw_size": 18238
+  },
+  {
+    "id": 476,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/AER_WeakInstrument.csv",
+    "filename": "AER_WeakInstrument.csv",
+    "raw_size": 4541
+  },
+  {
+    "id": 477,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_affairs.csv",
+    "filename": "COUNT_affairs.csv",
+    "raw_size": 24122
+  },
+  {
+    "id": 478,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_azcabgptca.csv",
+    "filename": "COUNT_azcabgptca.csv",
+    "raw_size": 34778
+  },
+  {
+    "id": 479,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_azdrg112.csv",
+    "filename": "COUNT_azdrg112.csv",
+    "raw_size": 22477
+  },
+  {
+    "id": 480,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_azpro.csv",
+    "filename": "COUNT_azpro.csv",
+    "raw_size": 99355
+  },
+  {
+    "id": 481,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_azprocedure.csv",
+    "filename": "COUNT_azprocedure.csv",
+    "raw_size": 99582
+  },
+  {
+    "id": 482,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_badhealth.csv",
+    "filename": "COUNT_badhealth.csv",
+    "raw_size": 12498
+  },
+  {
+    "id": 483,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_fishing.csv",
+    "filename": "COUNT_fishing.csv",
+    "raw_size": 8652
+  },
+  {
+    "id": 484,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_lbw.csv",
+    "filename": "COUNT_lbw.csv",
+    "raw_size": 5592
+  },
+  {
+    "id": 485,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_loomis.csv",
+    "filename": "COUNT_loomis.csv",
+    "raw_size": 10498
+  },
+  {
+    "id": 486,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_mdvis.csv",
+    "filename": "COUNT_mdvis.csv",
+    "raw_size": 105955
+  },
+  {
+    "id": 487,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_medpar.csv",
+    "filename": "COUNT_medpar.csv",
+    "raw_size": 44426
+  },
+  {
+    "id": 488,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_nuts.csv",
+    "filename": "COUNT_nuts.csv",
+    "raw_size": 5855
+  },
+  {
+    "id": 489,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_rwm.csv",
+    "filename": "COUNT_rwm.csv",
+    "raw_size": 710575
+  },
+  {
+    "id": 490,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_rwm1984.csv",
+    "filename": "COUNT_rwm1984.csv",
+    "raw_size": 182391
+  },
+  {
+    "id": 491,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_rwm5yr.csv",
+    "filename": "COUNT_rwm5yr.csv",
+    "raw_size": 1134391
+  },
+  {
+    "id": 492,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/COUNT_titanic.csv",
+    "filename": "COUNT_titanic.csv",
+    "raw_size": 38373
+  },
+  {
+    "id": 493,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_acs_patients_df.csv",
+    "filename": "CardioDataSets_acs_patients_df.csv",
+    "raw_size": 74080
+  },
+  {
+    "id": 494,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_ami_occurrences_tbl_df.csv",
+    "filename": "CardioDataSets_ami_occurrences_tbl_df.csv",
+    "raw_size": 2102
+  },
+  {
+    "id": 495,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_aortaDiss_tbl_df.csv",
+    "filename": "CardioDataSets_aortaDiss_tbl_df.csv",
+    "raw_size": 5627
+  },
+  {
+    "id": 496,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_betablockers_matrix.csv",
+    "filename": "CardioDataSets_betablockers_matrix.csv",
+    "raw_size": 22830
+  },
+  {
+    "id": 497,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_cardiac_failure_df.csv",
+    "filename": "CardioDataSets_cardiac_failure_df.csv",
+    "raw_size": 13336
+  },
+  {
+    "id": 498,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_cardiac_gwas_df.csv",
+    "filename": "CardioDataSets_cardiac_gwas_df.csv",
+    "raw_size": 579423
+  },
+  {
+    "id": 499,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_cardioRiskFactors_df.csv",
+    "filename": "CardioDataSets_cardioRiskFactors_df.csv",
+    "raw_size": 139492
+  },
+  {
+    "id": 500,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_cv_mortality_ts.csv",
+    "filename": "CardioDataSets_cv_mortality_ts.csv",
+    "raw_size": 13231
+  },
+  {
+    "id": 501,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_heart_transplant_df.csv",
+    "filename": "CardioDataSets_heart_transplant_df.csv",
+    "raw_size": 9446
+  },
+  {
+    "id": 502,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_heartdisease_tbl_df.csv",
+    "filename": "CardioDataSets_heartdisease_tbl_df.csv",
+    "raw_size": 15754
+  },
+  {
+    "id": 503,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_heartdiseaserisk_tbl_df.csv",
+    "filename": "CardioDataSets_heartdiseaserisk_tbl_df.csv",
+    "raw_size": 9446
+  },
+  {
+    "id": 504,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_heartfailure_df.csv",
+    "filename": "CardioDataSets_heartfailure_df.csv",
+    "raw_size": 146326
+  },
+  {
+    "id": 505,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_mriCardioVars_tbl_df.csv",
+    "filename": "CardioDataSets_mriCardioVars_tbl_df.csv",
+    "raw_size": 88880
+  },
+  {
+    "id": 506,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_muscatine_coronary_risk_df.csv",
+    "filename": "CardioDataSets_muscatine_coronary_risk_df.csv",
+    "raw_size": 343642
+  },
+  {
+    "id": 507,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_patient_CAV_df.csv",
+    "filename": "CardioDataSets_patient_CAV_df.csv",
+    "raw_size": 89547
+  },
+  {
+    "id": 508,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_radial_ivus_df.csv",
+    "filename": "CardioDataSets_radial_ivus_df.csv",
+    "raw_size": 9245
+  },
+  {
+    "id": 509,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_scottish_CVD_df.csv",
+    "filename": "CardioDataSets_scottish_CVD_df.csv",
+    "raw_size": 441864
+  },
+  {
+    "id": 510,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/CardioDataSets_sulphinpyrazone_tbl_df.csv",
+    "filename": "CardioDataSets_sulphinpyrazone_tbl_df.csv",
+    "raw_size": 28306
+  },
+  {
+    "id": 511,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_SP500close.csv",
+    "filename": "DAAG_SP500close.csv",
+    "raw_size": 51845
+  },
+  {
+    "id": 512,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_ais.csv",
+    "filename": "DAAG_ais.csv",
+    "raw_size": 13062
+  },
+  {
+    "id": 513,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_antigua.csv",
+    "filename": "DAAG_antigua.csv",
+    "raw_size": 8647
+  },
+  {
+    "id": 514,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_biomass.csv",
+    "filename": "DAAG_biomass.csv",
+    "raw_size": 4885
+  },
+  {
+    "id": 515,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomregions.csv",
+    "filename": "DAAG_bomregions.csv",
+    "raw_size": 28792
+  },
+  {
+    "id": 516,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomregions2011.csv",
+    "filename": "DAAG_bomregions2011.csv",
+    "raw_size": 16371
+  },
+  {
+    "id": 517,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomregions2012.csv",
+    "filename": "DAAG_bomregions2012.csv",
+    "raw_size": 16523
+  },
+  {
+    "id": 518,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomregions2018.csv",
+    "filename": "DAAG_bomregions2018.csv",
+    "raw_size": 31446
+  },
+  {
+    "id": 519,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomregions2021.csv",
+    "filename": "DAAG_bomregions2021.csv",
+    "raw_size": 34182
+  },
+  {
+    "id": 520,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomsoi.csv",
+    "filename": "DAAG_bomsoi.csv",
+    "raw_size": 13213
+  },
+  {
+    "id": 521,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bomsoi2001.csv",
+    "filename": "DAAG_bomsoi2001.csv",
+    "raw_size": 8586
+  },
+  {
+    "id": 522,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_bostonc.csv",
+    "filename": "DAAG_bostonc.csv",
+    "raw_size": 64109
+  },
+  {
+    "id": 523,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_carprice.csv",
+    "filename": "DAAG_carprice.csv",
+    "raw_size": 2111
+  },
+  {
+    "id": 524,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_codling.csv",
+    "filename": "DAAG_codling.csv",
+    "raw_size": 6445
+  },
+  {
+    "id": 525,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_coralPval.csv",
+    "filename": "DAAG_coralPval.csv",
+    "raw_size": 76010
+  },
+  {
+    "id": 526,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_cps1.csv",
+    "filename": "DAAG_cps1.csv",
+    "raw_size": 725154
+  },
+  {
+    "id": 527,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_cps2.csv",
+    "filename": "DAAG_cps2.csv",
+    "raw_size": 102223
+  },
+  {
+    "id": 528,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_cps3.csv",
+    "filename": "DAAG_cps3.csv",
+    "raw_size": 17439
+  },
+  {
+    "id": 529,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_cricketer.csv",
+    "filename": "DAAG_cricketer.csv",
+    "raw_size": 194147
+  },
+  {
+    "id": 530,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_cuckoos.csv",
+    "filename": "DAAG_cuckoos.csv",
+    "raw_size": 3195
+  },
+  {
+    "id": 531,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_dengue.csv",
+    "filename": "DAAG_dengue.csv",
+    "raw_size": 259589
+  },
+  {
+    "id": 532,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_droughts.csv",
+    "filename": "DAAG_droughts.csv",
+    "raw_size": 29435
+  },
+  {
+    "id": 533,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_edcCO2.csv",
+    "filename": "DAAG_edcCO2.csv",
+    "raw_size": 18085
+  },
+  {
+    "id": 534,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_edcT.csv",
+    "filename": "DAAG_edcT.csv",
+    "raw_size": 225420
+  },
+  {
+    "id": 535,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_fossum.csv",
+    "filename": "DAAG_fossum.csv",
+    "raw_size": 2485
+  },
+  {
+    "id": 536,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_frogs.csv",
+    "filename": "DAAG_frogs.csv",
+    "raw_size": 13427
+  },
+  {
+    "id": 537,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_greatLakes.csv",
+    "filename": "DAAG_greatLakes.csv",
+    "raw_size": 6015
+  },
+  {
+    "id": 538,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_head.injury.csv",
+    "filename": "DAAG_head.injury.csv",
+    "raw_size": 89599
+  },
+  {
+    "id": 539,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_headInjury.csv",
+    "filename": "DAAG_headInjury.csv",
+    "raw_size": 83341
+  },
+  {
+    "id": 540,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_hills2000.csv",
+    "filename": "DAAG_hills2000.csv",
+    "raw_size": 2950
+  },
+  {
+    "id": 541,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_hurricNamed.csv",
+    "filename": "DAAG_hurricNamed.csv",
+    "raw_size": 7605
+  },
+  {
+    "id": 542,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_leafshape.csv",
+    "filename": "DAAG_leafshape.csv",
+    "raw_size": 25992
+  },
+  {
+    "id": 543,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_leafshape17.csv",
+    "filename": "DAAG_leafshape17.csv",
+    "raw_size": 5121
+  },
+  {
+    "id": 544,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_leaftemp.all.csv",
+    "filename": "DAAG_leaftemp.all.csv",
+    "raw_size": 6936
+  },
+  {
+    "id": 545,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_lognihills.csv",
+    "filename": "DAAG_lognihills.csv",
+    "raw_size": 2163
+  },
+  {
+    "id": 546,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_mdbAVtJtoD.csv",
+    "filename": "DAAG_mdbAVtJtoD.csv",
+    "raw_size": 20259
+  },
+  {
+    "id": 547,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_measles.csv",
+    "filename": "DAAG_measles.csv",
+    "raw_size": 3724
+  },
+  {
+    "id": 548,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_mifem.csv",
+    "filename": "DAAG_mifem.csv",
+    "raw_size": 39407
+  },
+  {
+    "id": 549,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_monica.csv",
+    "filename": "DAAG_monica.csv",
+    "raw_size": 222078
+  },
+  {
+    "id": 550,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_nsw74demo.csv",
+    "filename": "DAAG_nsw74demo.csv",
+    "raw_size": 15511
+  },
+  {
+    "id": 551,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_nsw74psid1.csv",
+    "filename": "DAAG_nsw74psid1.csv",
+    "raw_size": 125720
+  },
+  {
+    "id": 552,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_nsw74psid3.csv",
+    "filename": "DAAG_nsw74psid3.csv",
+    "raw_size": 11324
+  },
+  {
+    "id": 553,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_nsw74psidA.csv",
+    "filename": "DAAG_nsw74psidA.csv",
+    "raw_size": 9021
+  },
+  {
+    "id": 554,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_nswdemo.csv",
+    "filename": "DAAG_nswdemo.csv",
+    "raw_size": 25898
+  },
+  {
+    "id": 555,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_nswpsid1.csv",
+    "filename": "DAAG_nswpsid1.csv",
+    "raw_size": 130155
+  },
+  {
+    "id": 556,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_ozone.csv",
+    "filename": "DAAG_ozone.csv",
+    "raw_size": 2128
+  },
+  {
+    "id": 557,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_possum.csv",
+    "filename": "DAAG_possum.csv",
+    "raw_size": 5958
+  },
+  {
+    "id": 558,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_poxetc.csv",
+    "filename": "DAAG_poxetc.csv",
+    "raw_size": 6949
+  },
+  {
+    "id": 559,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_progression.csv",
+    "filename": "DAAG_progression.csv",
+    "raw_size": 7813
+  },
+  {
+    "id": 560,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_psid1.csv",
+    "filename": "DAAG_psid1.csv",
+    "raw_size": 118930
+  },
+  {
+    "id": 561,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_psid2.csv",
+    "filename": "DAAG_psid2.csv",
+    "raw_size": 10626
+  },
+  {
+    "id": 562,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_psid3.csv",
+    "filename": "DAAG_psid3.csv",
+    "raw_size": 4719
+  },
+  {
+    "id": 563,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_races2000.csv",
+    "filename": "DAAG_races2000.csv",
+    "raw_size": 4510
+  },
+  {
+    "id": 564,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_rainforest.csv",
+    "filename": "DAAG_rainforest.csv",
+    "raw_size": 2014
+  },
+  {
+    "id": 565,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_repPsych.csv",
+    "filename": "DAAG_repPsych.csv",
+    "raw_size": 11980
+  },
+  {
+    "id": 566,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_rice.csv",
+    "filename": "DAAG_rice.csv",
+    "raw_size": 2450
+  },
+  {
+    "id": 567,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_rockArt.csv",
+    "filename": "DAAG_rockArt.csv",
+    "raw_size": 140497
+  },
+  {
+    "id": 568,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_science.csv",
+    "filename": "DAAG_science.csv",
+    "raw_size": 40511
+  },
+  {
+    "id": 569,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_socsupport.csv",
+    "filename": "DAAG_socsupport.csv",
+    "raw_size": 10357
+  },
+  {
+    "id": 570,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_sorption.csv",
+    "filename": "DAAG_sorption.csv",
+    "raw_size": 17060
+  },
+  {
+    "id": 571,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_spam7.csv",
+    "filename": "DAAG_spam7.csv",
+    "raw_size": 114360
+  },
+  {
+    "id": 572,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_stVincent.csv",
+    "filename": "DAAG_stVincent.csv",
+    "raw_size": 9951
+  },
+  {
+    "id": 573,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_tinting.csv",
+    "filename": "DAAG_tinting.csv",
+    "raw_size": 8165
+  },
+  {
+    "id": 574,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_vlt.csv",
+    "filename": "DAAG_vlt.csv",
+    "raw_size": 4773
+  },
+  {
+    "id": 575,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/DAAG_whoops.csv",
+    "filename": "DAAG_whoops.csv",
+    "raw_size": 2746
+  },
+  {
+    "id": 576,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_ACLEDpopGDP.csv",
+    "filename": "Ecdat_ACLEDpopGDP.csv",
+    "raw_size": 61895
+  },
+  {
+    "id": 577,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Airline.csv",
+    "filename": "Ecdat_Airline.csv",
+    "raw_size": 3577
+  },
+  {
+    "id": 578,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Benefits.csv",
+    "filename": "Ecdat_Benefits.csv",
+    "raw_size": 385193
+  },
+  {
+    "id": 579,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Bids.csv",
+    "filename": "Ecdat_Bids.csv",
+    "raw_size": 6725
+  },
+  {
+    "id": 580,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_BudgetFood.csv",
+    "filename": "Ecdat_BudgetFood.csv",
+    "raw_size": 1030556
+  },
+  {
+    "id": 581,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_BudgetItaly.csv",
+    "filename": "Ecdat_BudgetItaly.csv",
+    "raw_size": 133772
+  },
+  {
+    "id": 582,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_BudgetUK.csv",
+    "filename": "Ecdat_BudgetUK.csv",
+    "raw_size": 86230
+  },
+  {
+    "id": 583,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Bwages.csv",
+    "filename": "Ecdat_Bwages.csv",
+    "raw_size": 35167
+  },
+  {
+    "id": 584,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_CPSch3.csv",
+    "filename": "Ecdat_CPSch3.csv",
+    "raw_size": 362706
+  },
+  {
+    "id": 585,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_CRSPday.csv",
+    "filename": "Ecdat_CRSPday.csv",
+    "raw_size": 128121
+  },
+  {
+    "id": 586,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_CRSPmon.csv",
+    "filename": "Ecdat_CRSPmon.csv",
+    "raw_size": 14715
+  },
+  {
+    "id": 587,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Capm.csv",
+    "filename": "Ecdat_Capm.csv",
+    "raw_size": 15653
+  },
+  {
+    "id": 588,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Car.csv",
+    "filename": "Ecdat_Car.csv",
+    "raw_size": 1409772
+  },
+  {
+    "id": 589,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Caschool.csv",
+    "filename": "Ecdat_Caschool.csv",
+    "raw_size": 96020
+  },
+  {
+    "id": 590,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Catsup.csv",
+    "filename": "Ecdat_Catsup.csv",
+    "raw_size": 228701
+  },
+  {
+    "id": 591,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Cigar.csv",
+    "filename": "Ecdat_Cigar.csv",
+    "raw_size": 74665
+  },
+  {
+    "id": 592,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Cigarette.csv",
+    "filename": "Ecdat_Cigarette.csv",
+    "raw_size": 52461
+  },
+  {
+    "id": 593,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Clothing.csv",
+    "filename": "Ecdat_Clothing.csv",
+    "raw_size": 29881
+  },
+  {
+    "id": 594,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Computers.csv",
+    "filename": "Ecdat_Computers.csv",
+    "raw_size": 246509
+  },
+  {
+    "id": 595,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Consumption.csv",
+    "filename": "Ecdat_Consumption.csv",
+    "raw_size": 3776
+  },
+  {
+    "id": 596,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Cracker.csv",
+    "filename": "Ecdat_Cracker.csv",
+    "raw_size": 250927
+  },
+  {
+    "id": 597,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Crime.csv",
+    "filename": "Ecdat_Crime.csv",
+    "raw_size": 119114
+  },
+  {
+    "id": 598,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_DM.csv",
+    "filename": "Ecdat_DM.csv",
+    "raw_size": 25482
+  },
+  {
+    "id": 599,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Diamond.csv",
+    "filename": "Ecdat_Diamond.csv",
+    "raw_size": 7272
+  },
+  {
+    "id": 600,
+    "arena": "tabular",
+    "domain": "tabular",
+    "rel_path": "blind_datasets/tabular/Ecdat_Doctor.csv",
+    "filename": "Ecdat_Doctor.csv",
+    "raw_size": 9220
+  },
+  {
+    "id": 601,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_3D_Chips.ngc",
+    "filename": "linuxcnc_3D_Chips.ngc",
+    "raw_size": 200509
+  },
+  {
+    "id": 602,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_3dtest.ngc",
+    "filename": "linuxcnc_3dtest.ngc",
+    "raw_size": 907
+  },
+  {
+    "id": 603,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_arc1.ngc",
+    "filename": "linuxcnc_arc1.ngc",
+    "raw_size": 10349
+  },
+  {
+    "id": 604,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_arc2.ngc",
+    "filename": "linuxcnc_arc2.ngc",
+    "raw_size": 1571
+  },
+  {
+    "id": 605,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_arcspiral.ngc",
+    "filename": "linuxcnc_arcspiral.ngc",
+    "raw_size": 31066
+  },
+  {
+    "id": 606,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_backlash.ngc",
+    "filename": "linuxcnc_backlash.ngc",
+    "raw_size": 2404
+  },
+  {
+    "id": 607,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_boring.ngc",
+    "filename": "linuxcnc_boring.ngc",
+    "raw_size": 2183
+  },
+  {
+    "id": 608,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_butterfly-xy.ngc",
+    "filename": "linuxcnc_butterfly-xy.ngc",
+    "raw_size": 1732
+  },
+  {
+    "id": 609,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_butterfly-yz.ngc",
+    "filename": "linuxcnc_butterfly-yz.ngc",
+    "raw_size": 1732
+  },
+  {
+    "id": 610,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_butterfly-zx.ngc",
+    "filename": "linuxcnc_butterfly-zx.ngc",
+    "raw_size": 1731
+  },
+  {
+    "id": 611,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_cds.ngc",
+    "filename": "linuxcnc_cds.ngc",
+    "raw_size": 6637
+  },
+  {
+    "id": 612,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_chamfer.ngc",
+    "filename": "linuxcnc_chamfer.ngc",
+    "raw_size": 1886
+  },
+  {
+    "id": 613,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_comp-g1.ngc",
+    "filename": "linuxcnc_comp-g1.ngc",
+    "raw_size": 896
+  },
+  {
+    "id": 614,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_comp.ngc",
+    "filename": "linuxcnc_comp.ngc",
+    "raw_size": 535
+  },
+  {
+    "id": 615,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_comp311.ngc",
+    "filename": "linuxcnc_comp311.ngc",
+    "raw_size": 527
+  },
+  {
+    "id": 616,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_comp311_2.ngc",
+    "filename": "linuxcnc_comp311_2.ngc",
+    "raw_size": 521
+  },
+  {
+    "id": 617,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_cone.ngc",
+    "filename": "linuxcnc_cone.ngc",
+    "raw_size": 704
+  },
+  {
+    "id": 618,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_cross.ngc",
+    "filename": "linuxcnc_cross.ngc",
+    "raw_size": 1023
+  },
+  {
+    "id": 619,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_daisy.ngc",
+    "filename": "linuxcnc_daisy.ngc",
+    "raw_size": 5249
+  },
+  {
+    "id": 620,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_db25.ngc",
+    "filename": "linuxcnc_db25.ngc",
+    "raw_size": 1564
+  },
+  {
+    "id": 621,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_dir.ngc",
+    "filename": "linuxcnc_dir.ngc",
+    "raw_size": 4113
+  },
+  {
+    "id": 622,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_dot.ngc",
+    "filename": "linuxcnc_dot.ngc",
+    "raw_size": 1311
+  },
+  {
+    "id": 623,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_drill.ngc",
+    "filename": "linuxcnc_drill.ngc",
+    "raw_size": 2106
+  },
+  {
+    "id": 624,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_entry.ngc",
+    "filename": "linuxcnc_entry.ngc",
+    "raw_size": 2936
+  },
+  {
+    "id": 625,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_facing.ngc",
+    "filename": "linuxcnc_facing.ngc",
+    "raw_size": 1268
+  },
+  {
+    "id": 626,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_flowsnake.ngc",
+    "filename": "linuxcnc_flowsnake.ngc",
+    "raw_size": 1104
+  },
+  {
+    "id": 627,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_g76.ngc",
+    "filename": "linuxcnc_g76.ngc",
+    "raw_size": 1505
+  },
+  {
+    "id": 628,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_g76base.ngc",
+    "filename": "linuxcnc_g76base.ngc",
+    "raw_size": 4233
+  },
+  {
+    "id": 629,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_g76diam.ngc",
+    "filename": "linuxcnc_g76diam.ngc",
+    "raw_size": 2447
+  },
+  {
+    "id": 630,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_g881.ngc",
+    "filename": "linuxcnc_g881.ngc",
+    "raw_size": 660
+  },
+  {
+    "id": 631,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_gmoccapy_2_tools_with_cutter_radius_compensation.ngc",
+    "filename": "linuxcnc_gmoccapy_2_tools_with_cutter_radius_compensation.ngc",
+    "raw_size": 1234
+  },
+  {
+    "id": 632,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_gosper.ngc",
+    "filename": "linuxcnc_gosper.ngc",
+    "raw_size": 2128
+  },
+  {
+    "id": 633,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_gosper_sub.ngc",
+    "filename": "linuxcnc_gosper_sub.ngc",
+    "raw_size": 1044
+  },
+  {
+    "id": 634,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_gridprobe.ngc",
+    "filename": "linuxcnc_gridprobe.ngc",
+    "raw_size": 961
+  },
+  {
+    "id": 635,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_gtk_probe_down.ngc",
+    "filename": "linuxcnc_gtk_probe_down.ngc",
+    "raw_size": 527
+  },
+  {
+    "id": 636,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_helix.ngc",
+    "filename": "linuxcnc_helix.ngc",
+    "raw_size": 5887
+  },
+  {
+    "id": 637,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_helix_rtheta.ngc",
+    "filename": "linuxcnc_helix_rtheta.ngc",
+    "raw_size": 1027
+  },
+  {
+    "id": 638,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_hole_circle.ngc",
+    "filename": "linuxcnc_hole_circle.ngc",
+    "raw_size": 1431
+  },
+  {
+    "id": 639,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_id.ngc",
+    "filename": "linuxcnc_id.ngc",
+    "raw_size": 1638
+  },
+  {
+    "id": 640,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ihex.ngc",
+    "filename": "linuxcnc_ihex.ngc",
+    "raw_size": 7615
+  },
+  {
+    "id": 641,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_imperial_air_scribe.ngc",
+    "filename": "linuxcnc_imperial_air_scribe.ngc",
+    "raw_size": 1748
+  },
+  {
+    "id": 642,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_imperial_material_change.ngc",
+    "filename": "linuxcnc_imperial_material_change.ngc",
+    "raw_size": 944
+  },
+  {
+    "id": 643,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_imperial_ramp_pierce.ngc",
+    "filename": "linuxcnc_imperial_ramp_pierce.ngc",
+    "raw_size": 1523
+  },
+  {
+    "id": 644,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_imperial_temporary_materials.ngc",
+    "filename": "linuxcnc_imperial_temporary_materials.ngc",
+    "raw_size": 968
+  },
+  {
+    "id": 645,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_imperial_wrench.ngc",
+    "filename": "linuxcnc_imperial_wrench.ngc",
+    "raw_size": 841
+  },
+  {
+    "id": 646,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_iquad.ngc",
+    "filename": "linuxcnc_iquad.ngc",
+    "raw_size": 6286
+  },
+  {
+    "id": 647,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_lathe-g76.ngc",
+    "filename": "linuxcnc_lathe-g76.ngc",
+    "raw_size": 1505
+  },
+  {
+    "id": 648,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_lathe_g70_71_demo.ngc",
+    "filename": "linuxcnc_lathe_g70_71_demo.ngc",
+    "raw_size": 592
+  },
+  {
+    "id": 649,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_lathe_g7x_quadrants.ngc",
+    "filename": "linuxcnc_lathe_g7x_quadrants.ngc",
+    "raw_size": 1272
+  },
+  {
+    "id": 650,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_lathe_pawn.ngc",
+    "filename": "linuxcnc_lathe_pawn.ngc",
+    "raw_size": 2188
+  },
+  {
+    "id": 651,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_lathecomp.ngc",
+    "filename": "linuxcnc_lathecomp.ngc",
+    "raw_size": 337
+  },
+  {
+    "id": 652,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_leto-xy.ngc",
+    "filename": "linuxcnc_leto-xy.ngc",
+    "raw_size": 514
+  },
+  {
+    "id": 653,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_line.ngc",
+    "filename": "linuxcnc_line.ngc",
+    "raw_size": 666
+  },
+  {
+    "id": 654,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_loadtool.ngc",
+    "filename": "linuxcnc_loadtool.ngc",
+    "raw_size": 1751
+  },
+  {
+    "id": 655,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m250.ngc",
+    "filename": "linuxcnc_m250.ngc",
+    "raw_size": 532
+  },
+  {
+    "id": 656,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m61demo.ngc",
+    "filename": "linuxcnc_m61demo.ngc",
+    "raw_size": 793
+  },
+  {
+    "id": 657,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m6demo.ngc",
+    "filename": "linuxcnc_m6demo.ngc",
+    "raw_size": 2321
+  },
+  {
+    "id": 658,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m70m72-demo.ngc",
+    "filename": "linuxcnc_m70m72-demo.ngc",
+    "raw_size": 778
+  },
+  {
+    "id": 659,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m73-demo.ngc",
+    "filename": "linuxcnc_m73-demo.ngc",
+    "raw_size": 1139
+  },
+  {
+    "id": 660,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m75.ngc",
+    "filename": "linuxcnc_m75.ngc",
+    "raw_size": 621
+  },
+  {
+    "id": 661,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_m76.ngc",
+    "filename": "linuxcnc_m76.ngc",
+    "raw_size": 529
+  },
+  {
+    "id": 662,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_boring.ngc",
+    "filename": "linuxcnc_macros_lathe_boring.ngc",
+    "raw_size": 2183
+  },
+  {
+    "id": 663,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_chamfer.ngc",
+    "filename": "linuxcnc_macros_lathe_chamfer.ngc",
+    "raw_size": 1886
+  },
+  {
+    "id": 664,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_drill.ngc",
+    "filename": "linuxcnc_macros_lathe_drill.ngc",
+    "raw_size": 2106
+  },
+  {
+    "id": 665,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_facing.ngc",
+    "filename": "linuxcnc_macros_lathe_facing.ngc",
+    "raw_size": 1268
+  },
+  {
+    "id": 666,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_go_to_position.ngc",
+    "filename": "linuxcnc_macros_lathe_go_to_position.ngc",
+    "raw_size": 414
+  },
+  {
+    "id": 667,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_probe-hole.ngc",
+    "filename": "linuxcnc_macros_lathe_probe-hole.ngc",
+    "raw_size": 1425
+  },
+  {
+    "id": 668,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_radius.ngc",
+    "filename": "linuxcnc_macros_lathe_radius.ngc",
+    "raw_size": 1652
+  },
+  {
+    "id": 669,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_threading.ngc",
+    "filename": "linuxcnc_macros_lathe_threading.ngc",
+    "raw_size": 1871
+  },
+  {
+    "id": 670,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_lathe_turning.ngc",
+    "filename": "linuxcnc_macros_lathe_turning.ngc",
+    "raw_size": 2141
+  },
+  {
+    "id": 671,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_macros_mill_go_to_position.ngc",
+    "filename": "linuxcnc_macros_mill_go_to_position.ngc",
+    "raw_size": 361
+  },
+  {
+    "id": 672,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_air_scribe.ngc",
+    "filename": "linuxcnc_metric_air_scribe.ngc",
+    "raw_size": 1743
+  },
+  {
+    "id": 673,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_ihs_skip_thc_off.ngc",
+    "filename": "linuxcnc_metric_ihs_skip_thc_off.ngc",
+    "raw_size": 511
+  },
+  {
+    "id": 674,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_material_change.ngc",
+    "filename": "linuxcnc_metric_material_change.ngc",
+    "raw_size": 953
+  },
+  {
+    "id": 675,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_pipe.ngc",
+    "filename": "linuxcnc_metric_pipe.ngc",
+    "raw_size": 40584
+  },
+  {
+    "id": 676,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_ramp_pierce.ngc",
+    "filename": "linuxcnc_metric_ramp_pierce.ngc",
+    "raw_size": 1436
+  },
+  {
+    "id": 677,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_temporary_materials.ngc",
+    "filename": "linuxcnc_metric_temporary_materials.ngc",
+    "raw_size": 962
+  },
+  {
+    "id": 678,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_metric_wrench.ngc",
+    "filename": "linuxcnc_metric_wrench.ngc",
+    "raw_size": 768
+  },
+  {
+    "id": 679,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_mmount.ngc",
+    "filename": "linuxcnc_mmount.ngc",
+    "raw_size": 8833
+  },
+  {
+    "id": 680,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_move.ngc",
+    "filename": "linuxcnc_move.ngc",
+    "raw_size": 934
+  },
+  {
+    "id": 681,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_arc1.ngc",
+    "filename": "linuxcnc_ngcgui_lib_arc1.ngc",
+    "raw_size": 10349
+  },
+  {
+    "id": 682,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_arc2.ngc",
+    "filename": "linuxcnc_ngcgui_lib_arc2.ngc",
+    "raw_size": 1571
+  },
+  {
+    "id": 683,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_backlash.ngc",
+    "filename": "linuxcnc_ngcgui_lib_backlash.ngc",
+    "raw_size": 2404
+  },
+  {
+    "id": 684,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_db25.ngc",
+    "filename": "linuxcnc_ngcgui_lib_db25.ngc",
+    "raw_size": 1564
+  },
+  {
+    "id": 685,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_gosper.ngc",
+    "filename": "linuxcnc_ngcgui_lib_gosper.ngc",
+    "raw_size": 2128
+  },
+  {
+    "id": 686,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_helix.ngc",
+    "filename": "linuxcnc_ngcgui_lib_helix.ngc",
+    "raw_size": 5887
+  },
+  {
+    "id": 687,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_helix_rtheta.ngc",
+    "filename": "linuxcnc_ngcgui_lib_helix_rtheta.ngc",
+    "raw_size": 1027
+  },
+  {
+    "id": 688,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_hole_circle.ngc",
+    "filename": "linuxcnc_ngcgui_lib_hole_circle.ngc",
+    "raw_size": 1431
+  },
+  {
+    "id": 689,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_ihex.ngc",
+    "filename": "linuxcnc_ngcgui_lib_ihex.ngc",
+    "raw_size": 7615
+  },
+  {
+    "id": 690,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_iquad.ngc",
+    "filename": "linuxcnc_ngcgui_lib_iquad.ngc",
+    "raw_size": 6286
+  },
+  {
+    "id": 691,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_lathe_g76base.ngc",
+    "filename": "linuxcnc_ngcgui_lib_lathe_g76base.ngc",
+    "raw_size": 4233
+  },
+  {
+    "id": 692,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_lathe_g76diam.ngc",
+    "filename": "linuxcnc_ngcgui_lib_lathe_g76diam.ngc",
+    "raw_size": 2447
+  },
+  {
+    "id": 693,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_lathe_id.ngc",
+    "filename": "linuxcnc_ngcgui_lib_lathe_id.ngc",
+    "raw_size": 1638
+  },
+  {
+    "id": 694,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_lathe_od.ngc",
+    "filename": "linuxcnc_ngcgui_lib_lathe_od.ngc",
+    "raw_size": 1423
+  },
+  {
+    "id": 695,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_lathe_taper-od.ngc",
+    "filename": "linuxcnc_ngcgui_lib_lathe_taper-od.ngc",
+    "raw_size": 896
+  },
+  {
+    "id": 696,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_ohex.ngc",
+    "filename": "linuxcnc_ngcgui_lib_ohex.ngc",
+    "raw_size": 5380
+  },
+  {
+    "id": 697,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_oquad.ngc",
+    "filename": "linuxcnc_ngcgui_lib_oquad.ngc",
+    "raw_size": 4364
+  },
+  {
+    "id": 698,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_qpex.ngc",
+    "filename": "linuxcnc_ngcgui_lib_qpex.ngc",
+    "raw_size": 4659
+  },
+  {
+    "id": 699,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_qpex_mm.ngc",
+    "filename": "linuxcnc_ngcgui_lib_qpex_mm.ngc",
+    "raw_size": 5408
+  },
+  {
+    "id": 700,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_qpocket.ngc",
+    "filename": "linuxcnc_ngcgui_lib_qpocket.ngc",
+    "raw_size": 18504
+  },
+  {
+    "id": 701,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_rectangle_probe.ngc",
+    "filename": "linuxcnc_ngcgui_lib_rectangle_probe.ngc",
+    "raw_size": 2804
+  },
+  {
+    "id": 702,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_simp.ngc",
+    "filename": "linuxcnc_ngcgui_lib_simp.ngc",
+    "raw_size": 380
+  },
+  {
+    "id": 703,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_slot.ngc",
+    "filename": "linuxcnc_ngcgui_lib_slot.ngc",
+    "raw_size": 2831
+  },
+  {
+    "id": 704,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_cross.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_cross.ngc",
+    "raw_size": 1023
+  },
+  {
+    "id": 705,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_dir.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_dir.ngc",
+    "raw_size": 4113
+  },
+  {
+    "id": 706,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_dot.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_dot.ngc",
+    "raw_size": 1311
+  },
+  {
+    "id": 707,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_entry.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_entry.ngc",
+    "raw_size": 2936
+  },
+  {
+    "id": 708,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_gosper_sub.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_gosper_sub.ngc",
+    "raw_size": 1044
+  },
+  {
+    "id": 709,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_line.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_line.ngc",
+    "raw_size": 666
+  },
+  {
+    "id": 710,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_loadtool.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_loadtool.ngc",
+    "raw_size": 1751
+  },
+  {
+    "id": 711,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_move.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_move.ngc",
+    "raw_size": 934
+  },
+  {
+    "id": 712,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_pointsdata.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_pointsdata.ngc",
+    "raw_size": 1523
+  },
+  {
+    "id": 713,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_utilitysubs_spin.ngc",
+    "filename": "linuxcnc_ngcgui_lib_utilitysubs_spin.ngc",
+    "raw_size": 628
+  },
+  {
+    "id": 714,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ngcgui_lib_xyz.ngc",
+    "filename": "linuxcnc_ngcgui_lib_xyz.ngc",
+    "raw_size": 2330
+  },
+  {
+    "id": 715,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_butterfly-xy.ngc",
+    "filename": "linuxcnc_nurbs_G5_butterfly-xy.ngc",
+    "raw_size": 1732
+  },
+  {
+    "id": 716,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_butterfly-yz.ngc",
+    "filename": "linuxcnc_nurbs_G5_butterfly-yz.ngc",
+    "raw_size": 1732
+  },
+  {
+    "id": 717,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_butterfly-zx.ngc",
+    "filename": "linuxcnc_nurbs_G5_butterfly-zx.ngc",
+    "raw_size": 1731
+  },
+  {
+    "id": 718,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_leto-xy.ngc",
+    "filename": "linuxcnc_nurbs_G5_leto-xy.ngc",
+    "raw_size": 514
+  },
+  {
+    "id": 719,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_nurbs-xy.ngc",
+    "filename": "linuxcnc_nurbs_G5_nurbs-xy.ngc",
+    "raw_size": 331
+  },
+  {
+    "id": 720,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_nurbs-yz.ngc",
+    "filename": "linuxcnc_nurbs_G5_nurbs-yz.ngc",
+    "raw_size": 331
+  },
+  {
+    "id": 721,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_nurbs-zx.ngc",
+    "filename": "linuxcnc_nurbs_G5_nurbs-zx.ngc",
+    "raw_size": 331
+  },
+  {
+    "id": 722,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_trident-xy-yz-zx.ngc",
+    "filename": "linuxcnc_nurbs_G5_trident-xy-yz-zx.ngc",
+    "raw_size": 866
+  },
+  {
+    "id": 723,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_trident-xy.ngc",
+    "filename": "linuxcnc_nurbs_G5_trident-xy.ngc",
+    "raw_size": 354
+  },
+  {
+    "id": 724,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_trident-yz.ngc",
+    "filename": "linuxcnc_nurbs_G5_trident-yz.ngc",
+    "raw_size": 354
+  },
+  {
+    "id": 725,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_nurbs_G5_trident-zx.ngc",
+    "filename": "linuxcnc_nurbs_G5_trident-zx.ngc",
+    "raw_size": 354
+  },
+  {
+    "id": 726,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_od.ngc",
+    "filename": "linuxcnc_od.ngc",
+    "raw_size": 1423
+  },
+  {
+    "id": 727,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_ohex.ngc",
+    "filename": "linuxcnc_ohex.ngc",
+    "raw_size": 5380
+  },
+  {
+    "id": 728,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_oquad.ngc",
+    "filename": "linuxcnc_oquad.ngc",
+    "raw_size": 4364
+  },
+  {
+    "id": 729,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_air_scribe.ngc",
+    "filename": "linuxcnc_plasmac_imperial_air_scribe.ngc",
+    "raw_size": 1748
+  },
+  {
+    "id": 730,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_circles.ngc",
+    "filename": "linuxcnc_plasmac_imperial_circles.ngc",
+    "raw_size": 431
+  },
+  {
+    "id": 731,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_ihs_skip_thc_off.ngc",
+    "filename": "linuxcnc_plasmac_imperial_ihs_skip_thc_off.ngc",
+    "raw_size": 498
+  },
+  {
+    "id": 732,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_ihs_skip_thc_on.ngc",
+    "filename": "linuxcnc_plasmac_imperial_ihs_skip_thc_on.ngc",
+    "raw_size": 488
+  },
+  {
+    "id": 733,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_material_change.ngc",
+    "filename": "linuxcnc_plasmac_imperial_material_change.ngc",
+    "raw_size": 944
+  },
+  {
+    "id": 734,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_ramp_pierce.ngc",
+    "filename": "linuxcnc_plasmac_imperial_ramp_pierce.ngc",
+    "raw_size": 1523
+  },
+  {
+    "id": 735,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_squares.ngc",
+    "filename": "linuxcnc_plasmac_imperial_squares.ngc",
+    "raw_size": 480
+  },
+  {
+    "id": 736,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_temporary_materials.ngc",
+    "filename": "linuxcnc_plasmac_imperial_temporary_materials.ngc",
+    "raw_size": 968
+  },
+  {
+    "id": 737,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_imperial_wrench.ngc",
+    "filename": "linuxcnc_plasmac_imperial_wrench.ngc",
+    "raw_size": 841
+  },
+  {
+    "id": 738,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_air_scribe.ngc",
+    "filename": "linuxcnc_plasmac_metric_air_scribe.ngc",
+    "raw_size": 1743
+  },
+  {
+    "id": 739,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_circles.ngc",
+    "filename": "linuxcnc_plasmac_metric_circles.ngc",
+    "raw_size": 422
+  },
+  {
+    "id": 740,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_ihs_skip_thc_off.ngc",
+    "filename": "linuxcnc_plasmac_metric_ihs_skip_thc_off.ngc",
+    "raw_size": 511
+  },
+  {
+    "id": 741,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_ihs_skip_thc_on.ngc",
+    "filename": "linuxcnc_plasmac_metric_ihs_skip_thc_on.ngc",
+    "raw_size": 496
+  },
+  {
+    "id": 742,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_material_change.ngc",
+    "filename": "linuxcnc_plasmac_metric_material_change.ngc",
+    "raw_size": 953
+  },
+  {
+    "id": 743,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_pipe.ngc",
+    "filename": "linuxcnc_plasmac_metric_pipe.ngc",
+    "raw_size": 40584
+  },
+  {
+    "id": 744,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_ramp_pierce.ngc",
+    "filename": "linuxcnc_plasmac_metric_ramp_pierce.ngc",
+    "raw_size": 1436
+  },
+  {
+    "id": 745,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_squares.ngc",
+    "filename": "linuxcnc_plasmac_metric_squares.ngc",
+    "raw_size": 479
+  },
+  {
+    "id": 746,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_temporary_materials.ngc",
+    "filename": "linuxcnc_plasmac_metric_temporary_materials.ngc",
+    "raw_size": 962
+  },
+  {
+    "id": 747,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmac_metric_wrench.ngc",
+    "filename": "linuxcnc_plasmac_metric_wrench.ngc",
+    "raw_size": 768
+  },
+  {
+    "id": 748,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_plasmatest.ngc",
+    "filename": "linuxcnc_plasmatest.ngc",
+    "raw_size": 13056
+  },
+  {
+    "id": 749,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_pointsdata.ngc",
+    "filename": "linuxcnc_pointsdata.ngc",
+    "raw_size": 1523
+  },
+  {
+    "id": 750,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_polar.ngc",
+    "filename": "linuxcnc_polar.ngc",
+    "raw_size": 398
+  },
+  {
+    "id": 751,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe-hole.ngc",
+    "filename": "linuxcnc_probe-hole.ngc",
+    "raw_size": 1097
+  },
+  {
+    "id": 752,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_back_edge_angle.ngc",
+    "filename": "linuxcnc_probe_back_edge_angle.ngc",
+    "raw_size": 3644
+  },
+  {
+    "id": 753,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_back_left_inside.ngc",
+    "filename": "linuxcnc_probe_back_left_inside.ngc",
+    "raw_size": 3334
+  },
+  {
+    "id": 754,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_back_left_outside.ngc",
+    "filename": "linuxcnc_probe_back_left_outside.ngc",
+    "raw_size": 3274
+  },
+  {
+    "id": 755,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_back_outside.ngc",
+    "filename": "linuxcnc_probe_back_outside.ngc",
+    "raw_size": 2431
+  },
+  {
+    "id": 756,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_back_right_inside.ngc",
+    "filename": "linuxcnc_probe_back_right_inside.ngc",
+    "raw_size": 3311
+  },
+  {
+    "id": 757,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_back_right_outside.ngc",
+    "filename": "linuxcnc_probe_back_right_outside.ngc",
+    "raw_size": 3245
+  },
+  {
+    "id": 758,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_back_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_back_edge_angle.ngc",
+    "raw_size": 3644
+  },
+  {
+    "id": 759,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_back_left_inside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_back_left_inside.ngc",
+    "raw_size": 3334
+  },
+  {
+    "id": 760,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_back_left_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_back_left_outside.ngc",
+    "raw_size": 3274
+  },
+  {
+    "id": 761,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_back_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_back_outside.ngc",
+    "raw_size": 2431
+  },
+  {
+    "id": 762,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_back_right_inside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_back_right_inside.ngc",
+    "raw_size": 3311
+  },
+  {
+    "id": 763,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_back_right_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_back_right_outside.ngc",
+    "raw_size": 3245
+  },
+  {
+    "id": 764,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_cal_round_boss.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_cal_round_boss.ngc",
+    "raw_size": 8479
+  },
+  {
+    "id": 765,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_cal_round_pocket.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_cal_round_pocket.ngc",
+    "raw_size": 6004
+  },
+  {
+    "id": 766,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_cal_square_boss.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_cal_square_boss.ngc",
+    "raw_size": 6064
+  },
+  {
+    "id": 767,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_cal_square_pocket.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_cal_square_pocket.ngc",
+    "raw_size": 5017
+  },
+  {
+    "id": 768,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_corner_x_minus_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_corner_x_minus_edge_angle.ngc",
+    "raw_size": 4762
+  },
+  {
+    "id": 769,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_corner_x_plus_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_corner_x_plus_edge_angle.ngc",
+    "raw_size": 4751
+  },
+  {
+    "id": 770,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_corner_y_minus_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_corner_y_minus_edge_angle.ngc",
+    "raw_size": 4764
+  },
+  {
+    "id": 771,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_corner_y_plus_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_corner_y_plus_edge_angle.ngc",
+    "raw_size": 4749
+  },
+  {
+    "id": 772,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_front_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_front_edge_angle.ngc",
+    "raw_size": 3644
+  },
+  {
+    "id": 773,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_front_left_inside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_front_left_inside.ngc",
+    "raw_size": 3375
+  },
+  {
+    "id": 774,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_front_left_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_front_left_outside.ngc",
+    "raw_size": 3278
+  },
+  {
+    "id": 775,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_front_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_front_outside.ngc",
+    "raw_size": 2436
+  },
+  {
+    "id": 776,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_front_right_inside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_front_right_inside.ngc",
+    "raw_size": 3464
+  },
+  {
+    "id": 777,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_front_right_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_front_right_outside.ngc",
+    "raw_size": 3302
+  },
+  {
+    "id": 778,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_left_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_left_edge_angle.ngc",
+    "raw_size": 3634
+  },
+  {
+    "id": 779,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_left_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_left_outside.ngc",
+    "raw_size": 2432
+  },
+  {
+    "id": 780,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_rect_boss.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_rect_boss.ngc",
+    "raw_size": 4567
+  },
+  {
+    "id": 781,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_rect_pocket.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_rect_pocket.ngc",
+    "raw_size": 3859
+  },
+  {
+    "id": 782,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_ridge_x.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_ridge_x.ngc",
+    "raw_size": 3257
+  },
+  {
+    "id": 783,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_ridge_y.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_ridge_y.ngc",
+    "raw_size": 3326
+  },
+  {
+    "id": 784,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_right_edge_angle.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_right_edge_angle.ngc",
+    "raw_size": 3652
+  },
+  {
+    "id": 785,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_right_outside.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_right_outside.ngc",
+    "raw_size": 2446
+  },
+  {
+    "id": 786,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_round_boss.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_round_boss.ngc",
+    "raw_size": 5146
+  },
+  {
+    "id": 787,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_round_pocket.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_round_pocket.ngc",
+    "raw_size": 4194
+  },
+  {
+    "id": 788,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_valley_x.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_valley_x.ngc",
+    "raw_size": 2870
+  },
+  {
+    "id": 789,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_valley_y.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_valley_y.ngc",
+    "raw_size": 2826
+  },
+  {
+    "id": 790,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_x_minus.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_x_minus.ngc",
+    "raw_size": 2203
+  },
+  {
+    "id": 791,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_x_minus_wco.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_x_minus_wco.ngc",
+    "raw_size": 2923
+  },
+  {
+    "id": 792,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_x_plus.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_x_plus.ngc",
+    "raw_size": 2185
+  },
+  {
+    "id": 793,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_x_plus_wco.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_x_plus_wco.ngc",
+    "raw_size": 2904
+  },
+  {
+    "id": 794,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_y_minus.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_y_minus.ngc",
+    "raw_size": 2205
+  },
+  {
+    "id": 795,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_y_minus_wco.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_y_minus_wco.ngc",
+    "raw_size": 2906
+  },
+  {
+    "id": 796,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_y_plus.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_y_plus.ngc",
+    "raw_size": 2190
+  },
+  {
+    "id": 797,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_y_plus_wco.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_y_plus_wco.ngc",
+    "raw_size": 2894
+  },
+  {
+    "id": 798,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_z_minus.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_z_minus.ngc",
+    "raw_size": 1663
+  },
+  {
+    "id": 799,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_z_minus_sub.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_z_minus_sub.ngc",
+    "raw_size": 2186
+  },
+  {
+    "id": 800,
+    "arena": "gcode",
+    "domain": "gcode",
+    "rel_path": "blind_datasets/gcode/linuxcnc_probe_basic_probe_macros_probe_z_minus_wco.ngc",
+    "filename": "linuxcnc_probe_basic_probe_macros_probe_z_minus_wco.ngc",
+    "raw_size": 2622
+  }
+]

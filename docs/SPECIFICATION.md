@@ -1,127 +1,149 @@
-# DMC Binary File Format Specification (v2.0)
+# DMC 7.0 Container & Chunk Specification
 
-**Project Name:** DMC — Dynamic Multidimensional Compression  
-**Magic Identifier:** `b"DMC2"` (`0x44, 0x4D, 0x43, 0x32`)  
-**Standard Extension:** `.dmc`  
-**Byte Order:** Little-Endian for all multi-byte integers  
-
----
-
-## 1. Overview and Design Philosophy
-
-The DMC container format is designed for **mathematically exact, zero-loss image representation**. It bridges spectral, spatial, and structural redundancy through dynamic multidimensional transforms.
-
-The format supports:
-- Arbitrary image dimensions up to $2^{32}-1 \times 2^{32}-1$.
-- 1-channel (Grayscale/Luma), 3-channel (RGB), and 4-channel (RGBA) color representations.
-- Modular bit-exact reversible color transforms in the algebraic ring $\mathbb{Z}_{256}$.
-- Adaptive dual-mode structural routing:
-  - **Pipeline Mode 0 (Global Multidimensional Palette & 2D Index Mapping)**
-  - **Pipeline Mode 1 (Continuous-Tone 2D Spatial-Spectral Adaptive Filtering)**
+**Project:** DMC 7.0 (Dynamic Multidimensional Compression)  
+**Standard Extensions:** `.dmc` (single-file / stream), `.dmca` (solid multi-file archive)  
+**Byte Order:** Little-Endian for all multi-byte integers unless explicitly noted  
+**Status:** Frozen Production Specification (`dmc-v7-research` branch)  
 
 ---
 
-## 2. Container Layout
+## 1. Universal Container Layouts
 
-A DMC file consists of a fixed **20-byte Header** followed immediately by the **Compressed Payload**:
+To eliminate framing overhead across all data scales while preserving 100% bit-exact losslessness, DMC 7.0 specifies three tiered container layouts based on input size:
 
 ```
-+-------------------------------------------------------+
-|                    DMC File Header                    |
-|                       (20 Bytes)                      |
-+-------------------------------------------------------+
-|                   Compressed Payload                  |
-|                   (Variable Length)                   |
-+-------------------------------------------------------+
+Tier 1: Sub-1 KB Micro Container (2-Byte Header + Static Shipped Prior)
++---------------+---------------+---------------------------------------+
+| Byte 0 (Flag) | Byte 1 (Size) | Compressed Payload (using 2KB Prior)  |
+| 1 Byte        | 1 Byte        | Variable Length                       |
++---------------+---------------+---------------------------------------+
+
+Tier 2: Single-Chunk Container (5-Byte Compact Header for 1 KB to 64 MB)
++---------------+---------------+-----------------------+---------------+
+| Magic (0x5C)  | Codec ID      | Uncompressed Len (LE) | Payload       |
+| 1 Byte        | 1 Byte        | 32-bit Integer        | Variable Len  |
++---------------+---------------+-----------------------+---------------+
+
+Tier 3: Multi-Chunk Universal Container (18-Byte Header for Multi-Chunk Streams)
++-------------------------------+-----------------------+---------------+
+| Dmc5Header (18 Bytes)         | Chunk 0 Header (13 B) | Chunk 0 Data  | ...
++-------------------------------+-----------------------+---------------+
 ```
 
 ---
 
-## 3. Header Specification (20 Bytes)
+## 2. Header Specifications
 
-| Offset (Bytes) | Field Name | Data Type | Description |
+### 2.1 Tier 1: Sub-1 KB Compact Header (2 Bytes)
+Used when input length $< 1,024$ bytes and compact mode is enabled:
+- **Byte 0:** `(0x80) | ((codec_tag & 0x07) << 4) | (((uncompressed_len >> 8) & 0x03))`
+  - Bit 7: `1` (indicates compact 2-byte header).
+  - Bits 6..4: Codec tag:
+    - `0 = STORED`
+    - `1 = ZSTD_WITH_PRIOR` (compressed against static 2,048-byte dictionary)
+    - `2 = BROTLI`
+    - `3 = ZSTD_RAW`
+    - `4 = BZIP2`
+    - `5 = SPECIALIST`
+  - Bits 1..0: Most significant 2 bits of 10-bit uncompressed length (0..1023).
+- **Byte 1:** Least significant 8 bits of uncompressed length.
+- **Shipped Prior:** Employs canonical 2,048-byte static dictionary table defined in `dmc_core/src/prior_dict.rs`.
+
+### 2.2 Tier 2: Single-Chunk Header (5 Bytes)
+Used for single-chunk payloads (1 KB to 64 MB):
+- **Byte 0:** Magic identifier `0x5C` (`DMC_COMPACT_5BYTE_MAGIC`).
+- **Byte 1:** `codec_id` (u8) identifying encoding strategy.
+- **Bytes 2..5:** 32-bit unsigned integer (Little-Endian) specifying exact original uncompressed length.
+- **Followed by:** Compressed chunk payload.
+
+### 2.3 Tier 3: Universal Multi-Chunk Header (18 Bytes)
+Used when payload spans multiple chunks:
+| Offset | Field Name | Data Type | Description |
 |---|---|---|---|
-| `0x00 .. 0x03` | `magic` | `[u8; 4]` | Magic identifier: ASCII `DMC2` (`0x44, 0x4D, 0x43, 0x32`). |
-| `0x04 .. 0x07` | `width` | `u32` (LE) | Image width in pixels ($W \ge 1$). |
-| `0x08 .. 0x0B` | `height` | `u32` (LE) | Image height in pixels ($H \ge 1$). |
-| `0x0C` | `channels` | `u8` | Number of image channels: `1` (Gray), `3` (RGB), `4` (RGBA). |
-| `0x0D` | `pipeline_mode` | `u8` | Processing pipeline mode: `0 = Palette`, `1 = Continuous2D`. |
-| `0x0E` | `submode` | `u8` | Mode parameter: Palette size $K$ (if Mode 0) or Color Transform (if Mode 1). |
-| `0x0F` | `entropy_strategy`| `u8` | Entropy model: `0 = Default`, `1 = Filtered`. |
-| `0x10 .. 0x13` | `payload_size` | `u32` (LE) | Exact byte length of the compressed payload following the header. |
+| `0x00 .. 0x03` | `magic` | `[u8; 4]` | ASCII `DMC5` (`0x44, 0x4D, 0x43, 0x35`). |
+| `0x04` | `version` | `u8` | Container version (`0x05`). |
+| `0x05` | `flags` | `u8` | Bit flags: bit 0 = checksummed, bit 1 = solid. |
+| `0x06 .. 0x0D` | `original_len` | `u64` (LE) | 64-bit uncompressed file length. |
+| `0x0E .. 0x0F` | `chunk_count` | `u16` (LE) | Number of chunks in container (1..65535). |
+| `0x10 .. 0x11` | `header_crc16` | `u16` (LE) | CRC-16-CCITT checksum over bytes `0x00..0x0F`. |
+
+### 2.4 Multi-Chunk Header Framing (13 Bytes per Chunk)
+Each chunk within a multi-chunk container is preceded by a 13-byte chunk descriptor:
+| Offset | Field Name | Data Type | Description |
+|---|---|---|---|
+| `0x00` | `codec_id` | `u8` | Strategy identifier for this chunk. |
+| `0x01 .. 0x04` | `uncompressed_len` | `u32` (LE) | Original byte count of chunk payload. |
+| `0x05 .. 0x08` | `compressed_len` | `u32` (LE) | Byte length of compressed chunk payload. |
+| `0x09 .. 0x0C` | `chunk_crc32c` | `u32` (LE) | CRC32C (Castagnoli) checksum of uncompressed chunk data. |
 
 ---
 
-## 4. Pipeline Mode 0: Global Multidimensional Palette
+## 3. Codec Identifiers
 
-When an image contains $K \le 256$ unique colors (e.g. screenshots, flat graphics, user interfaces, anime artwork, typography, and badges), `pipeline_mode` is set to `0`.
-
-### Submode Byte
-The `submode` byte encodes the cardinality $K$:
-- Value `1 .. 255`: Exactly $K$ palette entries.
-- Value `0`: Exactly $256$ palette entries.
-
-### Payload Structure
-```
-+-------------------------------------------------------+
-| Palette Table: K * channels bytes                     |
-| Color 0: [c0, c1, ...], Color 1: [c0, c1, ...], ...   |
-+-------------------------------------------------------+
-| Compressed 2D Predictive Index Bitstream              |
-| (Deflate Level 9 Stream of filtered scanlines)        |
-+-------------------------------------------------------+
-```
-
-### 2D Index Scanline Filtering
-The 2D index array $M(x, y) \in [0, K-1]$ is serialized scanline by scanline ($y = 0 \dots H-1$).
-Each scanline begins with a **1-byte Filter Identifier**:
-- `0x00 (None)`: $\hat{I} = 0$
-- `0x01 (Left)`: $\hat{I} = M(x-1, y)$
-- `0x02 (Up)`: $\hat{I} = M(x, y-1)$
-- `0x03 (Average)`: $\hat{I} = \lfloor(M(x-1, y) + M(x, y-1)) / 2\rfloor$
-- `0x04 (Paeth)`: Standard Paeth linear contour predictor
-- `0x05 (MED)`: LOCO-I / Median Edge Detector
-
-For each pixel:
-$$\Delta(x, y) = (M(x, y) - \hat{I}(x, y)) \pmod{256}$$
-
-The decoder reverses this deterministically:
-$$M(x, y) = (\Delta(x, y) + \hat{I}(x, y)) \pmod{256}$$
+| Codec ID | Constant Name | Strategy Description |
+|---|---|---|
+| `0x00` | `CODEC_STORED` | Uncompressed passthrough (guarantees bounded expansion on noise). |
+| `0x01` | `CODEC_FALLBACK_ZSTD` | Zstandard level 22 with ultra/long window. |
+| `0x02` | `CODEC_IMAGE_SPEC` | 2D Spatial MED / YCoCg-R / Palette / Wavelet Image Specialist. |
+| `0x03` | `CODEC_MESH_SPEC` | 3D Mesh Topological Deduplication & Normal XOR Synthesis. |
+| `0x04` | `CODEC_TABULAR_SPEC` | Columnar transposition and delta-varint encoding. |
+| `0x05` | `CODEC_GCODE_SPEC` | Kinematic multi-axis trajectory 2nd-order delta modeling. |
+| `0x06` | `CODEC_AUDIO_SPEC` | 16-bit PCM Linear Predictive Coding (LPC) & stereo decorrelation. |
+| `0x07` | `CODEC_NUMERIC_SPEC` | IEEE-754 floating point bit-shuffling and delta planes. |
+| `0x08` | `CODEC_POINTCLOUD_SPEC`| Stride-XOR spatial quantization and morton ordering. |
+| `0x09` | `CODEC_TEXT_SPEC` | Word-level predictive dictionary & BWT/MTF clustering. |
+| `0x0C` | `CODEC_DMC6_PAQ` | DMC 6.0/7.0 PAQ Context Mixer with APM maps. |
+| `0x10` | `CODEC_FALLBACK_BZIP2`| Bzip2 block-sorting fallback (level 9). |
+| `0x20` | `CODEC_FALLBACK_BROTLI`| Brotli high-quality LZ77+Huffman fallback (level 9/11). |
 
 ---
 
-## 5. Pipeline Mode 1: Continuous-Tone 2D Spatial-Spectral Adaptive
+## 4. Solid Multi-File Archive Format (`.dmca`)
 
-When an image contains complex continuous tones, natural photography, or multi-stop gradients ($K > 256$), `pipeline_mode` is set to `1`.
+Solid archives bundle multi-file folder hierarchies into contiguous streams with similarity clustering:
 
-### Submode Byte (Color Transform Mode)
-- `0x00 (None)`: Direct RGB / Grayscale representation.
-- `0x01 (GCS)`: Unimodular Green-Centric Subtraction in the algebraic ring $\mathbb{Z}_{256}$:
-  - Forward:
-    $$R' = (R - G) \pmod{256}$$
-    $$G' = G$$
-    $$B' = (B - G) \pmod{256}$$
-  - Inverse:
-    $$R = (R' + G') \pmod{256}$$
-    $$G = G'$$
-    $$B = (B' + G') \pmod{256}$$
+### 4.1 Delta Varint File Table Skeleton
+To prevent metadata explosion on small folder structures, DMC 7.0 delta-encodes paths:
+1. `file_count`: LEB128 varint.
+2. For each file entry:
+   - `shared_prefix_len`: LEB128 varint (bytes shared with previous file's path).
+   - `suffix_len`: LEB128 varint.
+   - `suffix_bytes`: UTF-8 path remainder.
+   - `file_size`: LEB128 varint.
+   - `file_crc32c`: 4-byte CRC32C.
+3. Skeleton metadata on small directory skeletons is compressed to **$\le 40$ bytes** (37 bytes measured).
 
-### Interleaved Scanline Filtering
-Channels are interleaved at each coordinate:
-$$\{ c_0(x, y), c_1(x, y), \dots, c_{C-1}(x, y) \}$$
-Each scanline begins with a **1-byte Filter Identifier** ($0..5$).
-The filter predictor predicts the same channel from causal neighbors ($W, N, NW$).
-The difference byte is:
-$$\Delta_c(x, y) = (c(x, y) - \hat{c}(x, y)) \pmod{256}$$
+### 4.2 Solid Similarity Clustering
+Files are sorted before solid packing:
+1. Exact file extension / MIME type clustering.
+2. Jaccard similarity ordering over 4-gram structural min-hashes.
+3. Continuous solid payload stream passed to container compressor.
 
 ---
 
-## 6. Mathematical Exactness Guarantee
+## 5. Reversible Container Openers
 
-For all valid DMC streams:
-$$\text{Decode}(\text{Encode}(I)) \equiv I$$
-Exact equality is verified at the raw byte level:
-- No quantization.
-- No floating-point operations.
-- All operations are integer ring morphisms with determinant $\det(J) = 1$.
+DMC 7.0 includes container opening engines that un-deflate encapsulated streams, compress raw payloads with domain specialists, and reconstruct original container files byte-for-byte:
 
+1. **ZIP / DOCX / XLSX / PPTX / JAR / APK:**
+   - Parses local file headers and central directory entries.
+   - Deflate stream recovery: performs brute-force parameter estimation (`window_bits`, `mem_level`, `strategy`) or computes XOR bitstream patch to ensure 100% bit-exact reconstruction.
+2. **PNG Container Opener (`container_opener.rs`):**
+   - Extracts all contiguous `IDAT` chunks into a unified RFC 1950 zlib stream.
+   - Reconstructs exact chunk boundaries, chunk CRCs, and ancillary chunks (`IHDR`, `PLTE`, `tEXt`, `IEND`).
+3. **JPEG Container Opener (`images/jpeg.rs`):**
+   - Parses SOI, APPn, DQT, SOF, DHT, SOS, and EOI markers.
+   - Separates marker structural syntax from entropy scan data.
+4. **PDF Container Opener (`archive/pdf.rs`):**
+   - Identifies `/Filter /FlateDecode` streams in PDF objects.
+   - Inflates inner payloads for text/image context modeling while maintaining original xref offsets.
+
+---
+
+## 6. Video Specialist Frame Differencing (`video/mod.rs`)
+
+Lossless frame sequence encoding:
+- **Keyframes (I-frames, flag `0x00`):** Raw spatial pixel planes.
+- **Predictive Frames (P-frames, flag `0x01`):** Temporal delta differencing:
+  $$\Delta_t(x, y) = F_t(x, y) \ominus F_{t-1}(x, y) \pmod{256}$$
+- Reversibility: Decoded via exact modular addition $F_t = F_{t-1} \oplus \Delta_t \pmod{256}$.

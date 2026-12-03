@@ -1,10 +1,24 @@
 [package]
 name = "dmc_core"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
+[[bin]]
+name = "dmc"
+path = "src/main.rs"
+
+[lib]
+name = "dmc_core"
+path = "src/lib.rs"
+
 [dependencies]
+brotli = "9.1.1"
+bzip2 = "0.6.1"
 clap = { version = "4.6.7", features = ["derive"] }
-flate2 = "1.1.11"
+flate2 = { version = "1.1.11", features = ["zlib"] }
 image = { version = "0.25.10", default-features = false, features = ["png"] }
-zlib-rs = "0.6.8"
+libz-sys = "1.1"
+lzma-rs = "0.3.0"
+xz2 = "0.1.7"
+zlib-rs = { version = "0.6.8", features = ["__internal-api"] }
+zstd = "0.13"

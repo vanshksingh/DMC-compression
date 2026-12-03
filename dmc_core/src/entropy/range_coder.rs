@@ -9,6 +9,7 @@ pub struct RangeEncoder {
     cache: u8,
     cache_size: usize,
     buffer: Vec<u8>,
+    first: bool,
 }
 
 impl RangeEncoder {
@@ -19,6 +20,7 @@ impl RangeEncoder {
             cache: 0,
             cache_size: 0,
             buffer: Vec::with_capacity(4096),
+            first: true,
         }
     }
 
@@ -37,19 +39,24 @@ impl RangeEncoder {
 
         // Renormalization with carry handling
         while self.range < TOP {
+            let next_cache = (self.low >> 24) as u8;
             if self.low < 0xFF00_0000 {
-                self.output_byte(self.cache);
-                for _ in 0..self.cache_size {
-                    self.output_byte(0xFF);
+                if !self.first {
+                    self.buffer.push(self.cache);
+                    for _ in 0..self.cache_size {
+                        self.buffer.push(0xFF);
+                    }
+                } else {
+                    self.first = false;
                 }
-                self.cache = (self.low >> 24) as u8;
+                self.cache = next_cache;
                 self.cache_size = 0;
             } else if self.low >= 0x1_0000_0000 {
-                self.output_byte(self.cache.wrapping_add(1));
+                self.buffer.push(self.cache.wrapping_add(1));
                 for _ in 0..self.cache_size {
-                    self.output_byte(0x00);
+                    self.buffer.push(0x00);
                 }
-                self.cache = (self.low >> 24) as u8;
+                self.cache = next_cache;
                 self.cache_size = 0;
             } else {
                 self.cache_size += 1;
@@ -59,11 +66,7 @@ impl RangeEncoder {
         }
     }
 
-    #[inline(always)]
-    fn output_byte(&mut self, b: u8) {
-        // Skip dummy first output
-        self.buffer.push(b);
-    }
+
 
     /// Encode an equiprobable raw bit (p = 0.5)
     #[inline(always)]
@@ -80,31 +83,31 @@ impl RangeEncoder {
 
     /// Flushes remaining bits into the output buffer
     pub fn finish(mut self) -> Vec<u8> {
-        // Flush carry cache
+        let next_cache = (self.low >> 24) as u8;
         if self.low < 0xFF00_0000 {
-            self.output_byte(self.cache);
-            for _ in 0..self.cache_size {
-                self.output_byte(0xFF);
+            if !self.first {
+                self.buffer.push(self.cache);
+                for _ in 0..self.cache_size {
+                    self.buffer.push(0xFF);
+                }
             }
-            self.cache = (self.low >> 24) as u8;
+            self.cache = next_cache;
+            self.cache_size = 0;
         } else if self.low >= 0x1_0000_0000 {
-            self.output_byte(self.cache.wrapping_add(1));
+            self.buffer.push(self.cache.wrapping_add(1));
             for _ in 0..self.cache_size {
-                self.output_byte(0x00);
+                self.buffer.push(0x00);
             }
-            self.cache = (self.low >> 24) as u8;
+            self.cache = next_cache;
+            self.cache_size = 0;
         }
-        self.output_byte(self.cache);
+        self.buffer.push(self.cache);
 
         // Output remaining 3 bytes of low
-        self.output_byte((self.low >> 16) as u8);
-        self.output_byte((self.low >> 8) as u8);
-        self.output_byte(self.low as u8);
+        self.buffer.push((self.low >> 16) as u8);
+        self.buffer.push((self.low >> 8) as u8);
+        self.buffer.push(self.low as u8);
 
-        // Remove the very first uninitialized cache byte if present
-        if !self.buffer.is_empty() {
-            self.buffer.remove(0);
-        }
         self.buffer
     }
 }

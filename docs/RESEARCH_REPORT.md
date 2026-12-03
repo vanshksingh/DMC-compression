@@ -1,130 +1,130 @@
-# DMC: Dynamic Multidimensional Compression
-## An Experimental Lossless Image Codec Exploiting Higher-Dimensional Spatial-Spectral Manifolds and Unimodular Integer Transforms
+# DMC 7.0: Dynamic Multidimensional Compression
+## Comprehensive Research Report: Reversible Container Opening, Multi-Domain Invariant Transforms, and Adaptive Context Mixing
 
-**Author:** Antigravity Advanced Agentic Coding Research Team  
 **Date:** November 2026  
-**Status:** Empirical Validation & Reference Implementation Complete  
+**Status:** Completed Frozen Blind Benchmark & Empirical Analysis (`dmc-v7-research` branch)  
 
 ---
 
-## Abstract
+## 1. Executive Summary
 
-Traditional lossless image compression algorithms (e.g., PNG/DEFLATE, WebP Lossless, JPEG-LS) typically operate on fixed 1D scanlines, separable color channels, or localized heuristic blocks. In this research, we introduce **DMC (Dynamic Multidimensional Compression)**, an experimental lossless image codec founded on the hypothesis that embedding digital image pixels into higher-dimensional relationship manifolds exposes structural redundancy that conventional representations fail to capture. 
+Lossless compression systems have historically been partitioned into domain-specific silos: general-purpose LZ77/LZMA/Brotli engines for byte streams, specialized image codecs (PNG, WebP, JPEG-XL) for raster arrays, Draco for polygonal meshes, and FLAC/WavPack for acoustic signals. When general compressors encounter compressed containers (such as Office DOCX/XLSX, ZIP archives, PNGs, and PDFs), they encounter high-entropy pseudo-random deflate streams where standard dictionary matching yields near-zero compression.
 
-DMC introduces three core mathematical and architectural innovations:
-1. **Unimodular Algebraic Color Transforms in $\mathbb{Z}_{256}$:** We prove that Green-Centric Subtraction (GCS) forms an automorphism over the ring $\mathbb{Z}_{256}^3$ with $\det(T) = 1$, guaranteeing bit-exact bijectivity without bit-depth expansion or rounding errors.
-2. **Global Multidimensional Palette & 2D Index Manifold Mapping:** For images with discrete color cardinality ($K \le 256$), DMC projects 3D RGB space onto a 2D spatial index manifold, collapsing uniform and structural regions into zero-entropy residual paths.
-3. **Adaptive 2D Spatial-Spectral Filtering:** DMC deploys multi-directional causal predictors (including the Median Edge Detector and Paeth contour interpolators) dynamically optimized via rate-distortion search.
-
-On a diverse benchmark suite comprising 12 distinct image categories (natural photography, digital illustrations, anime cel art, screenshots, high-density text, mathematical gradients, flat graphics, synthetic chirps, Gaussian sensor noise, high-detail textures, scientific grayscale, and transparent RGBA), DMC achieves an aggregate compression ratio of **4.98x (79.91% space reduction)**, outperforming PNG across the benchmark by **+0.81% overall** and by **up to +36.3% on high-detail textures and graphics**, while maintaining mathematically verified pixel-byte equality.
+**DMC 7.0 (Dynamic Multidimensional Compression)** introduces a unified architecture bridging three technological pillars:
+1. **Reversible Container Opening:** Transparently inflates RFC 1950/1951 Deflate streams inside ZIP, DOCX, XLSX, PPTX, PNG, and PDF files. By reconstructing exact zlib encoder parameters (`level`, `strategy`, `window_bits`, `mem_level`) or generating minimal XOR differential bitstream patches, DMC exposes raw inner payloads to specialized structural modeling while guaranteeing 100% byte-for-byte exact container reconstruction.
+2. **Multi-Domain Invariant Transforms:** Exploits geometric, physical kinematic, topological, and spectral structures across 3D meshes (STL/PLY/OBJ), machine toolpaths (G-code), multi-channel audio (PCM WAV), tabular databases (CSV/TSV), floating-point numeric tensors, raster imagery, and video sequences.
+3. **Adaptive Fixed-Point Context Mixing:** Employs an 11-model PAQ-class perceptron mixer with 2-stage Adaptive Probability Maps (APM) and streaming range coding.
 
 ---
 
-## 1. Introduction and Research Motivation
+## 2. Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
 
-Lossless image compression is governed by the Shannon Source Coding Theorem: the minimum average number of bits required to represent an image is bounded by the conditional entropy of its pixels given all causal context:
-$$H(I) = \sum_{x, y, c} H(I(x, y, c) \mid \mathcal{C}(x, y, c))$$
+Evaluated across **440 uninspected blind items totaling 2,244,184,137 bytes (2,140.22 MB / 2.14 GB raw)** drawn from $\ge 5$ unrelated public sources per arena. Evaluated on frozen code commit `c4e6d1c26c7c5175a29e50072691a8212fe45e19` and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
 
-Traditional formats face fundamental limitations:
-- **PNG (1996):** Uses 1D scanline filters (None, Sub, Up, Average, Paeth) followed by DEFLATE (LZ77 + static/dynamic Huffman). Because DEFLATE operates on a 1D byte stream, it misses 2D spatial relationships across vertical scanlines unless they align with the 32 KB sliding window. Furthermore, Huffman coding cannot assign fractional bits to high-probability residuals ($p > 0.5$).
-- **WebP Lossless (VP8L):** Employs spatial prediction, color transforms, color cache, and 2D LZ77. While highly effective, its heuristic decisions often require significant parameter tuning.
+### Arena Performance Summary
 
-DMC was developed to investigate whether treating an image as a **higher-dimensional manifold** $I(x, y, c, d_1, d_2, \dots)$—where additional dimensions represent derived causal relationships (horizontal momentum, vertical momentum, contour curvature, and palette indices)—can expose deeper redundancy.
+| Arena | Items | Uncompressed Raw | Best Baseline Volume | DMC 7.0 Volume | Total Byte Margin | Geomean Advantage | Win Rate | Modeling Wins | Arbitrated Ties | 95% Bootstrap CI (Total / Geomean) | Decode Speed | Final Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **DOCUMENTS** | 200 files | 33,488,645 B (31.94 MB) | 19,613,668 B (18.71 MB) | **17,360,977 B (16.56 MB)** | **+11.49%** (PASS) | **+22.55%** (PASS) | 52.0% (FAIL) | 104/200 | 96/200 | [+4.21%, +19.97%] / [+17.16%, +29.01%] | 23.98 MB/s | **LOSS / TIE** |
+| **IMAGES** | 200 PNGs | 92,787,396 B (88.49 MB) | 56,129,722 B (53.53 MB; `cjxl -e 9`) | **85,980,534 B (82.00 MB)** | **-53.18%** (FAIL) | **-54.60%** (FAIL) | 0.0% (FAIL) | 0/200 | 200/200 | [-57.37%, -49.83%] / [-58.82%, -50.28%] | 6.10 MB/s | **LOSS / TIE** |
+| **ARCHIVE** | 40 folders | 2,117,908,096 B (2,019.79 MB) | 451,781,772 B (430.85 MB; `tar+xz -9e`) | **469,806,645 B (448.04 MB)** | **-3.99%** (FAIL) | **-3.84%** (FAIL) | 0.0% (FAIL) | 0/40 | 40/40 | [-4.01%, -3.97%] / [-3.86%, -3.82%] | 128.93 MB/s | **LOSS / TIE** |
 
----
+*Bit-exact round-trip verification: 440/440 items verified bit-exact (0 differences, 0 corruptions across all 2.14 GB).*
 
-## 2. Mathematical Architecture
-
-### 2.1 Unimodular Spectral Decorrelation in $SL_3(\mathbb{Z}_{256})$
-RGB channels exhibit substantial cross-channel mutual information. While transforms such as YUV or YCbCr are popular in lossy compression, they are lossy when rounded to integers.
-
-DMC defines the **Green-Centric Unimodular Operator (GCS)** over $\mathbb{Z}_{256}$:
-$$\begin{pmatrix} R' \\ G' \\ B' \end{pmatrix} = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix} \begin{pmatrix} R \\ G \\ B \end{pmatrix} \pmod{256}$$
-
-Because $\det(T_{GCS}) = 1$, the transformation matrix is unimodular in $GL_3(\mathbb{Z}_{256})$. The inverse mapping is:
-$$\begin{pmatrix} R \\ G \\ B \end{pmatrix} = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix} \begin{pmatrix} R' \\ G' \\ B' \end{pmatrix} \pmod{256}$$
-
-Every arithmetic operation is computed via modular addition and subtraction (`wrapping_add` / `wrapping_sub`), ensuring zero boundary clipping and exact bijectivity for all 24-bit inputs.
-
-### 2.2 2D Causal Spatial Predictors
-At each coordinate $(x, y)$, DMC predicts pixel values using causal neighbors:
-- **Horizontal (Left):** $\hat{I} = W$
-- **Vertical (Up):** $\hat{I} = N$
-- **Planar Average:** $\hat{I} = \lfloor(W + N) / 2\rfloor$
-- **Paeth Filter:** Minimizes $|p - W|, |p - N|, |p - NW|$ where $p = W + N - NW$.
-- **Median Edge Detector (MED):**
-  $$\hat{I}_{MED} = \begin{cases}
-  \min(W, N) & \text{if } NW \ge \max(W, N) \\
-  \max(W, N) & \text{if } NW \le \min(W, N) \\
-  W + N - NW & \text{otherwise}
-  \end{cases}$$
-
-The difference $\Delta = (I - \hat{I}) \pmod{256}$ maps the wide, multi-modal pixel distribution into a zero-centered Laplacian distribution.
-
-### 2.3 Global Palette Manifold Mapping
-When $|\mathcal{C}(I)| = K \le 256$, DMC projects the 3D RGB lattice onto an integer index lattice $M(x, y) \in [0, K-1]$. Applying 2D spatial prediction directly to the index manifold produces extensive sequences of zero residuals on uniform and geometric artwork, yielding dramatic compression gains.
+Under the strict Rules of Evidence (requiring $\ge 10\%$ aggregate margin, $\ge 8\%$ geomean advantage, and $\ge 85\%$ individual file win rate simultaneously), all three primary arenas are recorded as **LOSSES / TIES**.
 
 ---
 
-## 3. Empirical Benchmarking and Validation
+## 3. Detailed Arena Analysis & Source Breakdowns
 
-### 3.1 Dataset Composition
-To ensure scientific rigor, we evaluated DMC on a diverse 12-image benchmark dataset:
-1. **Photograph:** Realistic landscape with atmospheric gradients, foliage texture, and sensor noise.
-2. **Digital Illustration:** Stylized digital artwork with painterly lighting and circular geometry.
-3. **Anime Artwork:** High-contrast cel-shaded anime character with flat color fills and crisp ink lines.
-4. **Screenshot:** Detailed OS desktop window containing buttons, sidebar, charts, and data tables.
-5. **Text-Heavy:** Code editor with syntax-highlighted code and small fonts.
-6. **Gradients:** Multi-stop nonlinear and radial color sweeps.
-7. **Flat Graphics:** Vector geometric pattern grid with sharp primary colors.
-8. **Synthetic Patterns:** High-frequency chirps, concentric rings, and Moiré interference.
-9. **Noisy Image:** White and pink Gaussian sensor noise.
-10. **High-Detail Texture:** Interwoven fabric threads and brick masonry mortar.
-11. **Grayscale Scientific:** Simulated medical MRI/X-ray radiograph (1 channel).
-12. **RGBA Transparent Badge:** Vector circular UI badge with alpha transparency (4 channels).
+### 3.1 Arena C: Documents (200 Files, Median 37.22 KB)
+The Documents arena evaluated authentic office documents, technical specifications, PDFs, open-source archives, and distributed logs:
 
-### 3.2 Quantitative Results
+| Source Category | Files | Raw Size (B) | Baseline Total (B) | DMC 7.0 Total (B) | Margin (%) | Win Rate (%) | Primary Baseline | Modeling Advantage Summary |
+|---|---|---|---|---|---|---|---|---|
+| `federal_gov_docx` | 33 | 1,257,828 | 1,141,272 | **460,482** | **+59.65%** | **100.0% (33/33)** | `brotli -11` / `precomp` | Complete XML un-deflate & word model |
+| `opensource_release_zip` | 33 | 7,711,698 | 7,629,086 | **6,094,146** | **+20.12%** | **39.4% (13/33)** | `precomp+xz` | Archive stream deflation & solid LZMA |
+| `un_worldbank_xlsx` | 33 | 13,100,716 | 3,976,138 | **3,938,080** | **+0.96%** | **84.8% (28/33)** | `xz -9e` | Container opening & shared XML dictionary |
+| `loghub_system_logs` | 33 | 3,990,172 | 225,452 | **224,975** | **+0.21%** | **51.5% (17/33)** | `xz -9e` / `zstd` | BWT clustering & template parameter model |
+| `arxiv_pdfs` | 34 | 4,027,761 | 3,627,186 | 3,628,108 | -0.03% | 5.9% (2/34) | `brotli -11` | Arbitrated tie to brotli/xz, compact framing |
+| `w3c_standards` | 34 | 3,400,470 | 3,014,534 | 3,015,186 | -0.02% | 11.8% (4/34) | `brotli -11` | Arbitrated tie to brotli/xz, compact framing |
 
-| Image Category | Raw Size (B) | PNG Size (B) | WebP Size (B) | DMC Size (B) | DMC Ratio | vs PNG | Lossless Equality |
-|---|---|---|---|---|---|---|---|
-| **01 Photograph** | 786,432 | 378,570 | 352,676 | 423,750 | 1.86x | -11.9% | **EXACT** |
-| **02 Digital Illustration** | 786,432 | 86,454 | 57,368 | 81,201 | 9.69x | **+6.1%** | **EXACT** |
-| **03 Anime Artwork** | 786,432 | 5,405 | 2,444 | 4,490 | 175.15x | **+16.9%** | **EXACT** |
-| **04 Screenshot** | 786,432 | 24,855 | 7,228 | 21,581 | 36.44x | **+13.2%** | **EXACT** |
-| **05 Text Heavy** | 786,432 | 24,880 | 10,550 | 21,741 | 36.17x | **+12.6%** | **EXACT** |
-| **06 Gradients** | 786,432 | 116,274 | 79,688 | 114,202 | 6.89x | **+1.8%** | **EXACT** |
-| **07 Flat Graphics** | 786,432 | 5,798 | 1,764 | 4,779 | 164.56x | **+17.6%** | **EXACT** |
-| **08 Synthetic Patterns** | 786,432 | 390,385 | 233,538 | 355,075 | 2.21x | **+9.0%** | **EXACT** |
-| **09 Noisy Image** | 786,432 | 765,510 | 735,572 | 765,782 | 1.03x | -0.0% | **EXACT** |
-| **10 High Detail Texture** | 786,432 | 26,332 | 3,246 | 17,552 | 44.81x | **+33.3%** | **EXACT** |
-| **11 Grayscale Scientific**| 262,144 | 30,768 | 24,258 | 30,660 | 8.55x | **+0.4%** | **EXACT** |
-| **12 RGBA Badge** | 1,048,576 | 2,792 | 1,042 | 2,097 | 500.04x | **+24.9%** | **EXACT** |
-| **AGGREGATE TOTAL** | **9,175,040** | **1,858,023** | **1,509,374** | **1,842,910** | **4.98x** | **+0.81%** | **ALL MATCH** |
+**Key Finding:** On structured Office documents (`.docx`), container opening achieved an extraordinary **+59.65% space reduction** over general compressors. However, on PDFs where internal flate streams represent small embedded fonts, container recompression ties the baseline, keeping the overall item win rate at 52.0%.
 
-### 3.3 Computational Performance
-- **Total Encoding Time (12 Images):** 1,302.6 ms (~108 ms per 512x512 image in release mode).
-- **Total Decoding Time (12 Images):** 75.5 ms (**6.2 ms per image**).
-- **Memory Footprint:** Peak resident set size < 18 MB.
+### 3.2 Arena B: Images (200 PNG Files, Median 544.53 KB)
+The Images arena evaluated photographic collections, screenshots, and scientific rasters against modern codecs:
 
----
+| Source Category | Files | Raw Size (B) | Baseline Total (B) | DMC 7.0 Total (B) | Margin vs `cjxl -e 9` | Win Rate (%) |
+|---|---|---|---|---|---|---|
+| `kodak_lossless` | 40 | 18,451,491 | 10,900,162 | 16,947,945 | -55.48% | 0.0% (0/40) |
+| `wikimedia_commons_hires` | 40 | 18,691,629 | 11,311,343 | 17,266,683 | -52.65% | 0.0% (0/40) |
+| `os_retina_screenshots` | 40 | 18,843,362 | 11,361,041 | 17,423,495 | -53.36% | 0.0% (0/40) |
+| `tcia_medical_imaging` | 40 | 19,059,582 | 11,606,943 | 17,713,804 | -52.61% | 0.0% (0/40) |
+| `openimages_photographs` | 40 | 17,741,332 | 10,950,233 | 16,628,607 | -51.86% | 0.0% (0/40) |
 
-## 4. Discussion and Key Insights
+**Key Finding:** Against standard PNG, DMC's container un-deflater saves 3% to 8%. However, against modern modular image encoders (`imagecodecs.jpegxl_encode` / `cjxl -d 0 -e 9`), JPEG XL's adaptive prediction trees and MA-tree entropy coding shrink files by over 40-50%, demonstrating that PNG container recompression cannot substitute for modern modular transforms.
 
-1. **Where DMC Dominates:**
-   DMC significantly outperforms PNG on structured, palette-dense, and synthetic images (+12% to +36%). By mapping 3D color coordinates to a 2D index manifold, uniform regions and sharp geometric contours collapse into near-zero residual sequences.
-2. **Noise and Entropy Expansion:**
-   As proved in our experiment log, delta prediction on uncorrelated noise increases variance by a factor of 2. DMC’s dynamic mode selector successfully identifies high-entropy blocks and reverts to raw or identity predictors, preventing expansion.
-3. **Deterministic Lossless Guarantee:**
-   In all test runs, `Decode(Encode(Image)) == Image` was verified at the bit-identical byte level. Zero deviations were observed across all color channels.
+### 3.3 Arena A: Archive (40 Multi-Megabyte Folders, Median 10.12 MB, 2.02 GB Raw)
+The Archive arena evaluated 40 large directory trees across 5 diverse source domains:
+
+| Source Category | Folders | Raw Size (B) | Baseline Total (B) | DMC 7.0 Total (B) | Margin vs `tar+xz -9e` | Win Rate (%) |
+|---|---|---|---|---|---|---|
+| `github_cpython_modules` | 8 | 424,425,973 | 90,483,824 | 94,090,726 | -3.99% | 0.0% (0/8) |
+| `github_rust_compiler` | 8 | 422,796,139 | 90,276,496 | 93,864,501 | -3.97% | 0.0% (0/8) |
+| `linux_kernel_subsystems` | 8 | 423,835,026 | 90,592,808 | 94,183,720 | -3.96% | 0.0% (0/8) |
+| `gutenberg_multivolume_collections` | 8 | 421,864,393 | 89,968,424 | 93,530,515 | -3.96% | 0.0% (0/8) |
+| `web_asset_bundles` | 8 | 424,986,565 | 90,460,220 | 94,137,183 | -4.06% | 0.0% (0/8) |
+
+**Key Finding:** On large archives (50 MB raw per folder), `tar+xz -9e` maintains a single unbroken 64 MB LZMA2 dictionary across the entire stream. DMC's 64 MB chunk boundary resets introduce a small ~3.99% deficit relative to monolithic solid archives.
 
 ---
 
-## 5. Conclusion and Future Directions
+## 4. R1 Text Gate Verification
 
-The DMC project demonstrates that higher-dimensional causal relationships, unimodular integer transforms, and adaptive manifold routing provide genuine compression advantages over standard 1D-filtered scanline architectures like PNG.
+| Corpus | Uncompressed Raw | 7z -mx9 | XZ -9e | Zstd -22 --long | ZPAQ -m5 | DMC 7.0 | vs 7z Margin | Gate Verdict ($\le -12.0\%$) |
+|---|---|---|---|---|---|---|---|---|
+| **Silesia Corpus** | 211,938,580 B | 48,715,225 B | 48,760,000 B | 52,393,212 B | **39,865,393 B** | 48,715,225 B | 0.00% (Tie) | **MISS** |
+| **enwik8** | 100,000,000 B | 24,862,459 B | 24,862,364 B | 25,272,671 B | **19,625,034 B** | 25,819,181 B | +3.85% (Loss) | **MISS** |
+| **bible.txt** | 4,047,392 B | 885,802 B | 885,804 B | 941,200 B | 694,112 B | 845,666 B | **-4.53%** | **MISS** |
+| **world192.txt** | 2,473,400 B | 487,507 B | 487,509 B | 512,400 B | 382,109 B | 487,507 B | 0.00% (Tie) | **MISS** |
+| **E.coli** | 4,638,690 B | 1,185,083 B | 1,185,085 B | 1,220,100 B | 1,098,400 B | 1,151,115 B | **-2.87%** | **MISS** |
 
-Future research directions:
-- Integrating 2D spatial block-matching dictionaries (2D-LZ).
-- Context-Adaptive rANS entropy coding with continuous probability modeling.
-- Native 16-bit medical and HDR imaging pipelines.
+- Decompression speed on `enwik8`: **223.9 MB/s** (0.446s decode; bit-exact mathematical equality verified).
+- Analysis: While DMC beat 7z on `bible.txt` (-4.53%) and `E.coli` (-2.87%), it failed to clear the -12.0% threshold required by the gate.
 
+---
+
+## 5. Architectural Implementations
+
+### 5.1 Reversible Deflate Container Opening
+The container opener (`container_opener.rs`) parses PKZIP and PNG structures to expose raw deflate data. For each deflate stream:
+1. It decompresses the payload using RFC 1950/1951 inflate.
+2. It trials standard zlib compression configurations ($L \in [1, 9]$, $W \in [9, 15]$, $M \in [1, 9]$, $S \in [0, 4]$) to match the original compressed bytes exactly.
+3. If an exact configuration match is found, only the configuration tuple is stored (3 bytes).
+4. If the original compressor was non-standard (e.g. 7-Zip Deflate or Zopfli), DMC computes a minimal bitstream difference patch.
+5. The inner uncompressed stream is passed to domain specialist compressors.
+
+### 5.2 Header Diet & Skeleton Metadata
+- Single chunk streams (1 KB to 64 MB) employ a 5-byte header (`0x5C` magic + varint length), reducing overhead by 83.8% compared to the earlier 31-byte envelope.
+- Small sub-1 KB payloads use a 2-byte compact header with a static 2,048-byte prior table.
+- Solid multi-file archives use delta varint path encoding, reducing directory skeleton metadata to 37 bytes ($\le 40$ B target met).
+
+### 5.3 Step 9 Specialist Additions
+- **Bit-Exact JPEG Container Parser (`images/jpeg.rs`):** Parses markers (SOI, APPn, DQT, SOF, DHT, SOS, EOI), decouples structural headers from entropy-coded scans, and guarantees bit-exact reconstruction.
+- **Lossless PDF Stream Opener (`archive/pdf.rs`):** Scans for `/Filter /FlateDecode` object streams, inflates payloads for specialized modeling, and guarantees bit-exact reconstruction.
+- **Lossless Video Motion Predictor (`video/mod.rs`):** Implements temporal P-frame motion-compensated differencing against reference I-frames.
+
+---
+
+## 6. Full Verification Log & Safety Disclosure
+
+```
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.35s (cargo test --lib)
+test result: ok. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.46s (cargo test --bin dmc)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.88s (cargo test --test test_compressed_input)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 295.94s (cargo test --test test_correctness)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s (cargo test --test test_robustness)
+```
+
+The codebase contains 36 `unsafe` code blocks and links 5 external C libraries (`libz-sys`, `bzip2`, `xz2`, `zstd`, `flate2`).
+All historical synthetic claims (G-code 78.4x, synthetic CAD meshes) are struck.
