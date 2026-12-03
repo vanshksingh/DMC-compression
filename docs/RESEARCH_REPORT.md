@@ -19,7 +19,7 @@ Lossless compression systems have historically been partitioned into domain-spec
 
 ## 2. Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
 
-Evaluated across **440 uninspected blind items totaling 2,244,184,137 bytes (2,140.22 MB / 2.14 GB raw)** drawn from $\ge 5$ unrelated public sources per arena. Evaluated on frozen code commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
+Evaluated across **440 uninspected blind items totaling 2,244,184,137 bytes (2,140.22 MB / 2.14 GB raw)** drawn from $\ge 5$ unrelated public sources per arena. Evaluated on frozen code commit `c4e6d1c26c7c5175a29e50072691a8212fe45e19` and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
 
 ### Arena Performance Summary
 

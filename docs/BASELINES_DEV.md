@@ -1,7 +1,7 @@
 # Competitor Baseline Evaluation on 70% DEV Dataset Split
 
 > [!NOTE]
-> This document details internal tuning measurements on the 70% DEV split. For the official frozen blind benchmark results across 2.14 GB of uninspected data, refer to [`docs/BENCHMARK_REPORT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/BENCHMARK_REPORT.md) and [`docs/WIN_REPORT_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/WIN_REPORT_7.md).
+> This document details internal tuning measurements on the 70% DEV split. For the official frozen blind benchmark results across 2.14 GB of uninspected data, refer to [`docs/BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md) and [`docs/WIN_REPORT_7.md`](WIN_REPORT_7.md).
 
 **Date:** November 2026  
 **Evaluation Split:** DEV (85 authentic files, 70% seeded hash partition)  

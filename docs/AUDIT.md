@@ -12,9 +12,9 @@
 This audit enforces the strict DMC Rules of Evidence across the repository:
 1. **Permanent Retraction of "100% Memory Safe":** Disclosed 36 `unsafe` code blocks and 5 external C libraries.
 2. **De-Authorization of Unverified Historical Claims:** Formally struck procedural and synthetic claims (including G-code +91.2%, synthetic mesh 38%, and synthetic audio).
-3. **Burned Sets Protocol:** Declared the initial DMC 7.0 micro-set (7.49 MB) burned; moved to DEV in [`manifests/manifest_dev_burned_dmc7.json`](file:///Users/vks/Desktop/Image%20compression%20test/manifests/manifest_dev_burned_dmc7.json).
-4. **Resolution of Bootstrap CI Inversion:** Fixed bootstrap resampling methodology in [`tools/bootstrap.py`](file:///Users/vks/Desktop/Image%20compression%20test/tools/bootstrap.py) to match headline statistics and assert $\text{CI}_{\text{low}} \le \text{Point} \le \text{CI}_{\text{high}}$.
-5. **Pre-Registration Verification:** Verified that code freeze commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registration commit [`8a9b073b801c75a42cffd17dcd35bf5a8aaeffa0`](file:///Users/vks/Desktop/Image%20compression%20test/docs/PRE_REGISTRATION_7.md) occurred *before* the 440-item blind corpus was evaluated.
+3. **Burned Sets Protocol:** Declared the initial DMC 7.0 micro-set (7.49 MB) burned; moved to DEV in [`manifests/manifest_dev_burned_dmc7.json`](../manifests/manifest_dev_burned_dmc7.json).
+4. **Resolution of Bootstrap CI Inversion:** Fixed bootstrap resampling methodology in [`tools/bootstrap.py`](../tools/bootstrap.py) to match headline statistics and assert $\text{CI}_{\text{low}} \le \text{Point} \le \text{CI}_{\text{high}}$.
+5. **Pre-Registration Verification:** Verified that code freeze commit `c4e6d1c26c7c5175a29e50072691a8212fe45e19` and pre-registration commit [`8a9b073b801c75a42cffd17dcd35bf5a8aaeffa0`](PRE_REGISTRATION_7.md) occurred *before* the 440-item blind corpus was evaluated.
 
 ---
 

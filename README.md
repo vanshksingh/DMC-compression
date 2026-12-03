@@ -17,7 +17,7 @@ All benchmark metrics in DMC 7.0 adhere to strict rules of evidence:
 
 ## Official 440-Item Frozen Blind Benchmark (2.14 GB Raw Data)
 
-Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)** drawn from >= 5 unrelated public sources per arena. Evaluated on frozen code commit [`c4e6d1c26c7c5175a29e50072691a8212fe45e19`](file:///Users/vks/Desktop/Image%20compression%20test) and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
+Evaluated on **440 uninspected blind items (2,244,184,137 bytes / 2.14 GB raw)** drawn from >= 5 unrelated public sources per arena. Evaluated on frozen code commit `c4e6d1c26c7c5175a29e50072691a8212fe45e19` and pre-registered manifest SHA-256 `ebfcacd9802855ad6d8101f69c254e29e3af3c05941416a786300bbb00cca342`.
 
 | Arena | Sample Size & Scale | Uncompressed Raw | Best Baseline Volume | DMC 7.0 Volume | Total Byte Margin | Geomean Advantage | Win Rate | Modeling Wins | Arbitrated Ties | 95% Bootstrap CI (Total / Geomean) | Avg Decode Speed | Official Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ The R1 gate requires DMC to land at least 12.0% under `7z -mx9` on text corpora:
 - **Single-Chunk Header:** Reduced to **5 bytes** (`0x5C` magic + varint uncompressed length) for single-chunk streams (<= 6 B target: **PASS**).
 - **Sub-1 KB Header:** **2-byte compact header** (`0x80 | (len & 0x7F)`) combined with a static 2,048-byte prior table (`dmc_core/src/prior_dict.rs`, size: 2,048 B disclosed).
 - **Solid Directory Skeleton:** Delta varint path encoding in `dmc_core/src/archive/solid.rs` reduces empty folder skeleton metadata to **37 bytes** (<= 40 B target: **PASS**).
-- **Deficit Plot:** Generated and saved to [`docs/header_diet_deficit.png`](file:///Users/vks/Desktop/Image%20compression%20test/docs/header_diet_deficit.png).
+- **Deficit Plot:** Generated and saved to [`docs/header_diet_deficit.png`](docs/header_diet_deficit.png).
 
 ---
 
@@ -130,11 +130,11 @@ dmc archive extract --input archive.dmca --output ./restored_folder
 
 ## Complete Project Documentation
 
-- [`docs/WIN_REPORT_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/WIN_REPORT_7.md): Full audited benchmark results, source breakdowns, and loss analyses.
-- [`docs/AUDIT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/AUDIT.md): Comprehensive evidentiary audit, struck claims, and memory safety disclosures.
-- [`docs/SPECIFICATION.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/SPECIFICATION.md): DMC 7.0 Universal Container & Chunk framing specifications.
-- [`docs/RESEARCH_REPORT.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/RESEARCH_REPORT.md): Complete technical report on multi-domain specialist architectures.
-- [`docs/MATHEMATICAL_FOUNDATIONS.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/MATHEMATICAL_FOUNDATIONS.md): Information-theoretic, algebraic, and context-mixing formulations.
-- [`docs/LIMITATIONS.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/LIMITATIONS.md): Structural trade-offs, documented losses, and engineering constraints.
-- [`docs/NOVELTY.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/NOVELTY.md): Algorithmic novelty, container opening mechanisms, and prior art distinctions.
-- [`docs/PRE_REGISTRATION_7.md`](file:///Users/vks/Desktop/Image%20compression%20test/docs/PRE_REGISTRATION_7.md): Pre-registered blind evaluation protocol and frozen code hashes.
+- [`docs/WIN_REPORT_7.md`](docs/WIN_REPORT_7.md): Full audited benchmark results, source breakdowns, and loss analyses.
+- [`docs/AUDIT.md`](docs/AUDIT.md): Comprehensive evidentiary audit, struck claims, and memory safety disclosures.
+- [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md): DMC 7.0 Universal Container & Chunk framing specifications.
+- [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md): Complete technical report on multi-domain specialist architectures.
+- [`docs/MATHEMATICAL_FOUNDATIONS.md`](docs/MATHEMATICAL_FOUNDATIONS.md): Information-theoretic, algebraic, and context-mixing formulations.
+- [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md): Structural trade-offs, documented losses, and engineering constraints.
+- [`docs/NOVELTY.md`](docs/NOVELTY.md): Algorithmic novelty, container opening mechanisms, and prior art distinctions.
+- [`docs/PRE_REGISTRATION_7.md`](docs/PRE_REGISTRATION_7.md): Pre-registered blind evaluation protocol and frozen code hashes.
