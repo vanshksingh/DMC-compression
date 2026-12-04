@@ -1,66 +1,42 @@
 # `dmc_core`: Dynamic Multidimensional Compression Engine
 
-`dmc_core` is the core library implementation of DMC 7.0, an experimental multi-domain lossless compression system implemented in Rust.
+`dmc_core` is the Rust core library and CLI for DMC 7.0, an experimental multi-domain lossless compression system.
 
 ---
 
-## Architecture & Module Organization
+## Module Architecture
 
-- **`container`**: Multi-tiered container framing:
-  - Sub-1 KB micro-container (2-byte header with static 2,048-byte prior table).
-  - Single-chunk container (5-byte compact header `0x5C` for streams 1 KB to 64 MB).
-  - Multi-chunk universal container (18-byte header `DMC5` + 13-byte per-chunk descriptors).
-  - Guaranteed STORED mode expansion bound ($\le 32\text{ bytes} + 0.01\%$).
-- **`archive`**:
-  - `container_opener.rs`: Reversible Deflate container un-deflating and bit-exact reconstruction for ZIP, DOCX, XLSX, PPTX, and PNG.
-  - `pdf.rs`: PDF `/Filter /FlateDecode` object stream container opener.
-  - `solid.rs`: Multi-file solid similarity packing with delta-varint directory skeletons ($\le 40$ B).
-- **`images`**:
-  - 2D MED (Median Edge Detector) spatial prediction.
-  - Reversible Unimodular Green-Centric Subtraction (GCS) in $SL_3(\mathbb{Z}_{256})$ and YCoCg-R.
-  - `jpeg.rs`: Bit-exact JPEG marker parsing, coefficient scan separation, and reconstruction.
-- **`video`**:
-  - `video/mod.rs`: Lossless video frame temporal motion differencing (P-frame delta vs I-frame reference).
-- **`mesh`**:
-  - Topological vertex deduplication on 2-manifold triangular meshes ($3F \approx 6V$).
-  - Analytical facet normal synthesis via normalized cross-products with bitwise XOR residuals.
-  - IEEE-754 transposed byte-plane bit-shuffling.
-- **`gcode`**:
-  - Command template parsing (`G1 X{0} Y{1} E{2}`).
-  - Decoupled multi-axis continuous trajectories ($X, Y, Z, E$).
-  - Second-order kinematic acceleration delta-of-delta ($\Delta^2 q = 0$).
-- **`audio`**:
-  - 16-bit PCM Linear Predictive Coding (LPC).
-  - Mid/side reversible stereo decorrelation.
-- **`tabular`**:
-  - Columnar record transposition and delta-varint encoding.
-- **`numeric`**:
-  - IEEE-754 single-precision float bit-shuffling into 4 transposed byte-planes.
-- **`entropy`**:
-  - `paq_cm.rs`: 11-model PAQ context mixer, APM probability maps, and range coder.
-  - Fallback engines: Zstandard (level 22), Brotli (level 9/11), Bzip2 (level 9).
+| Module | Purpose | Key Techniques |
+|---|---|---|
+| `container` | Multi-tiered framing | 2 B sub-1 KB header (with 2,048 B static prior), 5 B single-chunk (`0x5C`), 18 B multi-chunk (`DMC5`), STORED bound (`<= 32 B + 0.01%`) |
+| `archive` | Container opening & solid packing | Deflate un-packing/reconstruction (`ZIP`, `DOCX`, `XLSX`, `PPTX`, `PNG`), PDF `/FlateDecode` opener, delta-varint directory skeletons (`<= 40 B`) |
+| `images` | Image transforms & prediction | 2D MED spatial prediction, reversible GCS / YCoCg-R color transforms, bit-exact JPEG marker & coefficient scan separation (`jpeg.rs`) |
+| `video` | Lossless video frames | Temporal P-frame motion differencing against I-frame reference (`video/mod.rs`) |
+| `mesh` | 3D triangular meshes | Topological vertex deduplication (`3F ~ 6V`), analytical facet normal synthesis + XOR residuals, IEEE-754 byte-plane shuffling |
+| `gcode` | 3D printer toolpaths | Command template parsing (`G1 X{0} Y{1} E{2}`), decoupled axis trajectories, 2nd-order acceleration delta-of-delta |
+| `audio` | 16-bit PCM audio | Linear Predictive Coding (LPC) and reversible mid/side stereo decorrelation |
+| `tabular` | Structured records | Columnar transposition and delta-varint encoding |
+| `numeric` | Floating-point arrays | IEEE-754 `f32` bit-shuffling into 4 transposed byte-planes |
+| `entropy` | Entropy coding | 11-model PAQ context mixer (`paq_cm.rs`), APM probability maps, range coder, plus Zstd (22), Brotli (9/11), and Bzip2 (9) fallbacks |
 
 ---
 
-## Building and Verification
+## Building & Testing
 
 ```bash
 # Build optimized release binary
 cargo build --release
 
-# Run full unit test suite (61 unit tests)
-cargo test --lib
+# Unit tests (61) and CLI binary tests (60)
+cargo test
 
-# Run binary integration tests (60 tests)
-cargo test --bin dmc
-
-# Run compressed-input stress test
+# Compressed-input stress test
 cargo test --test test_compressed_input
 
-# Run end-to-end correctness verification on all DEV files
+# End-to-end correctness across all DEV files
 cargo test --test test_correctness
 
-# Run fuzzing suite: truncation, bit-corruption, and random buffers
+# Fuzzing: truncation, bit-corruption, and random buffers
 cargo test --test test_robustness
 ```
 
@@ -81,4 +57,3 @@ dmc archive create --input ./my_directory --output archive.dmca
 # Extract solid archive
 dmc archive extract --input archive.dmca --output ./extracted
 ```
-
