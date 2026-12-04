@@ -11,6 +11,51 @@ DMC 7.0 is an experimental, lossless multi-domain compression engine written in 
 
 ---
 
+## How DMC Works (Architecture)
+
+Most general-purpose compressors treat every file as a flat stream of bytes. DMC takes a three-stage approach: **open containers**, **transform by data type**, and **compress with context mixing**.
+
+```mermaid
+flowchart TD
+    IN["Input File or Folder"] --> ARCH{"Folder or Compressed Container?"}
+    ARCH -->|"Folder (dmc archive)"| SOLID["Solid Packer: Sort by type/similarity + delta-varint file table"]
+    ARCH -->|"ZIP / DOCX / XLSX / PNG / PDF"| OPEN["Container Opener: Un-deflate inner streams + save rebuild metadata"]
+    ARCH -->|"Raw / Uncompressed File"| SNIFF
+
+    SOLID --> SNIFF
+    OPEN --> SNIFF
+
+    SNIFF["Content Sniffer (detect.rs): Inspect byte patterns"] --> ROUTE{"Domain Transform"}
+    ROUTE -->|"Images / Video"| IMG["2D MED prediction, GCS/YCoCg-R, JPEG scan split, P-frame delta"]
+    ROUTE -->|"3D Mesh / Point Cloud"| MESH["Vertex dedup, normal synthesis, float byte-plane shuffle"]
+    ROUTE -->|"Audio / Tabular / G-code"| SIG["Audio LPC + mid/side, columnar delta, G-code trajectory delta"]
+    ROUTE -->|"Text / Generic Bytes"| RAW["Pass raw bytes directly"]
+
+    IMG --> ENT
+    MESH --> ENT
+    SIG --> ENT
+    RAW --> ENT
+
+    ENT["Entropy Coder (paq_cm.rs): 11-model PAQ mixer + Zstd/Brotli/Bzip2/STORED"] --> FRAME["Container Framing: 2 B micro (<1 KB), 5 B single-chunk, or 18 B DMC5"]
+    FRAME --> OUT["Bit-Exact .dmc / .dmca Output"]
+```
+
+### Step-by-Step Walkthrough
+
+1. **Open Compressed Containers First (Optional):**
+   Files like `.docx`, `.xlsx`, `.zip`, `.png`, and `.pdf` are already compressed internally with Deflate. Standard compressors struggle on them because compressed bytes look random. DMC temporarily un-deflates those inner streams into readable XML/pixels/text, saves the exact Deflate parameters, and later re-packs them so the decoded file is 100% identical byte-for-byte.
+2. **Detect the Data Type & Apply a Domain Transform:**
+   Instead of guessing from the file extension, `detect.rs` inspects the raw bytes. Each data type gets a reversible transform that makes patterns easier to predict:
+   - **Images & Video:** Predicts each pixel from its neighbors (MED) or previous frame (P-frame delta), and separates color channels reversibly.
+   - **3D Meshes & Floats:** Deduplicates repeated vertices and groups matching exponent/mantissa bytes together.
+   - **Audio, Tables & G-code:** Separates stereo channels, transposes table columns, or stores smooth toolpath deltas.
+3. **Compress with Context Mixing (or Safe Fallback):**
+   The transformed stream goes to the PAQ-style entropy coder (`paq_cm.rs`), which blends 11 probability models to predict the next bit. If another fallback (`zstd`, `brotli`, `bzip2`) is smaller, DMC picks the smallest one. If the data is already incompressible (like random noise), DMC stores it uncompressed (`STORED`) so the file never bloats.
+4. **Wrap in a Minimal Header:**
+   To avoid wasting bytes on small files, DMC picks the smallest header tier: **2 bytes** for files under 1 KB, **5 bytes** for single chunks up to 64 MB, or an **18-byte `DMC5` header** for multi-chunk streams with CRC32C checksums. Decompression runs these exact steps in reverse.
+
+---
+
 ## Quick Start
 
 ### Prerequisites
