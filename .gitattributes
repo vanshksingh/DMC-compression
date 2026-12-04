@@ -1,0 +1,7 @@
+# Exclude benchmark corpora, datasets, and test vectors from GitHub Linguist stats
+official_datasets/** linguist-vendored
+benchmarks/** linguist-vendored
+test_vectors/** linguist-vendored
+dataset/** linguist-vendored
+real_datasets/** linguist-vendored
+*.gcode linguist-vendored
