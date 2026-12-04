@@ -178,6 +178,20 @@ cargo test --test test_robustness
 
 ---
 
+## Repository Layout
+
+```text
+.
+├── dmc_core/          # Rust codec library, CLI binary (dmc), and integration/fuzz tests
+├── docs/              # Specifications, mathematical foundations, audit, and benchmark reports
+├── tools/             # Benchmark runners, manifest builders, and bootstrap CI scripts
+├── benchmarks/        # R1 gate corpora and frozen blind benchmark result logs
+├── manifests/         # Pre-registered SHA-256 dataset manifests
+└── test_vectors/      # Bit-exactness edge-case vectors and checksums
+```
+
+---
+
 ## Documentation
 
 | Document | Description |
@@ -190,3 +204,9 @@ cargo test --test test_robustness
 | [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) | Structural trade-offs, documented losses, and constraints |
 | [`docs/NOVELTY.md`](docs/NOVELTY.md) | Algorithmic novelty, container opening, and prior art distinctions |
 | [`docs/PRE_REGISTRATION_7.md`](docs/PRE_REGISTRATION_7.md) | Pre-registered blind evaluation protocol and frozen code hashes |
+
+---
+
+## Project Status
+
+DMC 7.0 is an active research codebase. Every file and archive tested across the 440-item blind suite (2.14 GB) and all 85 DEV correctness fixtures round-trips with 100% bit-exact equality. Current strengths are reversible Deflate container opening (DOCX, ZIP) and compact micro-headers; open areas for future work include closing the gap on the R1 text context-mixing gate against `7z`/`zpaq` and image prediction parity with `cjxl`.

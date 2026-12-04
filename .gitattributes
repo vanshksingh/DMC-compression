@@ -1,7 +1,7 @@
 # Exclude benchmark corpora, datasets, and test vectors from GitHub Linguist stats
-official_datasets/** linguist-vendored
-benchmarks/** linguist-vendored
-test_vectors/** linguist-vendored
-dataset/** linguist-vendored
-real_datasets/** linguist-vendored
-*.gcode linguist-vendored
+official_datasets/** linguist-vendored linguist-detectable=false
+benchmarks/** linguist-vendored linguist-detectable=false
+test_vectors/** linguist-vendored linguist-detectable=false
+dataset/** linguist-vendored linguist-detectable=false
+real_datasets/** linguist-vendored linguist-detectable=false
+*.gcode linguist-vendored linguist-detectable=false
